@@ -111,19 +111,19 @@ Hyperstack = HTMX 4 (Modern DOM & Fetch Hypermedia Core)
 
 | Engine | Source (`src/`) | Distribution (`public/`) | Size (Gzipped) | Mathematical & Algorithmic Foundation | Capabilities |
 |---|---|---|---|---|---|
-| **⚡ Bolt** | `htmx-bolt.ts` | `htmx-bolt.js` | 25.95 KB | $O(1)$ coordinate-keyed sparse matrix & microtask batching | Signals, dependency tracking via deep Proxies, computed properties, `$store`, `HxBolt.matrix`, 120 FPS ticker, zero-eval safe evaluator. |
-| **🔍 Flash** | `htmx-flash.ts` | `htmx-flash.js` | 4.26 KB | TypedArray columnar indexing & bitmask query filters | In-memory fuzzy search (`hx-flash-search`), multi-column filters, TypedArray columnar store (`createColumnStore`). |
-| **🪟 Virtual** | `htmx-virtual.ts` | `htmx-virtual.js` | 3.27 KB | $O(1)$ spatial slicing & binary row-height bisecting | Bi-directional 2D windowing virtualization with pinned rows/columns for million-row tables. |
-| **📊 Calc** | `htmx-calc.ts` | `htmx-calc.js` | 3.18 KB | Kahn's algorithm topological DAG sort & cycle detection | Reactive formula DAG engine with coordinate references (`A1`, `SUM(A1:B10)`) and `#CYCLE!` detection. |
-| **📝 Form** | `htmx-form.ts` | `htmx-form.js` | 4.42 KB | Deterministic finite-state machine (FSM) validation | Declarative validation (`hx-validate="required\|email"`), optimistic cell transactions with undo/redo (`Ctrl+Z`). |
-| **🌊 Vibe** | `htmx-vibe.ts` | `htmx-vibe.js` | 3.26 KB | Damped harmonic oscillator kinematics: $m \ddot{x} + c \dot{x} + kx = 0$ | FLIP layout animation engine, spring physics solver (`SpringSolver`), stagger sequences, scroll triggers. |
-| **📋 Grid** | `htmx-grid.ts` | `htmx-grid.js` | 9.42 KB | Frozen-pane offset math over virtualized column indices | Enterprise data grid & MetaGrid: column resize, drag reorder, pinned columns, CSV export, `.fx` panes. |
-| **🧬 Sim** | `htmx-sim.ts` | `htmx-sim.js` | 5.99 KB | Particle physics, Boids Reynolds rules, 2D Barnes-Hut gravity | Swarm intelligence flocking, N-Body orbital dynamics, elastic momentum, 23/3 Conway Life, slime mould sensors. |
-| **♿ A11y** | `htmx-a11y.ts` | `htmx-a11y.js` | 3.05 KB | WAI-ARIA roving coordinate space navigation | Modal focus trapping (`hx-trap-focus`), roving tabindex, 2D matrix navigation, Excel range selection. |
-| **📶 Offline** | `htmx-offline.ts` | `htmx-offline.js` | 2.32 KB | FIFO transaction journal with exponential backoff | IndexedDB mutation queues with exponential retry backoff and online sync. |
-| **🛠️ DevTools** | `htmx-devtools.ts` | `htmx-devtools.js` | 6.72 KB | Telemetry bridge & SARIF 2.1.0 diagnostic stream | Real-time signal inspector, swap latency timing metrics, `@diag` HUD. |
-| **🖼️ Canvas** | `htmx-canvas.ts` | `htmx-canvas.js` | 2.14 KB | Layer-indexed spatial node graph with live connector routing | Draggable node diagrams, automatic connector/bézier routing between nodes, per-node layer resolution. |
-| **📱 Appz** | `appz.ts` | `appz.js` | 9.22 KB | 0–9 Photoshop-style layer stack, viewport OS modes & coroutine channels | `app-shellui`, `app-bar`, `app-seg`, `app-layer`, `app-navbar`, bottom sheets, joystick HUD, haptics, hardware/network/battery bridge. |
+| **⚡ Bolt** | `htmx-bolt.ts` | `htmx-bolt.js` | 19.86 KB | $O(1)$ coordinate-keyed sparse matrix & microtask batching | Signals, dependency tracking via deep Proxies, computed properties, `$store`, `HxBolt.matrix`, 120 FPS ticker, zero-eval safe evaluator. |
+| **🔍 Flash** | `htmx-flash.ts` | `htmx-flash.js` | 3.29 KB | TypedArray columnar indexing & bitmask query filters | In-memory fuzzy search (`hx-flash-search`), multi-column filters, TypedArray columnar store (`createColumnStore`). |
+| **🪟 Virtual** | `htmx-virtual.ts` | `htmx-virtual.js` | 2.62 KB | $O(1)$ spatial slicing & binary row-height bisecting | Bi-directional 2D windowing virtualization with pinned rows/columns for million-row tables. |
+| **📊 Calc** | `htmx-calc.ts` | `htmx-calc.js` | 2.29 KB | Kahn's algorithm topological DAG sort & cycle detection | Reactive formula DAG engine with coordinate references (`A1`, `SUM(A1:B10)`) and `#CYCLE!` detection. |
+| **📝 Form** | `htmx-form.ts` | `htmx-form.js` | 3.47 KB | Deterministic finite-state machine (FSM) validation | Declarative validation (`hx-validate="required\|email"`), optimistic cell transactions with undo/redo (`Ctrl+Z`). |
+| **🌊 Vibe** | `htmx-vibe.ts` | `htmx-vibe.js` | 5.88 KB | Damped harmonic oscillator kinematics: $m \ddot{x} + c \dot{x} + kx = 0$ | FLIP layout animation engine, spring physics solver (`SpringSolver`), stagger sequences, scroll triggers, `hx-component` & `hx-blips`. |
+| **📋 Grid** | `htmx-grid.ts` | `htmx-grid.js` | 7.98 KB | Frozen-pane offset math over virtualized column indices | Enterprise data grid & MetaGrid: column resize, drag reorder, pinned columns, CSV export, `.fx` panes. |
+| **🧬 Sim** | `htmx-sim.ts` | `htmx-sim.js` | 4.74 KB | Particle physics, Boids Reynolds rules, 2D Barnes-Hut gravity | Swarm intelligence flocking, N-Body orbital dynamics, elastic momentum, 23/3 Conway Life, slime mould sensors. |
+| **♿ A11y** | `htmx-a11y.ts` | `htmx-a11y.js` | 2.35 KB | WAI-ARIA roving coordinate space navigation | Modal focus trapping (`hx-trap-focus`), roving tabindex, 2D matrix navigation, Excel range selection. |
+| **📶 Offline** | `htmx-offline.ts` | `htmx-offline.js` | 1.84 KB | FIFO transaction journal with exponential backoff | IndexedDB mutation queues with exponential retry backoff and online sync. |
+| **🛠️ DevTools** | `htmx-devtools.ts` | `htmx-devtools.js` | 5.90 KB | Telemetry bridge & SARIF 2.1.0 diagnostic stream | Real-time signal inspector, swap latency timing metrics, `@diag` HUD. |
+| **🖼️ Canvas** | `htmx-canvas.ts` | `htmx-canvas.js` | 1.61 KB | Layer-indexed spatial node graph with live connector routing | Draggable node diagrams, automatic connector/bézier routing between nodes, per-node layer resolution. |
+| **📱 Appz** | `appz.ts` | `appz.js` | 7.53 KB | 0–9 Photoshop-style layer stack, viewport OS modes & coroutine channels | `app-shellui`, `app-bar`, `app-seg`, `app-layer`, `app-navbar`, bottom sheets, joystick HUD, haptics, hardware/network/battery bridge. |
 
 ---
 

@@ -261,8 +261,291 @@ if (typeof window !== 'undefined') {
   }, { threshold: 0.1 });
 }
 
+// -----------------------------------------------------------------------------
+// Universal `hx-component` Functions (`fn`), State (`-1|0|1`), Actions & Blips
+// -----------------------------------------------------------------------------
+export function formatBytes(bytes: number, decimals = 2): string {
+  if (!Number.isFinite(bytes) || bytes === 0) return '0 B';
+  const k = 1024;
+  const units = ['B', 'KB', 'MB', 'GB', 'TB'];
+  const i = Math.min(units.length - 1, Math.floor(Math.log(Math.abs(bytes)) / Math.log(k)));
+  return `${(bytes / Math.pow(k, i)).toFixed(i === 0 ? 0 : decimals)} ${units[i]}`;
+}
+
+export function formatRelTime(input: string | number | Date): string {
+  const ts = input instanceof Date ? input.getTime() : (typeof input === 'number' ? input : Date.parse(String(input)));
+  if (!Number.isFinite(ts)) return String(input);
+  const diffSec = Math.round((ts - Date.now()) / 1000);
+  const abs = Math.abs(diffSec);
+  const rtf = typeof Intl !== 'undefined' && Intl.RelativeTimeFormat ? new Intl.RelativeTimeFormat('en', { numeric: 'auto' }) : null;
+  const fmt = (val: number, unit: Intl.RelativeTimeFormatUnit) => rtf ? rtf.format(val, unit) : `${Math.abs(val)} ${unit}${Math.abs(val) === 1 ? '' : 's'} ${val < 0 ? 'ago' : 'from now'}`;
+  if (abs < 60) return fmt(diffSec, 'second');
+  if (abs < 3600) return fmt(Math.round(diffSec / 60), 'minute');
+  if (abs < 86400) return fmt(Math.round(diffSec / 3600), 'hour');
+  return fmt(Math.round(diffSec / 86400), 'day');
+}
+
+export function applyMask(raw: string, pattern: string): string {
+  const digits = raw.replace(/\W/g, '');
+  let out = '', di = 0;
+  for (let i = 0; i < pattern.length && di < digits.length; i++) {
+    const ch = pattern[i];
+    if (ch === '9' || ch === '#' || ch === 'A') {
+      out += digits[di++];
+    } else {
+      out += ch;
+    }
+  }
+  return out;
+}
+
+export function isKeyAllowed(key: string, filter: string): boolean {
+  if (key.length > 1) return true; // Control/Navigation keys
+  if (filter === 'int') return /^[0-9-]$/.test(key);
+  if (filter === 'num' || filter === 'decimal') return /^[0-9.-]$/.test(key);
+  if (filter === 'alpha') return /^[a-zA-Z\s]$/.test(key);
+  if (filter === 'alnum') return /^[a-zA-Z0-9]$/.test(key);
+  if (filter === 'hex') return /^[0-9a-fA-F]$/.test(key);
+  try { return new RegExp(filter).test(key); } catch { return true; }
+}
+
+let activeBlipEl: HTMLElement | null = null;
+export function showBlip(anchor: HTMLElement, spec: string): void {
+  if (activeBlipEl) { activeBlipEl.remove(); activeBlipEl = null; }
+  const isInput = spec.startsWith('input:');
+  const parts = (isInput ? spec.slice(6) : spec).split('|');
+  const promptText = parts[0] || 'Confirm?';
+  const okLabel = parts[1] || (isInput ? 'Save' : 'Yes');
+  const cancelLabel = parts[2] || 'No';
+
+  const blip = document.createElement('div');
+  blip.className = 'hx-blip fixed z-50 flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-900 text-white text-xs shadow-lg border border-slate-700';
+  const rect = anchor.getBoundingClientRect();
+  blip.style.top = `${Math.max(8, rect.top - 42)}px`;
+  blip.style.left = `${Math.max(8, rect.left)}px`;
+
+  if (isInput) {
+    const inp = document.createElement('input');
+    inp.type = 'text';
+    inp.placeholder = promptText;
+    inp.className = 'px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 text-white text-xs outline-none w-32';
+    const ok = document.createElement('button');
+    ok.type = 'button';
+    ok.textContent = okLabel;
+    ok.className = 'px-2 py-0.5 rounded bg-indigo-600 hover:bg-indigo-500 text-white font-semibold cursor-pointer';
+    ok.onclick = () => {
+      anchor.dispatchEvent(new CustomEvent('hx-blip:confirm', { bubbles: true, detail: { value: inp.value } }));
+      blip.remove(); activeBlipEl = null;
+    };
+    blip.append(inp, ok);
+    setTimeout(() => inp.focus(), 0);
+  } else {
+    const lbl = document.createElement('span');
+    lbl.textContent = promptText;
+    const ok = document.createElement('button');
+    ok.type = 'button';
+    ok.textContent = okLabel;
+    ok.className = 'px-2 py-0.5 rounded bg-rose-600 hover:bg-rose-500 text-white font-semibold cursor-pointer';
+    const no = document.createElement('button');
+    no.type = 'button';
+    no.textContent = cancelLabel;
+    no.className = 'px-1.5 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-slate-200 cursor-pointer';
+    ok.onclick = () => { anchor.dispatchEvent(new CustomEvent('hx-blip:confirm', { bubbles: true })); blip.remove(); activeBlipEl = null; };
+    no.onclick = () => { anchor.dispatchEvent(new CustomEvent('hx-blip:cancel', { bubbles: true })); blip.remove(); activeBlipEl = null; };
+    blip.append(lbl, ok, no);
+  }
+
+  document.body.appendChild(blip);
+  activeBlipEl = blip;
+}
+
+export function initPageFlip(el: HTMLElement): void {
+  if ((el as any)._hasPageFlip) return;
+  (el as any)._hasPageFlip = true;
+  el.style.transformStyle = 'preserve-3d';
+  el.style.transformOrigin = 'left center';
+  el.style.transition = 'transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.65s ease';
+  el.addEventListener('click', () => {
+    const flipped = el.getAttribute('data-flipped') === '1';
+    el.setAttribute('data-flipped', flipped ? '0' : '1');
+    el.style.transform = flipped ? 'perspective(1200px) rotateY(0deg)' : 'perspective(1200px) rotateY(-165deg)';
+    el.dispatchEvent(new CustomEvent('hx-vibe:pageflip', { bubbles: true, detail: { flipped: !flipped } }));
+  });
+}
+
+export function initDock(el: HTMLElement): void {
+  if ((el as any)._hasDock) return;
+  (el as any)._hasDock = true;
+  el.classList.add('inline-flex', 'items-end', 'gap-2', 'px-3', 'py-2', 'rounded-2xl', 'border', 'border-border', 'bg-background/80', 'backdrop-blur');
+  const items = Array.from(el.children) as HTMLElement[];
+  items.forEach(item => { item.style.transition = 'transform 0.15s ease-out'; item.style.transformOrigin = 'bottom center'; });
+  el.addEventListener('mousemove', (e: MouseEvent) => {
+    items.forEach(item => {
+      const r = item.getBoundingClientRect();
+      const dist = Math.abs(e.clientX - (r.left + r.width / 2));
+      const scale = Math.max(1, 1.55 - dist / 110);
+      item.style.transform = `scale(${scale.toFixed(2)}) translateY(${-((scale - 1) * 14).toFixed(1)}px)`;
+    });
+  });
+  el.addEventListener('mouseleave', () => {
+    items.forEach(item => { item.style.transform = 'scale(1) translateY(0)'; });
+  });
+}
+
+export function initNumberTicker(el: HTMLElement): void {
+  if ((el as any)._hasTicker) return;
+  (el as any)._hasTicker = true;
+  const from = parseFloat(el.getAttribute('from') || '0');
+  const to = parseFloat(el.getAttribute('to') || el.textContent || '0');
+  const dur = parseInt(el.getAttribute('duration') || '900', 10);
+  const dec = parseInt(el.getAttribute('decimals') || '0', 10);
+  const pre = el.getAttribute('prefix') || '';
+  const suf = el.getAttribute('suffix') || '';
+  if (!Number.isFinite(to)) return;
+  const start = performance.now();
+  const step = (now: number) => {
+    const t = Math.min(1, (now - start) / dur);
+    const eased = 1 - Math.pow(1 - t, 3);
+    const val = from + (to - from) * eased;
+    el.textContent = `${pre}${val.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec })}${suf}`;
+    if (t < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+export function initMarquee(el: HTMLElement): void {
+  if ((el as any)._hasMarquee) return;
+  (el as any)._hasMarquee = true;
+  el.style.overflow = 'hidden';
+  el.style.display = 'flex';
+  const track = el.firstElementChild as HTMLElement | null;
+  if (!track) return;
+  const speed = parseInt(el.getAttribute('duration') || '16000', 10);
+  track.style.display = 'flex';
+  track.style.gap = track.style.gap || '1.5rem';
+  track.style.width = 'max-content';
+  if (typeof track.animate === 'function') {
+    const anim = track.animate(
+      [{ transform: 'translateX(0%)' }, { transform: 'translateX(-50%)' }],
+      { duration: speed, iterations: Infinity, easing: 'linear' }
+    );
+    el.addEventListener('mouseenter', () => anim.pause());
+    el.addEventListener('mouseleave', () => anim.play());
+  }
+}
+
+export function initBeam(el: HTMLElement): void {
+  if ((el as any)._hasBeam) return;
+  (el as any)._hasBeam = true;
+  const fromSel = el.getAttribute('from'), toSel = el.getAttribute('to');
+  if (!fromSel || !toSel) return;
+  const fromEl = document.querySelector(fromSel) as HTMLElement | null;
+  const toEl = document.querySelector(toSel) as HTMLElement | null;
+  if (!fromEl || !toEl) return;
+  const parent = el.parentElement || document.body;
+  const pr = parent.getBoundingClientRect(), r1 = fromEl.getBoundingClientRect(), r2 = toEl.getBoundingClientRect();
+  const x1 = r1.left - pr.left + r1.width / 2, y1 = r1.top - pr.top + r1.height / 2;
+  const x2 = r2.left - pr.left + r2.width / 2, y2 = r2.top - pr.top + r2.height / 2;
+  const cx = (x1 + x2) / 2, cy = Math.min(y1, y2) - 40;
+  el.innerHTML = `<svg class="pointer-events-none w-full h-full overflow-visible"><path d="M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 6" class="text-indigo-500 animate-pulse"/></svg>`;
+}
+
+export function initComponents(root: HTMLElement | Document): void {
+  if (typeof document === 'undefined' || !root.querySelectorAll) return;
+
+  // 1. Universal `fn` formatters & input guards
+  root.querySelectorAll('[hx-fn], [fn]').forEach((el: any) => {
+    if (el._hxFnInit) return;
+    el._hxFnInit = true;
+    const fn = el.getAttribute('hx-fn') || el.getAttribute('fn') || '';
+    const raw = el.getAttribute('val') ?? el.value ?? el.textContent?.trim() ?? '';
+
+    if (fn === 'bytes') el.textContent = formatBytes(Number(raw));
+    else if (fn === 'rel-time') el.textContent = formatRelTime(raw);
+    else if (fn === 'number') {
+      const n = Number(raw);
+      if (Number.isFinite(n)) el.textContent = n.toLocaleString('en-US');
+    } else if (fn === 'date') {
+      const d = new Date(raw);
+      if (!isNaN(d.getTime())) el.textContent = d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+    } else if (fn.startsWith('mask:') && (el.tagName === 'INPUT')) {
+      const pat = fn.slice(5);
+      el.addEventListener('input', () => { el.value = applyMask(el.value, pat); });
+    } else if (fn.startsWith('keyfilter:') && (el.tagName === 'INPUT')) {
+      const flt = fn.slice(10);
+      el.addEventListener('keydown', (e: KeyboardEvent) => {
+        if (!e.ctrlKey && !e.metaKey && !isKeyAllowed(e.key, flt)) e.preventDefault();
+      });
+    } else if (fn === 'json' && (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT')) {
+      el.addEventListener('input', () => {
+        try { JSON.parse(el.value); el.style.borderColor = '#10b981'; } catch { el.style.borderColor = '#ef4444'; }
+      });
+    }
+  });
+
+  // 2. Universal `actions` & `hx-state="-1|0|1"`
+  root.querySelectorAll('[hx-actions], [actions], [hx-blips]').forEach((el: any) => {
+    if (el._hxActInit) return;
+    el._hxActInit = true;
+    const acts = (el.getAttribute('hx-actions') || el.getAttribute('actions') || '').split(/[\s,|]+/).filter(Boolean);
+    const blip = el.getAttribute('hx-blips');
+
+    if (blip) {
+      el.addEventListener('click', (e: Event) => { e.preventDefault(); showBlip(el, blip); });
+    }
+    if (acts.includes('copy')) {
+      el.addEventListener('click', () => {
+        const txt = el.getAttribute('data-copy') || el.textContent?.trim() || '';
+        navigator?.clipboard?.writeText?.(txt);
+        el.dispatchEvent(new CustomEvent('hx-action:copy', { bubbles: true, detail: { text: txt } }));
+      });
+    }
+    if (acts.includes('download')) {
+      el.addEventListener('click', () => {
+        const href = el.getAttribute('data-href') || el.getAttribute('href');
+        const fname = el.getAttribute('data-filename') || 'download.txt';
+        const a = document.createElement('a');
+        a.href = href || URL.createObjectURL(new Blob([el.getAttribute('data-content') || el.textContent || ''], { type: 'text/plain' }));
+        a.download = fname;
+        a.click();
+      });
+    }
+    if (acts.includes('toggle')) {
+      el.addEventListener('click', () => {
+        const cur = parseInt(el.getAttribute('hx-state') || '0', 10);
+        const next = cur === -1 ? 0 : (cur === 0 ? 1 : -1);
+        el.setAttribute('hx-state', String(next));
+        el.dispatchEvent(new CustomEvent('hx-state:change', { bubbles: true, detail: { state: next } }));
+      });
+    }
+    if (acts.includes('inplace')) {
+      el.addEventListener('click', () => {
+        if (el.querySelector('input')) return;
+        const orig = el.textContent?.trim() || '';
+        const inp = document.createElement('input');
+        inp.value = orig;
+        inp.className = 'px-1.5 py-0.5 border border-indigo-500 rounded text-xs outline-none';
+        el.textContent = '';
+        el.appendChild(inp);
+        inp.focus();
+        const done = (save: boolean) => {
+          el.textContent = save ? inp.value : orig;
+          if (save) el.dispatchEvent(new CustomEvent('hx-action:inplace', { bubbles: true, detail: { value: inp.value } }));
+        };
+        inp.addEventListener('blur', () => done(true), { once: true });
+        inp.addEventListener('keydown', (ke) => {
+          if (ke.key === 'Enter') inp.blur();
+          if (ke.key === 'Escape') { inp.onblur = null; done(false); }
+        });
+      });
+    }
+  });
+}
+
 export function initVibe(root: HTMLElement | Document): void {
   if (typeof document === 'undefined') return;
+
+  initComponents(root);
 
   // Viewport in-view animations
   if (viewObserver) {
@@ -286,6 +569,20 @@ export function initVibe(root: HTMLElement | Document): void {
   const splitEls = (root.querySelectorAll ? root.querySelectorAll('[hx-vibe-split]') : []) as NodeListOf<HTMLElement>;
   splitEls.forEach(initSplitText);
 
+  // Unified `hx-vibe` decorative & kinetic scopes (`pageflip`, `aura`, `shine`)
+  root.querySelectorAll?.('[hx-vibe]').forEach((el: any) => {
+    const v = el.getAttribute('hx-vibe') || '';
+    if (v.includes('pageflip')) initPageFlip(el);
+    if (v.includes('aura')) el.classList.add('shadow-[0_0_24px_rgba(99,102,241,0.35)]');
+    if (v.includes('shine')) el.classList.add('ring-1', 'ring-indigo-400/50');
+  });
+
+  // New HxVibe Primitives
+  root.querySelectorAll?.('hx-dock, [hx-dock]').forEach((el: any) => initDock(el));
+  root.querySelectorAll?.('hx-number-ticker, [hx-number-ticker]').forEach((el: any) => initNumberTicker(el));
+  root.querySelectorAll?.('hx-marquee, [hx-marquee]').forEach((el: any) => initMarquee(el));
+  root.querySelectorAll?.('hx-beam, [hx-beam]').forEach((el: any) => initBeam(el));
+
   // Blast buttons
   const blastEls = (root.querySelectorAll ? root.querySelectorAll('[hx-vpx-blast]') : []) as NodeListOf<HTMLElement>;
   blastEls.forEach(el => {
@@ -303,6 +600,17 @@ export const HxVibe = {
   init3DTilt,
   initMagnetic,
   initSplitText,
+  initPageFlip,
+  initDock,
+  initNumberTicker,
+  initMarquee,
+  initBeam,
+  initComponents,
+  showBlip,
+  formatBytes,
+  formatRelTime,
+  applyMask,
+  isKeyAllowed,
   triggerBlast,
   init: initVibe
 };

@@ -12,22 +12,22 @@ Raw and gzip figures below are exact byte counts, and `tests/benchmarks.test.ts`
 
 | Micro-Engine | Responsibility | Raw | Gzipped |
 | :--- | :--- | ---: | ---: |
-| **htmx-bolt.js** | Fine-grained signals, zero-eval parser, auto-fallback | 120,834 B | 26,572 B |
-| **htmx-flash.js** | In-memory fuzzy search & TypedArray columnar queries | 17,235 B | 4,367 B |
-| **htmx-form.js** | Declarative validation, optimistic UI & undo/redo | 17,988 B | 4,527 B |
-| **htmx-vibe.js** | FLIP layout animation & damped-harmonic physics | 11,933 B | 3,335 B |
-| **htmx-a11y.js** | Focus trap, roving tabindex & 2D matrix navigation | 11,966 B | 3,120 B |
-| **htmx-virtual.js** | 1D/2D bi-directional viewport virtualization | 13,997 B | 3,348 B |
-| **htmx-grid.js** | Data grid: column resize, reorder & CSV export | 40,406 B | 9,649 B |
-| **htmx-calc.js** | Reactive formula engine & Kahn DAG topological sort | 11,897 B | 3,253 B |
-| **htmx-offline.js** | IndexedDB offline cache & 409 conflict resolution | 7,914 B | 2,379 B |
-| **htmx-devtools.js** | Signal graph inspector & `@diag` telemetry | 25,709 B | 6,883 B |
-| **htmx-canvas.js** | Spatial node diagram engine | 7,514 B | 2,192 B |
-| **htmx-sim.js** | Kinetic particle physics, swarm boids & 2D simulation | 25,536 B | 6,138 B |
-| **appz.js** | App shell, `app-seg`/`app-layer` stacking, hardware bridge | 36,776 B | 9,439 B |
-| **TOTAL (13 engines)** | **Complete full-stack frontend capability** | **349,705 B** | **85,202 B** |
+| **htmx-bolt.js** | Fine-grained signals, zero-eval parser, auto-fallback | 61,027 B | 20,336 B |
+| **htmx-flash.js** | In-memory fuzzy search & TypedArray columnar queries | 8,166 B | 3,366 B |
+| **htmx-form.js** | Declarative validation, optimistic UI & undo/redo | 9,485 B | 3,550 B |
+| **htmx-vibe.js** | FLIP layout animation & damped-harmonic physics | 16,544 B | 6,023 B |
+| **htmx-a11y.js** | Focus trap, roving tabindex & 2D matrix navigation | 6,245 B | 2,408 B |
+| **htmx-virtual.js** | 1D/2D bi-directional viewport virtualization | 8,616 B | 2,687 B |
+| **htmx-grid.js** | Data grid: column resize, reorder & CSV export | 26,301 B | 8,173 B |
+| **htmx-calc.js** | Reactive formula engine & Kahn DAG topological sort | 5,960 B | 2,348 B |
+| **htmx-offline.js** | IndexedDB offline cache & 409 conflict resolution | 4,513 B | 1,880 B |
+| **htmx-devtools.js** | Signal graph inspector & `@diag` telemetry | 18,073 B | 6,044 B |
+| **htmx-canvas.js** | Spatial node diagram engine | 3,674 B | 1,650 B |
+| **htmx-sim.js** | Kinetic particle physics, swarm boids & 2D simulation | 13,537 B | 4,849 B |
+| **appz.js** | App shell, `app-seg`/`app-layer` stacking, hardware bridge | 21,933 B | 7,709 B |
+| **TOTAL (13 engines)** | **Complete full-stack frontend capability** | **204,074 B** | **71,023 B** |
 
-The gzip total is the sum of the per-file gzip figures, which is the honest number because engines are served as separate requests. The CI bundle budget in `.github/workflows/ci.yml` enforces a **350,000 B** ceiling on the uncompressed `public/htmx-*.js` + `public/appz.js` total; the current total is **349,705 B** (~99.9% of budget).
+The gzip total is the sum of the per-file gzip figures, which is the honest number because engines are served as separate requests. The CI bundle budget in `.github/workflows/ci.yml` enforces a **350,000 B** ceiling on the uncompressed `public/htmx-*.js` + `public/appz.js` total; the current total is **204,074 B** (~58.3% of budget).
 
 *For comparison, `react-dom` alone is ~130 KB raw / ~42 KB gzip — before any state management library (Zustand/Redux), router, component primitives, physics, or virtualized grid is added.*
 

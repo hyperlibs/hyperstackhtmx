@@ -24,6 +24,7 @@ const COMPONENTS = [
   "smart-tire-pressure-tpms","smart-turn-by-turn-nav","smart-uv-index-dial","smart-weather-hero",
   "smart-wind-compass",
   "hy-hook",
+  "hx-component",
   "pgx-hud",
   "bio-profile",
   "bio-links"
@@ -138,7 +139,7 @@ async function buildComponentPage(slug: string): Promise<string> {
       </header>
 
       <main class="flex-1 p-6 lg:p-10 max-w-4xl">
-        ${isGettingStarted || slug === "text" || slug === "metatext" || slug === "metagrid" ? `
+        ${isGettingStarted || slug === "text" || slug === "metatext" || slug === "metagrid" || slug === "hx-component" ? `
           ${sourceHtml}
         ` : `
         <!-- Title -->

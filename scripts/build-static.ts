@@ -35,6 +35,7 @@ const COMPONENTS = [
   "smart-tire-pressure-tpms","smart-turn-by-turn-nav","smart-uv-index-dial","smart-weather-hero",
   "smart-wind-compass",
   "hy-hook",
+  "hx-component",
   "pgx-hud"
 ];
 
@@ -125,7 +126,7 @@ function buildComponentPage(slug: string): string {
         <a href="https://github.com/hyperlibs/hyperstack" target="_blank" class="text-xs text-muted-foreground hover:text-foreground">GitHub ↗</a>
       </header>
       <div class="flex-1 p-8 max-w-5xl mx-auto w-full space-y-8">
-        ${GETTING_STARTED.includes(slug) || slug === "text" || slug === "metatext" || slug === "metagrid" ? `
+        ${GETTING_STARTED.includes(slug) || slug === "text" || slug === "metatext" || slug === "metagrid" || slug === "hx-component" ? `
           ${sourceHtml}
         ` : `
         <div class="space-y-2">
