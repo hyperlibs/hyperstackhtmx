@@ -26,7 +26,7 @@
 | **HxOffline** | `htmx-offline.js` | 1.84KB | IndexedDB offline mutation queue, optimistic local persistence, automatic sync on reconnect, 409 conflict resolution. |
 | **HxDevTools**| `htmx-devtools.js`| 5.90KB | In-browser visualizer (`Hyperstack.devtools`), reactive signal inspector, mutation timeline profiler. |
 | **HxSim** | `htmx-sim.js` | 4.74KB | Kinetic particle physics, Boids flocking, N-body orbital dynamics, elastic momentum, Conway Life. |
-| **HxCanvas** | `htmx-canvas.js` | 1.61KB | Layer-indexed spatial node graph (`hx-canvas`), draggable nodes, automatic connector routing between nodes. |
+| **HxCanvas** | `htmx-canvas.js` | 3.37KB | Layer-indexed spatial node graph (`hx-canvas`), draggable nodes, automatic connector routing between nodes. |
 | **Appz** | `appz.js` | 7.53KB | Mobile & spatial OS shell: `<app-shellui>`, `<app-bar>`, `<app-seg>`, `<app-layer level="0..9">`, `<app-navbar>`, bottom sheets, joystick HUD, haptics, coroutine channels (`AppzChan`). |
 
 ---

@@ -20,6 +20,9 @@ export type { LiveDiagEvent, DiagCategory, DiagSeverity } from './htmx-devtools'
 export { HxCalc, CalcEngine, cellToCoords, coordsToCell, expandRange } from './htmx-calc';
 export { HxSim, SimCanvasRunner, Vec2, Boid, GravitySimulation, CollisionSimulation, LifeSimulation, SlimeSimulation } from './htmx-sim';
 export { Appz, AppzChan, AppzNavigator, HardwareBridge, applySegmentLayerStyles, getAppzChannel } from './appz';
-export { initCanvasEngine, updateCanvasConnections, getCanvasLayer } from './htmx-canvas';
+export { initCanvasEngine, updateCanvasConnections, getCanvasLayer, canSlotAccept, computeSlotInsertIndex, moveNodeToSlot, selectCanvasNode } from './htmx-canvas';
+export type { CanvasNodeState, SlotDropDetail, SelectNodeDetail } from './htmx-canvas';
+export { splitMxTableRow, escapeMxCell, formatMxTableRow, isMxSeparatorRow, parseMxTable, serializeMxTable, parsePinDirective, formatPinDirective } from './mx-table';
+export type { MxPinCoords, MxTableData } from './mx-table';
 export { HyHook, HyperHookEngine, HyperPlane, HyperFlag, HyperFrameCodec } from './hy-hook';
 export type { HyperFrame, HySwapStrategy, HyHookEvent, HySubscription, HyHookDiagnostics } from './hy-hook';

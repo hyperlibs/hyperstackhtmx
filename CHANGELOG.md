@@ -6,6 +6,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.2.0] - 2026-12-02
+
+### Added
+- **Flow-Slot Dropzones & Selection Primitives (`src/htmx-canvas.ts`)**: Extended `HxCanvas` with domain-agnostic layout builder primitives for visual editors:
+  - `[hx-drag="flow"]` + `[hx-slot]` dropzone reordering (`canSlotAccept` honoring `[hx-accepts]` & `[hx-max-items]`, `computeSlotInsertIndex`, `moveNodeToSlot`) dispatching `hx-slot-drop` events without forcing `position: absolute`.
+  - `[hx-selectable]` selection & focus-lease dispatch (`selectCanvasNode` -> `hx-stream:select` + `HxBolt.acquireLease`).
+- **`.mx` Escaped-Pipe Table Codec (`src/mx-table.ts`, `HxCanvas.mx`)**: Added single-line `.mx` table parser/serializer (`splitMxTableRow`, `escapeMxCell`, `formatMxTableRow`, `parseMxTable`, `serializeMxTable`) matching HMLR's `parser_mx.rs` (`\|` and `\n` escaping) plus `@pin(x, y, layerz)` spatial coordinate helpers.
+
+---
+
 ## [1.1.0] - 2026-11-26
 
 ### Added

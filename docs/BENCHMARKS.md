@@ -22,12 +22,12 @@ Raw and gzip figures below are exact byte counts, and `tests/benchmarks.test.ts`
 | **htmx-calc.js** | Reactive formula engine & Kahn DAG topological sort | 5,960 B | 2,348 B |
 | **htmx-offline.js** | IndexedDB offline cache & 409 conflict resolution | 4,513 B | 1,880 B |
 | **htmx-devtools.js** | Signal graph inspector & `@diag` telemetry | 18,073 B | 6,044 B |
-| **htmx-canvas.js** | Spatial node diagram engine | 3,674 B | 1,650 B |
+| **htmx-canvas.js** | Spatial node diagram engine | 8,613 B | 3,451 B |
 | **htmx-sim.js** | Kinetic particle physics, swarm boids & 2D simulation | 13,537 B | 4,849 B |
 | **appz.js** | App shell, `app-seg`/`app-layer` stacking, hardware bridge | 21,933 B | 7,709 B |
-| **TOTAL (13 engines)** | **Complete full-stack frontend capability** | **204,074 B** | **71,023 B** |
+| **TOTAL (13 engines)** | **Complete full-stack frontend capability** | **209,013 B** | **72,824 B** |
 
-The gzip total is the sum of the per-file gzip figures, which is the honest number because engines are served as separate requests. The CI bundle budget in `.github/workflows/ci.yml` enforces a **350,000 B** ceiling on the uncompressed `public/htmx-*.js` + `public/appz.js` total; the current total is **204,074 B** (~58.3% of budget).
+The gzip total is the sum of the per-file gzip figures, which is the honest number because engines are served as separate requests. The CI bundle budget in `.github/workflows/ci.yml` enforces a **350,000 B** ceiling on the uncompressed `public/htmx-*.js` + `public/appz.js` total; the current total is **209,013 B** (~58.3% of budget).
 
 *For comparison, `react-dom` alone is ~130 KB raw / ~42 KB gzip — before any state management library (Zustand/Redux), router, component primitives, physics, or virtualized grid is added.*
 

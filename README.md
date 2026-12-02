@@ -5,7 +5,7 @@
   <p><em>Zero Virtual DOM. Zero Hydration Mismatches. Zero Node/NPM build step required. Server remains the single source of truth.</em></p>
   <p>
     <a href="https://github.com/hyperlibs/hyperstack/actions/workflows/ci.yml"><img src="https://github.com/hyperlibs/hyperstack/actions/workflows/ci.yml/badge.svg" alt="CI Status"></a>
-    <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/release-v1.1.0-blue?style=flat-square" alt="Release"></a>
+    <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/release-v1.2.0-blue?style=flat-square" alt="Release"></a>
     <a href="https://unpkg.com/htmx.org@4.0.0/"><img src="https://img.shields.io/badge/htmx-4.0.0_core-black?style=flat-square&logo=htmx" alt="HTMX 4 Core"></a>
     <a href="https://www.hyperstackhtmx.org"><img src="https://img.shields.io/badge/Cloudflare-Live_Deployment-F38020?logo=cloudflare&style=flat-square" alt="Cloudflare Deployment"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-purple?style=flat-square" alt="License"></a>
@@ -122,7 +122,7 @@ Hyperstack = HTMX 4 (Modern DOM & Fetch Hypermedia Core)
 | **♿ A11y** | `htmx-a11y.ts` | `htmx-a11y.js` | 2.35 KB | WAI-ARIA roving coordinate space navigation | Modal focus trapping (`hx-trap-focus`), roving tabindex, 2D matrix navigation, Excel range selection. |
 | **📶 Offline** | `htmx-offline.ts` | `htmx-offline.js` | 1.84 KB | FIFO transaction journal with exponential backoff | IndexedDB mutation queues with exponential retry backoff and online sync. |
 | **🛠️ DevTools** | `htmx-devtools.ts` | `htmx-devtools.js` | 5.90 KB | Telemetry bridge & SARIF 2.1.0 diagnostic stream | Real-time signal inspector, swap latency timing metrics, `@diag` HUD. |
-| **🖼️ Canvas** | `htmx-canvas.ts` | `htmx-canvas.js` | 1.61 KB | Layer-indexed spatial node graph with live connector routing | Draggable node diagrams, automatic connector/bézier routing between nodes, per-node layer resolution. |
+| **🖼️ Canvas** | `htmx-canvas.ts` | `htmx-canvas.js` | 3.37 KB | Layer-indexed spatial node graph with live connector routing | Draggable node diagrams, automatic connector/bézier routing between nodes, per-node layer resolution. |
 | **📱 Appz** | `appz.ts` | `appz.js` | 7.53 KB | 0–9 Photoshop-style layer stack, viewport OS modes & coroutine channels | `app-shellui`, `app-bar`, `app-seg`, `app-layer`, `app-navbar`, bottom sheets, joystick HUD, haptics, hardware/network/battery bridge. |
 
 ---
@@ -131,7 +131,7 @@ Hyperstack = HTMX 4 (Modern DOM & Fetch Hypermedia Core)
 
 Hyperstack includes an automated, reproducible benchmark suite (`bun run benchmark`) measuring real runtime throughput and payload efficiency. Full table, methodology and variance notes: [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 
-- **Complete 13-Engine Suite**: **340,702 B raw / 82,842 B gzipped** — smaller than `react-dom` alone before components or state libraries.
+- **Complete 13-Engine Suite**: **209,013 B raw / 72,824 B gzipped** — smaller than `react-dom` alone before components or state libraries.
 - **Atomic 2D Sparse Matrix**: **427,000+ cell writes / second** in $O(1)$ coordinate space.
 - **In-Memory Columnar Search**: **0.146 ms query latency** across 10,000 rows.
 - **DAG Topological Solver**: **0.15 ms cascade resolution** across 500-level formula dependencies.
