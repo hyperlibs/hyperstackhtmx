@@ -65,7 +65,7 @@ HX-Trigger: {"htmx:toast": {"message": "Position Closed", "type": "success"}}
 ---
 
 ### 5. Hyperhooks (`hy-hook`) Event & Webhook Streams
-Declarative real-time webhooks, event streaming, and bi-directional feeds over SSE, WebSockets, or WebTransport:
+Declarative real-time webhooks and event streaming over SSE and multi-tab `BroadcastChannel` mesh (with WebSockets and WebTransport on the v2.0 roadmap):
 
 ```html
 <div hy-hook="/api/live-orders" 

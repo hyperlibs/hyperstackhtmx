@@ -1,326 +1,1048 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://hyperstack.dev/schema/hyperstack.json",
-  "title": "Hyperstack Framework Attribute & Grammar Specification",
-  "description": "Formal machine-readable grammar, attribute rules, element targets, and scope definitions for Hyperstack.",
+  "title": "Hyperstack HTML Schema (Generated from schema/hyperstack.mx)",
   "version": "1.2.0",
-  "type": "object",
-  "properties": {
-    "version": { "type": "string", "const": "1.0.0" },
-    "engines": {
-      "type": "object",
-      "properties": {
-        "bolt": { "type": "string", "description": "Signal-based fine-grained reactive state engine & 2D sparse matrix" },
-        "flash": { "type": "string", "description": "In-memory typo-tolerant fuzzy search, multi-column filter & ColumnStore engine" },
-        "form": { "type": "string", "description": "Declarative validation state machine, cell transactions & optimistic UI engine" },
-        "vibe": { "type": "string", "description": "60fps FLIP layout animation & physics engine" },
-        "a11y": { "type": "string", "description": "WAI-ARIA focus trap, roving tabindex & 2D matrix navigation engine" },
-        "virtual": { "type": "string", "description": "1D and 2D bi-directional viewport virtualization engine (100k+ rows)" },
-        "grid": { "type": "string", "description": "Enterprise Data Grid with column resize, reorder, and CSV export" },
-        "calc": { "type": "string", "description": "Zero-dependency reactive formula engine with topological sorting DAG" },
-        "offline": { "type": "string", "description": "IndexedDB offline cache & 409 conflict resolution engine" },
-        "devtools": { "type": "string", "description": "In-browser telemetry profiler, signal visualizer & state inspector" },
-        "canvas": { "type": "string", "description": "Spatial node diagram engine" },
-        "sim": { "type": "string", "description": "Kinetic particle physics, swarm boids & 2D canvas simulation engine" },
-        "appz": { "type": "string", "description": "Mobile & spatial OS shell, 0-9 layer stacking, hardware bridge & coroutine channels" }
-      }
-    },
+  "canonicalSource": "schema/hyperstack.mx",
+  "description": "Generated JSON Schema interop projection from schema/hyperstack.mx.",
+  "definitions": {
     "attributes": {
       "type": "object",
       "properties": {
-        "hx-state": {
-          "description": "Declares local reactive component state context.",
+        "hx-get": {
+          "engine": "htmx4",
+          "description": "Issues HTMX 4 HTTP GET request and swaps HTML partial",
           "type": "string",
-          "allowedElements": ["*"],
-          "formats": ["json", "js-object"],
-          "preferredAlternative": "<script type=\"application/json\" hx-state>...</script>",
-          "example": "hx-state=\"{ count: 0, open: false }\""
+          "example": "hx-get=\"/api/users\""
+        },
+        "hx-post": {
+          "engine": "htmx4",
+          "description": "Issues HTMX 4 HTTP POST request",
+          "type": "string",
+          "example": "hx-post=\"/api/save\""
+        },
+        "hx-put": {
+          "engine": "htmx4",
+          "description": "Issues HTMX 4 HTTP PUT request",
+          "type": "string",
+          "example": "hx-put=\"/api/item/1\""
+        },
+        "hx-delete": {
+          "engine": "htmx4",
+          "description": "Issues HTMX 4 HTTP DELETE request",
+          "type": "string",
+          "example": "hx-delete=\"/api/item/1\""
+        },
+        "hx-patch": {
+          "engine": "htmx4",
+          "description": "Issues HTMX 4 HTTP PATCH request",
+          "type": "string",
+          "example": "hx-patch=\"/api/item/1\""
+        },
+        "hx-target": {
+          "engine": "htmx4",
+          "description": "CSS selector specifying swap target container",
+          "type": "string",
+          "example": "hx-target=\"#main-panel\""
+        },
+        "hx-swap": {
+          "engine": "htmx4",
+          "description": "Swap strategy (innerHTML, outerHTML, morph, beforeend)",
+          "type": "string",
+          "example": "hx-swap=\"innerHTML\""
+        },
+        "hx-trigger": {
+          "engine": "htmx4",
+          "description": "Event trigger specification with delay/throttle/changed filters",
+          "type": "string",
+          "example": "hx-trigger=\"keyup changed delay:300ms\""
+        },
+        "hx-ext": {
+          "engine": "htmx4",
+          "description": "Enables HTMX 4 extension via registerExtension",
+          "type": "string",
+          "example": "hx-ext=\"reactive\""
+        },
+        "hx-select": {
+          "engine": "htmx4",
+          "description": "CSS selector extracted from HTML response fragment",
+          "type": "string",
+          "example": "hx-select=\"#table-body\""
+        },
+        "hx-select-oob": {
+          "engine": "htmx4",
+          "description": "Out-of-band swap selectors in response fragment",
+          "type": "string",
+          "example": "hx-select-oob=\"#toast-slot\""
+        },
+        "hx-indicator": {
+          "engine": "htmx4",
+          "description": "Request in-flight loading indicator selector",
+          "type": "string",
+          "example": "hx-indicator=\"#spinner\""
+        },
+        "hx-push-url": {
+          "engine": "htmx4",
+          "description": "Pushes URL into browser History API on swap",
+          "type": "string",
+          "example": "hx-push-url=\"true\""
+        },
+        "hx-replace-url": {
+          "engine": "htmx4",
+          "description": "Replaces current browser History URL on swap",
+          "type": "string",
+          "example": "hx-replace-url=\"true\""
+        },
+        "hx-params": {
+          "engine": "htmx4",
+          "description": "Filters submitted request parameters",
+          "type": "string",
+          "example": "hx-params=\"not csrf_token\""
+        },
+        "hx-headers": {
+          "engine": "htmx4",
+          "description": "Additional HTTP headers serialized with request",
+          "type": "json_or_mx",
+          "example": "hx-headers='{\"X-View\":\"compact\"}'"
+        },
+        "hx-vals": {
+          "engine": "htmx4",
+          "description": "Additional parameter values merged into request",
+          "type": "json_or_mx",
+          "example": "hx-vals='{\"page\":1}'"
+        },
+        "hx-vars": {
+          "engine": "htmx4",
+          "description": "Computed parameter values for request",
+          "type": "expression",
+          "example": "hx-vars=\"ts:Date.now()\""
+        },
+        "hx-include": {
+          "engine": "htmx4",
+          "description": "Extra form/input selectors included in request",
+          "type": "string",
+          "example": "hx-include=\"#filter-form\""
+        },
+        "hx-sync": {
+          "engine": "htmx4",
+          "description": "Coordinated request queue/abort strategy",
+          "type": "string",
+          "example": "hx-sync=\"this:replace\""
+        },
+        "hx-boost": {
+          "engine": "htmx4",
+          "description": "Progressively enhances links and forms into HTMX requests",
+          "type": "boolean",
+          "example": "hx-boost=\"true\""
+        },
+        "hx-confirm": {
+          "engine": "htmx4",
+          "description": "Interactive confirmation prompt before request dispatch",
+          "type": "string",
+          "example": "hx-confirm=\"Delete record?\""
+        },
+        "hx-disabled-elt": {
+          "engine": "htmx4",
+          "description": "Elements disabled while request is active",
+          "type": "string",
+          "example": "hx-disabled-elt=\"this\""
+        },
+        "hx-disinherit": {
+          "engine": "htmx4",
+          "description": "Disables HTMX attribute inheritance for subtree",
+          "type": "string",
+          "example": "hx-disinherit=\"*\""
+        },
+        "hx-encoding": {
+          "engine": "htmx4",
+          "description": "Overrides request content encoding (e.g. multipart/form-data)",
+          "type": "string",
+          "example": "hx-encoding=\"multipart/form-data\""
+        },
+        "hx-history": {
+          "engine": "htmx4",
+          "description": "Controls snapshot participation in HTMX history",
+          "type": "boolean",
+          "example": "hx-history=\"false\""
+        },
+        "hx-history-elt": {
+          "engine": "htmx4",
+          "description": "Marks container snapshot element for history navigation",
+          "type": "boolean",
+          "example": "hx-history-elt"
+        },
+        "hx-preserve": {
+          "engine": "htmx4",
+          "description": "Preserves element identity across HTMX swaps",
+          "type": "boolean",
+          "example": "hx-preserve=\"true\""
+        },
+        "hx-prompt": {
+          "engine": "htmx4",
+          "description": "Prompts user input sent via HX-Prompt header",
+          "type": "string",
+          "example": "hx-prompt=\"Reason for change\""
+        },
+        "hx-request": {
+          "engine": "htmx4",
+          "description": "Per-element timeout/credentials config",
+          "type": "json_or_mx",
+          "example": "hx-request='{\"timeout\":3000}'"
+        },
+        "hx-config": {
+          "engine": "htmx4",
+          "description": "HTMX 4 inline meta/config override",
+          "type": "json_or_mx",
+          "example": "hx-config='{\"defaultSwap\":\"innerHTML\"}'"
+        },
+        "hx-state": {
+          "engine": "bolt",
+          "description": "Declares zero-eval scoped reactive signal state (supports \\<script type=\"text/mx\" hx-state\\>)",
+          "type": "json_or_mx",
+          "example": "hx-state='{ \"count\": 0 }'"
+        },
+        "hx-url-sync": {
+          "engine": "bolt",
+          "description": "Bi-directional URLSearchParams sync for specified signal keys",
+          "type": "string",
+          "example": "hx-url-sync=\"q,tab,page\""
         },
         "hx-computed": {
-          "description": "Declares memoized derived reactive properties.",
-          "type": "string",
-          "allowedElements": ["*"],
-          "requires": ["hx-state"],
-          "example": "hx-computed=\"{ total: price * qty, isValid: count > 0 }\""
+          "engine": "bolt",
+          "description": "Read-only derived reactive signal getters",
+          "type": "expression",
+          "example": "hx-computed='{ \"total\": \"price * qty\" }'"
         },
         "hx-effect": {
-          "description": "Runs a side effect function whenever tracked signal dependencies mutate.",
-          "type": "string",
-          "allowedElements": ["*"],
-          "example": "hx-effect=\"console.log('Count updated:', count)\""
+          "engine": "bolt",
+          "description": "Side-effect expression re-run on reactive dependency change",
+          "type": "expression",
+          "example": "hx-effect=\"document.title = title\""
         },
         "hx-model": {
-          "description": "Two-way data binding for form controls.",
-          "type": "string",
-          "allowedElements": ["input", "textarea", "select"],
-          "modifiers": ["lazy", "number", "trim"],
-          "example": "hx-model.number=\"item.qty\""
+          "engine": "bolt",
+          "description": "Two-way reactive binding on form inputs/selects/textareas",
+          "type": "expression",
+          "example": "hx-model=\"email\""
         },
         "hx-text": {
-          "description": "Binds element innerText to a reactive expression.",
-          "type": "string",
-          "allowedElements": ["*"],
+          "engine": "bolt",
+          "description": "Safe textContent binding (XSS immune)",
+          "type": "expression",
           "example": "hx-text=\"user.name\""
         },
         "hx-html": {
-          "description": "Binds element innerHTML to a reactive expression.",
-          "type": "string",
-          "allowedElements": ["*"],
-          "securityWarning": "Ensure content is sanitized against XSS.",
-          "example": "hx-html=\"item.badgeHtml\""
+          "engine": "bolt",
+          "description": "Dynamic innerHTML binding",
+          "type": "expression",
+          "example": "hx-html=\"badgeHtml\""
         },
         "hx-show": {
-          "description": "Toggles element visibility using CSS display property with transition hooks.",
-          "type": "string",
-          "allowedElements": ["*"],
+          "engine": "bolt",
+          "description": "Reactive display visibility toggle",
+          "type": "expression",
           "example": "hx-show=\"isOpen\""
         },
         "hx-if": {
-          "description": "Structural conditional mounting/unmounting of DOM elements.",
-          "type": "string",
-          "allowedElements": ["template", "*"],
-          "example": "<template hx-if=\"isLoggedIn\"><div>Welcome</div></template>"
+          "engine": "bolt",
+          "description": "Conditional structural comment-anchor mount/unmount",
+          "type": "expression",
+          "example": "hx-if=\"rows.length > 0\""
         },
         "hx-for": {
-          "description": "Structural list loop rendering on template elements.",
-          "type": "string",
-          "allowedElements": ["template"],
-          "syntax": "item in items | (item, index) in items",
-          "example": "<template hx-for=\"(item, idx) in items\"><div>...</div></template>"
+          "engine": "bolt",
+          "description": "Keyed template array loop repeater",
+          "type": "expression",
+          "example": "hx-for=\"item in items\""
         },
         "hx-class": {
-          "description": "Conditionally applies CSS classes from an object map or string expression.",
-          "type": "string",
-          "allowedElements": ["*"],
-          "example": "hx-class=\"{ 'bg-primary text-white': active, 'opacity-50': disabled }\""
+          "engine": "bolt",
+          "description": "Conditional CSS class toggle object",
+          "type": "expression",
+          "example": "hx-class='{ \"bg-emerald-50\": active }'"
         },
         "hx-style": {
-          "description": "Dynamically sets inline CSS styles from an object map.",
+          "engine": "bolt",
+          "description": "Reactive inline style object binding",
+          "type": "expression",
+          "example": "hx-style='{ \"width\": pct + \"%\" }'"
+        },
+        "hx-ref": {
+          "engine": "bolt",
+          "description": "Registers DOM element handle into $refs dictionary",
           "type": "string",
-          "allowedElements": ["*"],
-          "example": "hx-style=\"{ width: progress + '%', color: themeColor }\""
+          "example": "hx-ref=\"searchInput\""
+        },
+        "hx-action": {
+          "engine": "bolt",
+          "description": "Executes zero-eval click/trigger action in reactive scope",
+          "type": "expression",
+          "example": "hx-action=\"count = count + 1\""
+        },
+        "hx-actions": {
+          "engine": "bolt",
+          "description": "Multi-step action chain attached to control",
+          "type": "expression",
+          "example": "hx-actions=\"open = false\""
+        },
+        "hx-on": {
+          "engine": "bolt",
+          "description": "Attaches DOM event listener with modifiers (prefix hx-on:*)",
+          "type": "expression",
+          "example": "hx-on:keydown.escape=\"open = false\""
+        },
+        "hx-attr-src": {
+          "engine": "bolt",
+          "description": "Dynamic reactive image/media src binding",
+          "type": "expression",
+          "example": "hx-attr-src=\"previewUrl\""
+        },
+        "hx-can": {
+          "engine": "bolt",
+          "description": "Client RBAC permission gate mapped from HX-User-Permissions",
+          "type": "string",
+          "example": "hx-can=\"order.write\""
+        },
+        "hx-role": {
+          "engine": "bolt",
+          "description": "Client RBAC role gate mapped from HX-User-Roles",
+          "type": "string",
+          "example": "hx-role=\"physician\""
+        },
+        "hx-auth": {
+          "engine": "bolt",
+          "description": "Composite RBAC auth rule binding",
+          "type": "string",
+          "example": "hx-auth=\"physician | admin\""
+        },
+        "hx-modal": {
+          "engine": "bolt",
+          "description": "Binds modal open/close state controller",
+          "type": "string",
+          "example": "hx-modal=\"confirmDialog\""
+        },
+        "hx-undoable": {
+          "engine": "bolt",
+          "description": "Enables element/state snapshot history for $undo/$redo",
+          "type": "boolean",
+          "example": "hx-undoable"
+        },
+        "hx-undo": {
+          "engine": "bolt",
+          "description": "Trigger button invoking $undo() in active scope",
+          "type": "string",
+          "example": "hx-undo"
+        },
+        "hx-redo": {
+          "engine": "bolt",
+          "description": "Trigger button invoking $redo() in active scope",
+          "type": "string",
+          "example": "hx-redo"
         },
         "hx-cell": {
-          "description": "Binds DOM element directly to atomic 2D sparse matrix coordinates with O(1) fine-grained signal reactivity.",
+          "engine": "bolt",
+          "description": "Registers O(1) sparse matrix subscriber cell \"row,col\" or \"row:col\"",
           "type": "string",
-          "allowedElements": ["*"],
-          "example": "hx-cell=\"42,5\" hx-matrix=\"portfolio\""
+          "example": "hx-cell=\"0,1\""
+        },
+        "hx-cell-active": {
+          "engine": "bolt",
+          "description": "Active cell highlight coordinate binding",
+          "type": "string",
+          "example": "hx-cell-active=\"selectedCell\""
         },
         "hx-matrix": {
-          "description": "Assigns sparse matrix namespace context.",
+          "engine": "bolt",
+          "description": "Names sparse matrix namespace for hxMatrixUpdate deltas",
           "type": "string",
-          "allowedElements": ["*"],
-          "example": "hx-matrix=\"portfolio\""
+          "example": "hx-matrix=\"market_depth\""
+        },
+        "hx-matrix-cell": {
+          "engine": "bolt",
+          "description": "Alternative sparse matrix cell coordinate attribute",
+          "type": "string",
+          "example": "hx-matrix-cell=\"2:4\""
+        },
+        "hx-stream": {
+          "engine": "bolt",
+          "description": "Enables collaborative patch stream & inverse delta support",
+          "type": "boolean",
+          "example": "hx-stream"
         },
         "hx-stream-batch": {
-          "description": "Enables 60fps RAF stream throttle and delta micro-batching for incoming SSE and WebSocket updates.",
+          "engine": "bolt",
+          "description": "Batches SSE matrix deltas at fixed FPS (e.g. 60fps)",
           "type": "string",
-          "enum": ["60fps", "30fps", "120fps"],
-          "allowedElements": ["*"],
           "example": "hx-stream-batch=\"60fps\""
         },
         "hx-virtual-2d": {
-          "description": "Enables bi-directional (X + Y) matrix viewport virtualization with pinned column support.",
+          "engine": "bolt",
+          "description": "Enables bi-directional X/Y matrix virtualization",
           "type": "boolean",
-          "allowedElements": ["*"],
-          "example": "hx-virtual-2d hx-pinned-left=\"2\" hx-virtual-row-height=\"32\""
+          "example": "hx-virtual-2d"
         },
         "hx-matrix-nav": {
-          "description": "Enables Excel-grade 2D roving tabindex, Shift+Arrow range selection, and ARIA grid keyboard navigation.",
+          "engine": "bolt",
+          "description": "Enables 2D ARIA matrix keyboard navigation",
           "type": "boolean",
-          "allowedElements": ["*"],
           "example": "hx-matrix-nav"
         },
+        "hx-calc": {
+          "engine": "bolt",
+          "description": "Topological spreadsheet formula expression for HxCalc DAG",
+          "type": "expression",
+          "example": "hx-calc=\"=SUM(A1:B5)\""
+        },
         "hx-pinned-left": {
-          "description": "Number of columns pinned sticky to the left viewport boundary in 2D virtualized grid.",
+          "engine": "bolt",
+          "description": "Sticky pinned columns on left edge in 2D grid",
           "type": "integer",
-          "allowedElements": ["*"],
-          "example": "hx-pinned-left=\"2\""
+          "example": "hx-pinned-left=\"1\""
         },
         "hx-pinned-right": {
-          "description": "Number of columns pinned sticky to the right viewport boundary in 2D virtualized grid.",
+          "engine": "bolt",
+          "description": "Sticky pinned columns on right edge in 2D grid",
           "type": "integer",
-          "allowedElements": ["*"],
           "example": "hx-pinned-right=\"1\""
         },
-        "hx-on": {
-          "description": "Attaches event listeners with modifiers. Short syntax: @event",
-          "type": "string",
-          "syntax": "hx-on:event.modifier=\"action\"",
-          "modifiers": ["prevent", "stop", "self", "once", "window", "document", "outside", "debounce.<ms>", "throttle.<ms>", "enter", "escape", "space", "tab"],
-          "example": "hx-on:click.prevent=\"count++\""
+        "hx-virtual-row-height": {
+          "engine": "bolt",
+          "description": "Fixed row height in px for 2D matrix virtualization",
+          "type": "integer",
+          "example": "hx-virtual-row-height=\"32\""
         },
-        "hx-action": {
-          "description": "Executes expression on element click with audio/motion feedback.",
-          "type": "string",
-          "allowedElements": ["*"],
-          "example": "hx-action=\"$toast('Saved!', 'success'); $sound('ping')\""
+        "hx-virtual-col-width": {
+          "engine": "bolt",
+          "description": "Fixed column width in px for 2D matrix virtualization",
+          "type": "integer",
+          "example": "hx-virtual-col-width=\"120\""
         },
-        "hx-transition": {
-          "description": "Enables CSS enter/leave transitions.",
+        "hx-layer": {
+          "engine": "bolt",
+          "description": "Photoshop-style 0..9 Z-index layer elevation",
+          "type": "integer",
+          "example": "hx-layer=\"9\""
+        },
+        "hx-slot": {
+          "engine": "bolt",
+          "description": "Named structural slot container for drag/compose primitives",
           "type": "string",
-          "presets": ["fade", "slide", "scale"],
-          "customClasses": ["hx-transition:enter", "hx-transition:enter-start", "hx-transition:enter-end", "hx-transition:leave", "hx-transition:leave-start", "hx-transition:leave-end"],
-          "example": "hx-transition=\"fade\""
+          "example": "hx-slot=\"sidebar\""
+        },
+        "hx-accepts": {
+          "engine": "bolt",
+          "description": "Space-separated allowed component slugs for hx-slot",
+          "type": "string",
+          "example": "hx-accepts=\"card metric-tile\""
+        },
+        "hx-selectable": {
+          "engine": "bolt",
+          "description": "Enables selection lease & active outline inside spatial container",
+          "type": "boolean",
+          "example": "hx-selectable"
+        },
+        "hx-component": {
+          "engine": "bolt",
+          "description": "Scoped reusable behavior identifier on HTML element",
+          "type": "string",
+          "example": "hx-component=\"metric-card\""
+        },
+        "hx-fn": {
+          "engine": "bolt",
+          "description": "Named declarative client behavior hook without custom TS",
+          "type": "string",
+          "example": "hx-fn=\"formatCurrency\""
+        },
+        "hx-blips": {
+          "engine": "bolt",
+          "description": "Live status indicator micro-blip binding",
+          "type": "string",
+          "example": "hx-blips=\"online\""
+        },
+        "objid": {
+          "engine": "bolt",
+          "description": "Universal deterministic node identifier for AI & stream patching",
+          "type": "string",
+          "example": "objid=\"blk_body_1\""
+        },
+        "docid": {
+          "engine": "bolt",
+          "description": "Root collaborative document identifier for lease bubbling",
+          "type": "string",
+          "example": "docid=\"doc_q4_plan\""
+        },
+        "sceneid": {
+          "engine": "bolt",
+          "description": "Root spatial viewport identifier",
+          "type": "string",
+          "example": "sceneid=\"scene_main\""
+        },
+        "compid": {
+          "engine": "grid",
+          "description": "CellRegistry/CellDirectives renderer identifier",
+          "type": "string",
+          "example": "compid=\"dropdown\""
+        },
+        "hx-flash-src": {
+          "engine": "flash",
+          "description": "JSON URL or dataset identifier to load into HxFlash columnar index",
+          "type": "string",
+          "example": "hx-flash-src=\"/api/users\""
+        },
+        "hx-flash-db": {
+          "engine": "flash",
+          "description": "Target HxFlash database store key",
+          "type": "string",
+          "example": "hx-flash-db=\"users\""
+        },
+        "hx-flash-search": {
+          "engine": "flash",
+          "description": "Binds 0ms fuzzy search input to HxFlash database",
+          "type": "string",
+          "example": "hx-flash-search"
+        },
+        "hx-flash-filter": {
+          "engine": "flash",
+          "description": "Multi-column exact/range filter control binding",
+          "type": "string",
+          "example": "hx-flash-filter=\"role\""
+        },
+        "hx-flash-sort": {
+          "engine": "flash",
+          "description": "Column sort toggle control for HxFlash database",
+          "type": "string",
+          "example": "hx-flash-sort=\"created_at\""
+        },
+        "hx-flash-limit": {
+          "engine": "flash",
+          "description": "Maximum rendered results returned by query",
+          "type": "integer",
+          "example": "hx-flash-limit=\"50\""
+        },
+        "hx-flash-empty": {
+          "engine": "flash",
+          "description": "Selector displayed when query yields 0 rows",
+          "type": "string",
+          "example": "hx-flash-empty=\"#no-results\""
         },
         "hx-validate": {
-          "description": "Pipes validation rules on inputs (required, email, min:N, max:N, numeric, match:fieldName).",
+          "engine": "form",
+          "description": "Declarative validation pipe rules (required | email | min:N | max:N | numeric | match:field)",
           "type": "string",
-          "allowedElements": ["input", "select", "textarea"],
           "example": "hx-validate=\"required|email|min:5\""
         },
         "hx-error-for": {
-          "description": "Renders active validation error string for specified form control.",
+          "engine": "form",
+          "description": "Targets active validation or HTTP 422 field error slot",
           "type": "string",
-          "allowedElements": ["*"],
           "example": "hx-error-for=\"email\""
         },
-        "hx-wizard": {
-          "description": "Enables multi-step wizard state machine with step validation gates.",
+        "hx-optimistic": {
+          "engine": "form",
+          "description": "Optimistic UI update with automatic rollback on 4xx/5xx error",
           "type": "boolean",
-          "allowedElements": ["form"],
-          "example": "<form hx-wizard>...</form>"
+          "example": "hx-optimistic"
+        },
+        "hx-wizard": {
+          "engine": "form",
+          "description": "Multi-step wizard state machine with validation gates",
+          "type": "boolean",
+          "example": "hx-wizard"
         },
         "hx-step": {
-          "description": "Declares wizard step index inside an hx-wizard form.",
+          "engine": "form",
+          "description": "Declares step index within an hx-wizard form",
           "type": "integer",
-          "allowedElements": ["fieldset", "div"],
           "example": "hx-step=\"1\""
         },
         "hx-depends": {
-          "description": "Cascading field dependency link (parent->child1,child2).",
+          "engine": "form",
+          "description": "Cascading field reset chain parent-\\>child1,child2",
           "type": "string",
-          "allowedElements": ["*"],
-          "example": "hx-depends=\"country->state,city\""
+          "example": "hx-depends=\"country-\\>state,city\""
         },
-        "hx-optimistic": {
-          "description": "Enables optimistic UI swaps with automatic rollback on 4xx/5xx network errors.",
-          "type": "boolean",
-          "allowedElements": ["form", "button", "div"],
-          "example": "hx-optimistic"
+        "hx-wizard-next": {
+          "engine": "form",
+          "description": "Selector/button advancing hx-wizard step",
+          "type": "string",
+          "example": "hx-wizard-next"
+        },
+        "hx-wizard-prev": {
+          "engine": "form",
+          "description": "Selector/button moving back in hx-wizard",
+          "type": "string",
+          "example": "hx-wizard-prev"
+        },
+        "hx-wizard-next-text": {
+          "engine": "form",
+          "description": "Label override for Next button inside wizard",
+          "type": "string",
+          "example": "hx-wizard-next-text=\"Continue\""
+        },
+        "hx-wizard-submit-text": {
+          "engine": "form",
+          "description": "Label override for Final Submit button inside wizard",
+          "type": "string",
+          "example": "hx-wizard-submit-text=\"Submit Order\""
+        },
+        "hx-wizard-progress-bar": {
+          "engine": "form",
+          "description": "Progress bar fill element updated per step",
+          "type": "string",
+          "example": "hx-wizard-progress-bar"
         },
         "hx-virtual": {
-          "description": "Recycles DOM elements for 100k+ row datasets with top/bottom spacers.",
+          "engine": "virtual",
+          "description": "Enables 1D windowing DOM recycling for 100k+ rows",
           "type": "boolean",
-          "allowedElements": ["*"],
-          "example": "hx-virtual hx-virtual-height=\"40\" hx-virtual-buffer=\"10\""
+          "example": "hx-virtual"
         },
-        "hx-flash-search": {
-          "description": "Binds instant 0ms client-side fuzzy search input to in-memory database.",
-          "type": "string",
-          "allowedElements": ["input"],
-          "example": "hx-flash-search hx-flash-db=\"users\" hx-target=\"#results\""
+        "hx-virtual-item": {
+          "engine": "virtual",
+          "description": "Template prototype row inside hx-virtual viewport",
+          "type": "boolean",
+          "example": "hx-virtual-item"
         },
-        "hx-flash-filter": {
-          "description": "Binds multi-column filter control to in-memory database.",
-          "type": "string",
-          "allowedElements": ["select", "input"],
-          "example": "hx-flash-filter=\"role\" hx-flash-db=\"users\" hx-target=\"#results\""
+        "hx-virtual-height": {
+          "engine": "virtual",
+          "description": "Item row height in pixels",
+          "type": "integer",
+          "example": "hx-virtual-height=\"40\""
         },
-        "hx-flash-sort": {
-          "description": "Binds sort column header to in-memory database.",
+        "hx-virtual-buffer": {
+          "engine": "virtual",
+          "description": "Overscan row buffer count",
+          "type": "integer",
+          "example": "hx-virtual-buffer=\"10\""
+        },
+        "hx-virtual-src": {
+          "engine": "virtual",
+          "description": "Dataset endpoint feeding virtual list",
           "type": "string",
-          "allowedElements": ["*"],
-          "example": "hx-flash-sort=\"created_at\" hx-flash-db=\"users\" hx-target=\"#results\""
+          "example": "hx-virtual-src=\"/api/logs\""
+        },
+        "hx-grid": {
+          "engine": "grid",
+          "description": "Initializes EnterpriseDataGrid interactive sortable/filterable grid",
+          "type": "boolean",
+          "example": "hx-grid"
+        },
+        "hx-grid-src": {
+          "engine": "grid",
+          "description": "JSON URL or window global key providing grid rows",
+          "type": "string",
+          "example": "hx-grid-src=\"/api/erp-invoices.json\""
+        },
+        "hx-grid-row-height": {
+          "engine": "grid",
+          "description": "Virtualized grid row height in pixels",
+          "type": "integer",
+          "example": "hx-grid-row-height=\"42\""
+        },
+        "hx-grid-threshold": {
+          "engine": "grid",
+          "description": "Row count threshold switching local Flash sort/search to server HTMX pagination",
+          "type": "integer",
+          "example": "hx-grid-threshold=\"5000\""
+        },
+        "hx-grid-row": {
+          "engine": "grid",
+          "description": "Marks headless \\<template hx-grid-row\\> row renderer slot",
+          "type": "string",
+          "example": "\\<template hx-grid-row\\>"
+        },
+        "hx-grid-toolbar": {
+          "engine": "grid",
+          "description": "Marks headless toolbar override slot for grid",
+          "type": "string",
+          "example": "\\<div hx-grid-toolbar\\>"
+        },
+        "hx-offline": {
+          "engine": "offline",
+          "description": "Marks container/form as offline-queueable via IndexedDB sync engine",
+          "type": "boolean",
+          "example": "hx-offline"
+        },
+        "hx-cache": {
+          "engine": "offline",
+          "description": "Enables Stale-While-Revalidate IndexedDB HTML cache (max-age or swr)",
+          "type": "string",
+          "example": "hx-cache=\"swr:60s\""
+        },
+        "hx-prefetch": {
+          "engine": "offline",
+          "description": "Prefetches hover/visible HTMX link fragments into IndexedDB cache",
+          "type": "string",
+          "example": "hx-prefetch=\"hover\""
+        },
+        "hx-offline-indicator": {
+          "engine": "offline",
+          "description": "Element automatically displaying online/offline connectivity badge",
+          "type": "boolean",
+          "example": "hx-offline-indicator"
+        },
+        "hx-offline-queue-count": {
+          "engine": "offline",
+          "description": "Element displaying count of queued offline IndexedDB mutations",
+          "type": "boolean",
+          "example": "hx-offline-queue-count"
+        },
+        "hx-transition": {
+          "engine": "vibe",
+          "description": "CSS transition preset name (fade, slide, scale)",
+          "type": "string",
+          "example": "hx-transition=\"fade\""
+        },
+        "hx-vibe": {
+          "engine": "vibe",
+          "description": "General Vibe animation/physics effect preset",
+          "type": "string",
+          "example": "hx-vibe=\"spring\""
         },
         "hx-vibe-flip": {
-          "description": "Enables 60fps First-Last-Invert-Play (FLIP) layout animations on reordering.",
+          "engine": "vibe",
+          "description": "Enables 60fps FLIP layout animations on reordering",
           "type": "boolean",
-          "allowedElements": ["*"],
           "example": "hx-vibe-flip"
         },
         "hx-vibe-card": {
-          "description": "Enables interactive 3D perspective tilt following mouse movement.",
+          "engine": "vibe",
+          "description": "3D perspective card tilt following pointer",
           "type": "boolean",
-          "allowedElements": ["*"],
           "example": "hx-vibe-card"
         },
-        "hx-vlt-glare": {
-          "description": "Adds holographic specular sheen glare overlay on 3D cards.",
+        "hx-vibe-tilt": {
+          "engine": "vibe",
+          "description": "Tactile cursor tilt preset on surface",
           "type": "boolean",
-          "allowedElements": ["*"],
+          "example": "hx-vibe-tilt"
+        },
+        "hx-vlt-glare": {
+          "engine": "vibe",
+          "description": "Specular sheen glare overlay on 3D tilted cards",
+          "type": "boolean",
           "example": "hx-vlt-glare"
         },
         "hx-vibe-magnetic": {
-          "description": "Enables elastic magnetic snapping to cursor pointer.",
+          "engine": "vibe",
+          "description": "Elastic magnetic cursor attraction factor",
           "type": "string",
-          "allowedElements": ["*"],
           "example": "hx-vibe-magnetic=\"0.4\""
         },
         "hx-vibe-split": {
-          "description": "Kinetic typography engine splitting text into staggered 3D span reveals.",
+          "engine": "vibe",
+          "description": "Kinetic text splitting into chars, words, or lines",
           "type": "string",
-          "enum": ["chars", "words", "lines"],
-          "allowedElements": ["h1", "h2", "h3", "p", "span", "div"],
           "example": "hx-vibe-split=\"chars\""
         },
-        "hx-vpx-blast": {
-          "description": "Explosive radial shockwave dispersing surrounding elements with physics impulses.",
-          "type": "boolean",
-          "allowedElements": ["button", "div"],
-          "example": "hx-vpx-blast hx-vpx-radius=\"300\" hx-vpx-force=\"50\""
-        },
-        "hx-tick": {
-          "description": "Evaluates a reactive expression on every frame of the 120 FPS game loop ticker.",
-          "type": "string",
-          "allowedElements": ["*"],
-          "example": "hx-tick=\"angle += 0.02 * dt\""
-        },
         "hx-vibe-stagger": {
-          "description": "Staggers animation delay across children elements.",
+          "engine": "vibe",
+          "description": "Stagger delay across child entrance animations",
           "type": "string",
-          "allowedElements": ["*"],
           "example": "hx-vibe-stagger=\"40ms\""
         },
         "hx-vibe-view": {
-          "description": "Scroll-triggered animation using IntersectionObserver.",
+          "engine": "vibe",
+          "description": "IntersectionObserver scroll-reveal classes",
           "type": "string",
-          "allowedElements": ["*"],
-          "example": "hx-vibe-view=\"opacity-100 translate-y-0\" hx-vibe-initial=\"opacity-0 translate-y-4\""
+          "example": "hx-vibe-view=\"opacity-100\""
+        },
+        "hx-vibe-initial": {
+          "engine": "vibe",
+          "description": "Initial pre-reveal classes for hx-vibe-view",
+          "type": "string",
+          "example": "hx-vibe-initial=\"opacity-0\""
+        },
+        "hx-vibe-once": {
+          "engine": "vibe",
+          "description": "Trigger scroll reveal only once",
+          "type": "boolean",
+          "example": "hx-vibe-once"
+        },
+        "hx-vibe-physics": {
+          "engine": "vibe",
+          "description": "Damped harmonic spring presets",
+          "type": "string",
+          "example": "hx-vibe-physics=\"snappy\""
+        },
+        "hx-vpx-blast": {
+          "engine": "vibe",
+          "description": "Radial shockwave particle impulse on trigger",
+          "type": "boolean",
+          "example": "hx-vpx-blast"
+        },
+        "hx-vpx-radius": {
+          "engine": "vibe",
+          "description": "Blast shockwave pixel radius",
+          "type": "integer",
+          "example": "hx-vpx-radius=\"300\""
+        },
+        "hx-vpx-force": {
+          "engine": "vibe",
+          "description": "Blast radial impulse strength",
+          "type": "integer",
+          "example": "hx-vpx-force=\"50\""
+        },
+        "hx-vpx-target": {
+          "engine": "vibe",
+          "description": "CSS selector matching blast-affected nodes",
+          "type": "string",
+          "example": "hx-vpx-target=\".chip\""
+        },
+        "hx-tick": {
+          "engine": "vibe",
+          "description": "Expression evaluated on shared RAF game loop tick",
+          "type": "expression",
+          "example": "hx-tick=\"angle += 0.02 * dt\""
+        },
+        "hx-number-ticker": {
+          "engine": "vibe",
+          "description": "Smooth animated numeric counter display",
+          "type": "boolean",
+          "example": "hx-number-ticker"
+        },
+        "hx-marquee": {
+          "engine": "vibe",
+          "description": "Smooth CSS/RAF infinite marquee ticker",
+          "type": "boolean",
+          "example": "hx-marquee"
+        },
+        "hx-motion-flip": {
+          "engine": "vibe",
+          "description": "Alias enabling FLIP layout motion",
+          "type": "boolean",
+          "example": "hx-motion-flip"
+        },
+        "hx-motion-stagger": {
+          "engine": "vibe",
+          "description": "Alias stagger delay",
+          "type": "string",
+          "example": "hx-motion-stagger=\"40ms\""
+        },
+        "hx-motion-view": {
+          "engine": "vibe",
+          "description": "Alias IntersectionObserver reveal",
+          "type": "string",
+          "example": "hx-motion-view"
+        },
+        "hx-motion-initial": {
+          "engine": "vibe",
+          "description": "Alias pre-reveal classes",
+          "type": "string",
+          "example": "hx-motion-initial"
+        },
+        "hx-motion-once": {
+          "engine": "vibe",
+          "description": "Alias one-shot scroll reveal",
+          "type": "boolean",
+          "example": "hx-motion-once"
+        },
+        "hx-sim": {
+          "engine": "sim",
+          "description": "Kinetic particle / boids / gravity simulation preset",
+          "type": "string",
+          "example": "hx-sim=\"boids\""
+        },
+        "hx-sim-count": {
+          "engine": "sim",
+          "description": "Simulation entity/particle count",
+          "type": "integer",
+          "example": "hx-sim-count=\"120\""
+        },
+        "hx-sim-speed": {
+          "engine": "sim",
+          "description": "Simulation speed multiplier",
+          "type": "expression",
+          "example": "hx-sim-speed=\"1.5\""
+        },
+        "hx-sim-interactive": {
+          "engine": "sim",
+          "description": "Enables pointer attractor/repulsor physics",
+          "type": "boolean",
+          "example": "hx-sim-interactive"
+        },
+        "hx-sim-trails": {
+          "engine": "sim",
+          "description": "Enables phosphor velocity trails on simulation canvas",
+          "type": "boolean",
+          "example": "hx-sim-trails"
+        },
+        "hx-sim-particles": {
+          "engine": "sim",
+          "description": "Particle burst emitter count",
+          "type": "integer",
+          "example": "hx-sim-particles=\"60\""
+        },
+        "hx-sim-responsive": {
+          "engine": "sim",
+          "description": "Auto-scales simulation canvas to ResizeObserver parent",
+          "type": "boolean",
+          "example": "hx-sim-responsive"
+        },
+        "hx-sim-theme": {
+          "engine": "sim",
+          "description": "Color palette theme preset for simulation",
+          "type": "string",
+          "example": "hx-sim-theme=\"emerald\""
+        },
+        "hx-cosmos": {
+          "engine": "sim",
+          "description": "Enables full-screen procedural 3D solar/universe canvas mode",
+          "type": "boolean",
+          "example": "hx-cosmos"
+        },
+        "hx-canvas": {
+          "engine": "canvas",
+          "description": "Spatial node/wire diagram interactive canvas",
+          "type": "boolean",
+          "example": "hx-canvas"
+        },
+        "hx-drag": {
+          "engine": "canvas",
+          "description": "Marks node draggable inside spatial canvas/container",
+          "type": "boolean",
+          "example": "hx-drag"
+        },
+        "hx-drag-handle": {
+          "engine": "canvas",
+          "description": "Restricts drag initiation to handle child",
+          "type": "boolean",
+          "example": "hx-drag-handle"
+        },
+        "hx-snap": {
+          "engine": "canvas",
+          "description": "Grid snap step size in pixels",
+          "type": "integer",
+          "example": "hx-snap=\"16\""
+        },
+        "hx-connect": {
+          "engine": "canvas",
+          "description": "Declares wire connection endpoint identifier",
+          "type": "string",
+          "example": "hx-connect=\"out-1\""
+        },
+        "hx-connect-from": {
+          "engine": "canvas",
+          "description": "Wire source port id",
+          "type": "string",
+          "example": "hx-connect-from=\"nodeA:out\""
+        },
+        "hx-connect-to": {
+          "engine": "canvas",
+          "description": "Wire destination port id",
+          "type": "string",
+          "example": "hx-connect-to=\"nodeB:in\""
+        },
+        "hx-dock": {
+          "engine": "mfx",
+          "description": "Interactive macOS-style magnification dock",
+          "type": "boolean",
+          "example": "hx-dock"
+        },
+        "hx-beam": {
+          "engine": "mfx",
+          "description": "Animated SVG connector beam between DOM nodes",
+          "type": "boolean",
+          "example": "hx-beam"
+        },
+        "hx-pull-refresh": {
+          "engine": "appz",
+          "description": "Pull-to-refresh HTMX trigger endpoint inside Appz shell",
+          "type": "string",
+          "example": "hx-pull-refresh=\"/api/feed\""
+        },
+        "hx-chan-send": {
+          "engine": "appz",
+          "description": "Dispatches payload into named AppzChan\\<T\\> channel",
+          "type": "string",
+          "example": "hx-chan-send=\"nav_events\""
         },
         "hx-trap-focus": {
-          "description": "WAI-ARIA compliant modal focus trapping for dialogs and sheets.",
+          "engine": "a11y",
+          "description": "WAI-ARIA modal keyboard Tab focus trapping",
           "type": "boolean",
-          "allowedElements": ["*"],
           "example": "hx-trap-focus"
         },
+        "hx-roving": {
+          "engine": "a11y",
+          "description": "Roving tabindex keyboard arrow navigation",
+          "type": "boolean",
+          "example": "hx-roving"
+        },
         "scaleui": {
-          "description": "Enables fluid responsive component resizing testing.",
+          "engine": "a11y",
+          "description": "Enables fluid preview viewport scale factor",
           "type": "string",
-          "enum": ["1"],
           "example": "scaleui=\"1\""
+        },
+        "hy-hook": {
+          "engine": "hy-hook",
+          "description": "SSE + BroadcastChannel real-time hyperhook stream URL",
+          "type": "string",
+          "example": "hy-hook=\"/api/doc/stream\""
+        },
+        "hy-target": {
+          "engine": "hy-hook",
+          "description": "Swap target for incoming hy-hook SSE messages",
+          "type": "string",
+          "example": "hy-target=\"#live-feed\""
+        },
+        "hy-action": {
+          "engine": "hy-hook",
+          "description": "Mutation action (innerHTML, append, merge, patch) for hy-hook",
+          "type": "string",
+          "example": "hy-action=\"merge\""
+        },
+        "hy-channel": {
+          "engine": "hy-hook",
+          "description": "Cross-tab BroadcastChannel mesh room identifier",
+          "type": "string",
+          "example": "hy-channel=\"room-1\""
+        },
+        "hy-trigger": {
+          "engine": "hy-hook",
+          "description": "Event filter triggering outbound/inbound hy-hook",
+          "type": "string",
+          "example": "hy-trigger=\"hx-stream:patch\""
+        },
+        "hy-ai-stream": {
+          "engine": "hy-hook",
+          "description": "Streaming token receiver binding for LLM/SSE output",
+          "type": "string",
+          "example": "hy-ai-stream=\"#ai-out\""
         }
       }
     },
-    "scopeVariables": {
-      "description": "Variables and HyperFX action helpers accessible inside expressions and event actions",
-      "properties": {
-        "$store": { "description": "Global shared reactive stores (e.g. $store.auth.user)" },
-        "$refs": { "description": "Dictionary of elements tagged with hx-ref=\"name\"" },
-        "$el": { "description": "The current DOM element" },
-        "$event": { "description": "The native DOM event in actions" },
-        "$form": { "description": "Form state object: { valid, dirty, touched, errors }" },
-        "$copy": { "description": "HyperFX: Copies string to clipboard ($copy('text'))" },
-        "$toast": { "description": "HyperFX: Emits global toast notification ($toast('Saved!', 'success'))" },
-        "$sound": { "description": "HyperFX: Synthesizes Web Audio tone ($sound('ping' | 'click' | 'whoosh' | 'success' | 'error'))" },
-        "$blast": { "description": "HyperFX: Triggers radial explosive shockwave ($blast({ radius: 300, force: 50 }))" },
-        "$focus": { "description": "HyperFX: Focuses target element ($focus('#input'))" },
-        "$toggle": { "description": "HyperFX: Inverts boolean state ($toggle('open'))" },
-        "$undo": { "description": "HyperFX: Triggers state history undo ($undo())" },
-        "$redo": { "description": "HyperFX: Triggers state history redo ($redo())" },
-        "$exportCSV": { "description": "HyperFX: Triggers instant client-side CSV download ($exportCSV('#grid', 'data.csv'))" }
-      }
-    },
+    "customElements": [
+      "app-bar",
+      "app-bottom-sheet",
+      "app-control-center",
+      "app-gauge",
+      "app-joystick",
+      "app-keypad",
+      "app-layer",
+      "app-lockscreen",
+      "app-multitask",
+      "app-navbar",
+      "app-seg",
+      "app-shellui",
+      "app-statusbar",
+      "app-swipeout",
+      "app-thermostat",
+      "hx-beam",
+      "hx-dock",
+      "hx-layer",
+      "hx-marquee",
+      "hx-number-ticker",
+      "hx-partial",
+      "meta-grid"
+    ],
+    "scopeVariables": {},
     "errorCatalog": {
-      "HYPERSTACK-BOLT-001": "Invalid JSON/JS syntax in hx-state or <script type=\"application/json\" hx-state>",
+      "HYPERSTACK-BOLT-001": "Invalid JSON/JS/MX syntax in hx-state or \\<script type=\"text/mx\" hx-state\\>",
       "HYPERSTACK-BOLT-002": "Circular dependency detected in hx-computed property",
-      "HYPERSTACK-BOLT-003": "Invalid hx-for expression syntax. Expected 'item in list' or '(item, index) in list'",
-      "HYPERSTACK-BOLT-004": "Referenced undefined property or store in expression",
-      "HYPERSTACK-BOLT-005": "Possible typo in attribute name (autocorrect suggestion provided)",
-      "HYPERSTACK-FORM-001": "Form validation failed on submit",
-      "HYPERSTACK-FLASH-001": "Flash database queried before initialization or fetch error",
-      "HYPERSTACK-CALC-001": "Formula syntax error in hx-calc expression",
-      "HYPERSTACK-CALC-002": "Circular reference (#CYCLE!) in spreadsheet formula DAG"
+      "HYPERSTACK-BOLT-003": "Invalid hx-for expression syntax (expected item in list or (item, index) in list)",
+      "HYPERSTACK-BOLT-004": "Referenced undefined property or store in reactive expression",
+      "HYPERSTACK-BOLT-005": "Unknown hx-* attribute detected (typo guard suggestion emitted)"
     }
   }
 }

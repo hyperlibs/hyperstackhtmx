@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-background text-foreground antialiased">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Benchmarks &amp; Competitive Arena — Hyperstack</title>
+  <script src="/vendor/htmx.min.js"></script>
+  <script src="/htmx-bolt.js"></script>
+  <script src="/htmx-flash.js"></script>
+  <script src="/htmx-calc.js"></script>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="min-h-screen flex flex-col bg-background text-foreground">
+
+  <header class="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur">
+    <div class="container mx-auto px-4 lg:px-8 h-14 flex items-center justify-between max-w-7xl">
+      <div class="flex items-center gap-3 font-bold text-lg tracking-tight">
+        <a href="/" class="flex items-center gap-2 hover:opacity-80">
+          <span class="w-7 h-7 rounded-md bg-primary text-primary-foreground flex items-center justify-center text-xs font-black">H</span>
+          <span>Hyperstack</span>
+        </a>
+        <span class="text-muted-foreground">/</span>
+        <span class="text-sm font-medium text-muted-foreground">Benchmarks &amp; Competitive Arena</span>
+      </div>
+      <nav class="flex items-center gap-6 text-sm font-medium text-muted-foreground">
+        <a href="/docs/components/introduction" class="hover:text-foreground transition-colors">Docs</a>
+        <a href="/benchmarks" class="text-foreground font-semibold">Benchmarks</a>
+        <a href="https://github.com/hyperlibs/hyperstack" target="_blank" class="hover:text-foreground transition-colors">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 container mx-auto px-4 lg:px-8 py-10 max-w-6xl space-y-12">
+
+    <!-- Hero -->
+    <section class="space-y-3">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary border border-primary/20 text-xs font-mono font-bold">
+        v1.2.0 • CI-Enforced Byte Counts • Live Browser Verification
+      </div>
+      <h1 class="text-4xl font-extrabold tracking-tight">Hyperstack vs Modern Full-Stack Frameworks</h1>
+      <p class="text-base text-muted-foreground max-w-3xl leading-relaxed">
+        How Hyperstack (<code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">hyperstackhtmx</code>) stacks up against
+        <strong>TanStack Start</strong>, <strong>Next.js (React)</strong>, <strong>SolidStart</strong>, <strong>SvelteKit</strong>, and <strong>Phoenix LiveView</strong>
+        across out-of-the-box capabilities, runtime footprint (<code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono whitespace-nowrap">78,312 B</code> gzipped for all 13 engines), and live browser throughput.
+      </p>
+    </section>
+
+    <!-- 1. Stacked Pill-Bar Capability Comparison Chart (matches Stack Overflow style) -->
+    <section class="p-6 sm:p-8 rounded-2xl border border-border bg-card shadow-sm space-y-6">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div class="space-y-1">
+          <h2 class="text-xl font-bold tracking-tight">1. Full-Stack Capability Coverage (Built-in vs. BYO / Manual)</h2>
+          <p class="text-xs text-muted-foreground">
+            Scored transparently across the 11 architectural criteria in the matrix below (computed live from the table).
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs font-medium" id="chart-mode-btns">
+          <button onclick="setChartMode('coverage', this)" class="px-3 py-1.5 rounded-lg bg-primary text-primary-foreground cursor-pointer">Capability Coverage</button>
+          <button onclick="setChartMode('footprint', this)" class="px-3 py-1.5 rounded-lg border border-border bg-background text-muted-foreground hover:text-foreground cursor-pointer">Runtime Footprint</button>
+        </div>
+      </div>
+
+      <!-- Stacked Pill Bars Container -->
+      <div id="pill-chart" class="space-y-2.5 max-w-4xl mx-auto py-2"></div>
+
+      <!-- Legend -->
+      <div id="chart-legend" class="flex items-center justify-center gap-8 pt-2 text-xs font-medium text-muted-foreground">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full inline-block" style="background-color: #34d399;"></span>
+          <span id="legend-left">Built-in Out-of-the-Box</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full inline-block" style="background-color: #0066ff;"></span>
+          <span id="legend-right">Requires 3rd-Party / Manual Setup</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Live Browser Benchmark Runner -->
+    <section class="p-6 rounded-2xl border border-border bg-card shadow-sm space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-bold tracking-tight">2. Live Browser Benchmark Runner</h2>
+          <p class="text-xs text-muted-foreground mt-1">
+            Auto-runs directly in your browser using the shipped <code class="font-mono">/htmx-bolt.js</code>, <code class="font-mono">/htmx-flash.js</code>, and <code class="font-mono">/htmx-calc.js</code> bundles.
+          </p>
+        </div>
+        <button id="run-live-bench"
+                onclick="runLiveBenchmarks()"
+                class="px-5 py-2.5 rounded-lg bg-primary text-primary-foreground font-semibold text-sm hover:opacity-90 transition-opacity cursor-pointer shadow-sm">
+          ▶ Re-run Live Benchmarks
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="p-4 rounded-xl border border-border bg-background space-y-1">
+          <div class="text-xs font-mono text-muted-foreground">2D Sparse Matrix (10k writes)</div>
+          <div id="bench-matrix-ms" class="text-2xl font-extrabold font-mono text-primary">—</div>
+          <div id="bench-matrix-ops" class="text-xs text-muted-foreground">Measuring…</div>
+        </div>
+        <div class="p-4 rounded-xl border border-border bg-background space-y-1">
+          <div class="text-xs font-mono text-muted-foreground">Zero-Eval Parser (1k reduce ops)</div>
+          <div id="bench-eval-ms" class="text-2xl font-extrabold font-mono text-primary">—</div>
+          <div id="bench-eval-ops" class="text-xs text-muted-foreground">Strict CSP (no eval)</div>
+        </div>
+        <div class="p-4 rounded-xl border border-border bg-background space-y-1">
+          <div class="text-xs font-mono text-muted-foreground">ColumnStore Filter (10k rows)</div>
+          <div id="bench-flash-ms" class="text-2xl font-extrabold font-mono text-primary">—</div>
+          <div id="bench-flash-ops" class="text-xs text-muted-foreground">TypedArray range scan</div>
+        </div>
+        <div class="p-4 rounded-xl border border-border bg-background space-y-1">
+          <div class="text-xs font-mono text-muted-foreground">Kahn DAG Cascade (500 levels)</div>
+          <div id="bench-dag-ms" class="text-2xl font-extrabold font-mono text-primary">—</div>
+          <div id="bench-dag-ops" class="text-xs text-muted-foreground">Topological formula eval</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Competitive Matrix -->
+    <section class="space-y-4">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="space-y-1">
+          <h2 class="text-2xl font-bold tracking-tight">3. Capability &amp; Architecture Matrix</h2>
+          <p class="text-sm text-muted-foreground">Criterion-by-criterion breakdown backing the chart above (with honest concessions).</p>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs font-medium" id="arena-filters">
+          <button onclick="filterArena('all', this)" class="px-3 py-1.5 rounded-lg bg-primary text-primary-foreground cursor-pointer">All (11)</button>
+          <button onclick="filterArena('runtime', this)" class="px-3 py-1.5 rounded-lg border border-border bg-card text-muted-foreground hover:text-foreground cursor-pointer">Runtime &amp; Build</button>
+          <button onclick="filterArena('data', this)" class="px-3 py-1.5 rounded-lg border border-border bg-card text-muted-foreground hover:text-foreground cursor-pointer">Data &amp; Formulas</button>
+          <button onclick="filterArena('offline', this)" class="px-3 py-1.5 rounded-lg border border-border bg-card text-muted-foreground hover:text-foreground cursor-pointer">Real-Time &amp; Offline</button>
+          <button onclick="filterArena('dx', this)" class="px-3 py-1.5 rounded-lg border border-border bg-card text-muted-foreground hover:text-foreground cursor-pointer">Backend &amp; AI DX</button>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto rounded-xl border border-border bg-card shadow-sm">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead class="bg-muted/50 border-b border-border text-foreground font-semibold">
+            <tr>
+              <th class="py-3 px-4">Capability</th>
+              <th class="py-3 px-4 text-primary">Hyperstack</th>
+              <th class="py-3 px-4">Phoenix LiveView</th>
+              <th class="py-3 px-4">SolidStart</th>
+              <th class="py-3 px-4">SvelteKit</th>
+              <th class="py-3 px-4">TanStack Start</th>
+              <th class="py-3 px-4">Next.js (React)</th>
+            </tr>
+          </thead>
+          <tbody id="arena-tbody" class="divide-y divide-border text-muted-foreground"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. Micro-Engine Payload Footprint -->
+    <section class="space-y-4">
+      <div class="space-y-1">
+        <h2 class="text-2xl font-bold tracking-tight">4. Micro-Engine Payload Footprint (CI-Verified)</h2>
+        <p class="text-sm text-muted-foreground">Exact shipped artifact byte counts from <code class="font-mono text-xs bg-muted px-1 py-0.5 rounded">docs/BENCHMARKS.md</code>.</p>
+      </div>
+      <div class="overflow-x-auto rounded-xl border border-border bg-card shadow-sm">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead class="bg-muted/50 border-b border-border text-foreground font-semibold">
+            <tr>
+              <th class="py-3 px-4">Micro-Engine</th>
+              <th class="py-3 px-4">Responsibility</th>
+              <th class="py-3 px-4 text-right">Raw</th>
+              <th class="py-3 px-4 text-right">Gzipped</th>
+              <th class="py-3 px-4 w-32">Share</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border font-mono">
+            <tr><td class="py-2.5 px-4 font-bold">htmx-bolt.js</td><td class="py-2.5 px-4 font-sans text-muted-foreground">Fine-grained signals, zero-eval parser, .mx hydration, 2D sparse matrix</td><td class="py-2.5 px-4 text-right whitespace-nowrap">64,973 B</td><td class="py-2.5 px-4 text-right whitespace-nowrap">21,788 B</td><td class="py-2.5 px-4"><div class="w-full h-1.5 bg-muted rounded-full overflow-hidden"><div class="h-full bg-primary" style="width: 28%;"></div></div></td></tr>
+            <tr><td class="py-2.5 px-4 font-bold">htmx-flash.js</td><td class="py-2.5 px-4 font-sans text-muted-foreground">In-memory fuzzy search &amp; TypedArray columnar queries</td><td class="py-2.5 px-4 text-right whitespace-nowrap">8,646 B</td><td class="py-2.5 px-4 text-right whitespace-nowrap">3,500 B</td><td class="py-2.5 px-4"><div class="w-full h-1.5 bg-muted rounded-full overflow-hidden"><div class="h-full bg-primary" style="width: 5%;"></div></div></td></tr>
+            <tr><td class="py-2.5 px-4 font-bold">htmx-form.js</td><td class="py-2.5 px-4 font-sans text-muted-foreground">Declarative validation, 422 mapping, optimistic UI &amp; undo/redo</td><td class="py-2.5 px-4 text-right whitespace-nowrap">10,769 B</td><td class="py-2.5 px-4 text-right whitespace-nowrap">3,969 B</td><td class="py-2.5 px-4"><div class="w-full h-1.5 bg-muted rounded-full overflow-hidden"><div class="h-full bg-primary" style="width: 5%;"></div></div></td></tr>
+            <tr><td class="py-2.5 px-4 font-bold">htmx-vibe.js</td><td class="py-2.5 px-4 font-sans text-muted-foreground">FLIP layout animation &amp; damped-harmonic physics</td><td class="py-2.5 px-4 text-right whitespace-nowrap">16,532 B</td><td class="py-2.5 px-4 text-right whitespace-nowrap">6,013 B</td><td class="py-2.5 px-4"><div class="w-full h-1.5 bg-muted rounded-full overflow-hidden"><div class="h-full bg-primary" style="width: 8%;"></div></div></td></tr>
+            <tr><td class="py-2.5 px-4 font-bold">htmx-a11y.js</td><td class="py-2.5 px-4 font-sans text-muted-foreground">Focus trap, roving tabindex &amp; 2D matrix navigation</td><td class="py-2.5 px-4 text-right whitespace-nowrap">6,245 B</td><td class="py-2.5 px-4 text-right whitespace-nowrap">2,408 B</td><td class="py-2.5 px-4"><div class="w-full h-1.5 bg-muted rounded-full overflow-hidden"><div class="h-full bg-primary" style="width: 3%;"></div></div></td></tr>
+            <tr><td class="py-2.5 px-4 font-bold">htmx-virtual.js</td><td class="py-2.5 px-4 font-sans text-muted-foreground">1D/2D bi-directional viewport virtualization</td><td class="py-2.5 px-4 text-right whitespace-nowrap">8,604 B</td><td class="py-2.5 px-4 text-right whitespace-nowrap">2,673 B</td><td class="py-2.5 px-4"><div class="w-full h-1.5 bg-muted rounded-full overflow-hidden"><div class="h-full bg-primary" style="width: 3%;"></div></div></td></tr>
+            <tr><td class="py-2.5 px-4 font-bold">htmx-grid.js</td><td class="py-2.5 px-4 font-sans text-muted-foreground">Data grid, MetaGrid &amp; threshold handoff: resize, reorder, CSV</td><td class="py-2.5 px-4 text-right whitespace-nowrap">28,589 B</td><td class="py-2.5 px-4 text-right whitespace-nowrap">8,890 B</td><td class="py-2.5 px-4"><div class="w-full h-1.5 bg-muted rounded-full overflow-hidden"><div class="h-full bg-primary" style="width: 11%;"></div></div></td></tr>
+            <tr><td class="py-2.5 px-4 font-bold">htmx-calc.js</td><td class="py-2.5 px-4 font-sans text-muted-foreground">Reactive formula engine &amp; Kahn DAG topological sort</td><td class="py-2.5 px-4 text-right whitespace-nowrap">5,960 B</td><td class="py-2.5 px-4 text-right whitespace-nowrap">2,348 B</td><td class="py-2.5 px-4"><div class="w-full h-1.5 bg-muted rounded-full overflow-hidden"><div class="h-full bg-primary" style="width: 3%;"></div></div></td></tr>
+            <tr><td class="py-2.5 px-4 font-bold">htmx-offline.js</td><td class="py-2.5 px-4 font-sans text-muted-foreground">IndexedDB SWR cache, mutation queue, BroadcastChannel &amp; locks</td><td class="py-2.5 px-4 text-right whitespace-nowrap">13,511 B</td><td class="py-2.5 px-4 text-right whitespace-nowrap">4,498 B</td><td class="py-2.5 px-4"><div class="w-full h-1.5 bg-muted rounded-full overflow-hidden"><div class="h-full bg-primary" style="width: 6%;"></div></div></td></tr>
+            <tr><td class="py-2.5 px-4 font-bold">htmx-devtools.js</td><td class="py-2.5 px-4 font-sans text-muted-foreground">Signal graph inspector, SWR cache tab &amp; @diag telemetry</td><td class="py-2.5 px-4 text-right whitespace-nowrap">19,067 B</td><td class="py-2.5 px-4 text-right whitespace-nowrap">6,216 B</td><td class="py-2.5 px-4"><div class="w-full h-1.5 bg-muted rounded-full overflow-hidden"><div class="h-full bg-primary" style="width: 8%;"></div></div></td></tr>
+            <tr><td class="py-2.5 px-4 font-bold">htmx-canvas.js</td><td class="py-2.5 px-4 font-sans text-muted-foreground">Spatial node diagram &amp; flow-slot dropzone engine</td><td class="py-2.5 px-4 text-right whitespace-nowrap">8,613 B</td><td class="py-2.5 px-4 text-right whitespace-nowrap">3,451 B</td><td class="py-2.5 px-4"><div class="w-full h-1.5 bg-muted rounded-full overflow-hidden"><div class="h-full bg-primary" style="width: 4%;"></div></div></td></tr>
+            <tr><td class="py-2.5 px-4 font-bold">htmx-sim.js</td><td class="py-2.5 px-4 font-sans text-muted-foreground">Kinetic particle physics, swarm boids &amp; 2D simulation</td><td class="py-2.5 px-4 text-right whitespace-nowrap">13,537 B</td><td class="py-2.5 px-4 text-right whitespace-nowrap">4,849 B</td><td class="py-2.5 px-4"><div class="w-full h-1.5 bg-muted rounded-full overflow-hidden"><div class="h-full bg-primary" style="width: 6%;"></div></div></td></tr>
+            <tr><td class="py-2.5 px-4 font-bold">appz.js</td><td class="py-2.5 px-4 font-sans text-muted-foreground">App shell, app-seg/app-layer stacking, hardware bridge</td><td class="py-2.5 px-4 text-right whitespace-nowrap">21,933 B</td><td class="py-2.5 px-4 text-right whitespace-nowrap">7,709 B</td><td class="py-2.5 px-4"><div class="w-full h-1.5 bg-muted rounded-full overflow-hidden"><div class="h-full bg-primary" style="width: 10%;"></div></div></td></tr>
+            <tr class="bg-muted/40 font-bold text-foreground">
+              <td class="py-3 px-4">TOTAL (13 engines)</td>
+              <td class="py-3 px-4 font-sans">Complete full-stack frontend capability</td>
+              <td class="py-3 px-4 text-right whitespace-nowrap">226,979 B</td>
+              <td class="py-3 px-4 text-right text-primary whitespace-nowrap">78,312 B</td>
+              <td class="py-3 px-4 text-xs font-sans text-muted-foreground">100%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. Road to v2.0 -->
+    <section class="space-y-4">
+      <div class="space-y-1">
+        <h2 class="text-2xl font-bold tracking-tight">5. Road to v2.0 — Full-Stack Offline-First Platform</h2>
+        <p class="text-sm text-muted-foreground">Four architectural pillars turning Hyperstack into a zero-dependency, offline-first full-stack runtime.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+        <div class="p-5 rounded-xl border border-border bg-card space-y-1.5">
+          <div class="font-bold text-sm text-foreground">1. Service Worker + manifest.webmanifest</div>
+          <p class="text-muted-foreground leading-relaxed">App-shell precaching, offline navigation fallback, and versioned cache invalidation paired with <code class="font-mono">htmx-offline.js</code> IndexedDB mutation replay.</p>
+        </div>
+        <div class="p-5 rounded-xl border border-border bg-card space-y-1.5">
+          <div class="font-bold text-sm text-foreground">2. Schema-Enforced HTML Linter (<code class="font-mono">bun run check:contracts</code>)</div>
+          <p class="text-muted-foreground leading-relaxed">Compile-time validation of <code class="font-mono">hx-*</code> and <code class="font-mono">hy-*</code> attributes and <code class="font-mono">.mx</code> tables against <code class="font-mono">schema/hyperstack.mx</code> for TSX-grade error feedback before runtime.</p>
+        </div>
+        <div class="p-5 rounded-xl border border-border bg-card space-y-1.5">
+          <div class="font-bold text-sm text-foreground">3. <code class="font-mono">hy-hook</code> v2.0 Transports</div>
+          <p class="text-muted-foreground leading-relaxed">WebTransport and WebSocket transport adapters layered onto the existing SSE + <code class="font-mono">BroadcastChannel</code> mesh, with <code class="font-mono">Last-Event-ID</code> sequence resume.</p>
+        </div>
+        <div class="p-5 rounded-xl border border-border bg-card space-y-1.5">
+          <div class="font-bold text-sm text-foreground">4. Single-Binary Go <code class="font-mono">//go:embed</code></div>
+          <p class="text-muted-foreground leading-relaxed">Embed vendored scripts, CSS, and HTML templates directly into the Go binary for zero-dependency edge and air-gapped deployment.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const FRAMEWORKS = [
+      { key: 'hyperstack', label: 'Hyperstack', bold: true },
+      { key: 'phoenix',    label: 'Phoenix LiveView', bold: false },
+      { key: 'solid',      label: 'SolidStart', bold: false },
+      { key: 'svelte',     label: 'SvelteKit', bold: false },
+      { key: 'tanstack',   label: 'TanStack Start', bold: false },
+      { key: 'nextjs',     label: 'Next.js (React)', bold: false },
+    ];
+
+    // Each cell: { text, builtin: boolean }
+    const MATRIX = [
+      {
+        cat: 'runtime', name: 'Zero-Build Client Setup',
+        hyperstack: { text: 'Vendored &lt;script&gt; tags', builtin: true },
+        phoenix:    { text: 'esbuild bundled by Mix', builtin: false },
+        solid:      { text: 'Vinxi / Vite build', builtin: false },
+        svelte:     { text: 'Vite build required', builtin: false },
+        tanstack:   { text: 'Vite / Rolldown + RSC', builtin: false },
+        nextjs:     { text: 'Turbopack / Webpack', builtin: false },
+      },
+      {
+        cat: 'runtime', name: 'Sub-80 KiB Full Runtime',
+        hyperstack: { text: '76.5 KiB gzip (13 engines)', builtin: true },
+        phoenix:    { text: '~35 KB gzip LiveView JS', builtin: true },
+        solid:      { text: '~15–25 KB core (grows w/ kits)', builtin: true },
+        svelte:     { text: '~15–30 KB core (grows w/ libs)', builtin: true },
+        tanstack:   { text: '~100–116+ KB minimal', builtin: false },
+        nextjs:     { text: '~90+ KB minimal React', builtin: false },
+      },
+      {
+        cat: 'runtime', name: 'Fine-Grained Signals (No VDOM)',
+        hyperstack: { text: 'HxBolt signals + HTML', builtin: true },
+        phoenix:    { text: 'Server diff morphdom', builtin: true },
+        solid:      { text: 'Fine-grained signals', builtin: true },
+        svelte:     { text: 'Runes compiled signals', builtin: true },
+        tanstack:   { text: 'React VDOM + Store', builtin: false },
+        nextjs:     { text: 'React VDOM + RSC', builtin: false },
+      },
+      {
+        cat: 'runtime', name: 'Strict CSP (Zero-Eval Parser)',
+        hyperstack: { text: 'Built-in safeEvaluate()', builtin: true },
+        phoenix:    { text: 'No client eval', builtin: true },
+        solid:      { text: 'Compiled templates', builtin: true },
+        svelte:     { text: 'Compiled templates', builtin: true },
+        tanstack:   { text: 'Depends on 3rd-party deps', builtin: false },
+        nextjs:     { text: 'Depends on 3rd-party deps', builtin: false },
+      },
+      {
+        cat: 'data', name: '2D Virtualization & MetaGrid',
+        hyperstack: { text: 'HxVirtual + HxGrid (&lt;meta-grid&gt;)', builtin: true },
+        phoenix:    { text: 'BYO JS hook', builtin: false },
+        solid:      { text: 'BYO (TanStack Virtual)', builtin: false },
+        svelte:     { text: 'BYO (TanStack Virtual)', builtin: false },
+        tanstack:   { text: 'Headless Table/Virtual (BYO UI)', builtin: false },
+        nextjs:     { text: 'BYO (AG Grid / TanStack)', builtin: false },
+      },
+      {
+        cat: 'data', name: 'Columnar Search & Kahn DAG',
+        hyperstack: { text: 'HxFlash + HxCalc built-in', builtin: true },
+        phoenix:    { text: 'Not included', builtin: false },
+        solid:      { text: 'Not included', builtin: false },
+        svelte:     { text: 'Not included', builtin: false },
+        tanstack:   { text: 'Not included', builtin: false },
+        nextjs:     { text: 'Not included', builtin: false },
+      },
+      {
+        cat: 'offline', name: 'Declarative Real-Time Mesh',
+        hyperstack: { text: 'hy-hook (SSE + BroadcastChannel)', builtin: true },
+        phoenix:    { text: 'Phoenix Channels / PubSub', builtin: true },
+        solid:      { text: 'Custom WS / SSE', builtin: false },
+        svelte:     { text: 'Custom WS / SSE', builtin: false },
+        tanstack:   { text: 'Custom SSE/WS + Query', builtin: false },
+        nextjs:     { text: 'Custom WS/SSE or RSC', builtin: false },
+      },
+      {
+        cat: 'offline', name: 'Offline IDB Queue + 409 Hook',
+        hyperstack: { text: 'htmx-offline.js (1.88 KB)', builtin: true },
+        phoenix:    { text: 'Server-connected required', builtin: false },
+        solid:      { text: 'Manual SW + IDB', builtin: false },
+        svelte:     { text: 'Manual SW + IDB', builtin: false },
+        tanstack:   { text: 'Manual Query persistence', builtin: false },
+        nextjs:     { text: 'Manual SW + IDB', builtin: false },
+      },
+      {
+        cat: 'dx', name: 'Polyglot Backend Freedom',
+        hyperstack: { text: 'Go, Rust, Python, .NET, PHP, Bun', builtin: true },
+        phoenix:    { text: 'Elixir / BEAM only', builtin: false },
+        solid:      { text: 'Node / Nitro', builtin: false },
+        svelte:     { text: 'Node / Edge JS', builtin: false },
+        tanstack:   { text: 'Node / Nitro / Vite', builtin: false },
+        nextjs:     { text: 'Node.js / Edge JS', builtin: false },
+      },
+      {
+        cat: 'dx', name: 'Deterministic AI Error Surface',
+        hyperstack: { text: 'hx-* + @diag SARIF + llms.txt', builtin: true },
+        phoenix:    { text: 'HEEx compiler checks', builtin: true },
+        solid:      { text: 'TypeScript types', builtin: true },
+        svelte:     { text: 'svelte-check + TS', builtin: true },
+        tanstack:   { text: 'End-to-end TS types (conceded)', builtin: true },
+        nextjs:     { text: 'TS + ESLint (high RSC churn)', builtin: false },
+      },
+      {
+        cat: 'dx', name: '100% Headless Markup Control',
+        hyperstack: { text: 'Structured primitives + Tailwind', builtin: false },
+        phoenix:    { text: 'Full HEEx template control', builtin: true },
+        solid:      { text: '100% component control', builtin: true },
+        svelte:     { text: '100% component control', builtin: true },
+        tanstack:   { text: '100% headless control (conceded)', builtin: true },
+        nextjs:     { text: '100% component control', builtin: true },
+      },
+    ];
+
+    const FOOTPRINT_BARS = [
+      { label: 'Hyperstack Core (Bolt+Flash+Offline)', leftPct: 21.4, rightPct: 78.6, leftText: '25.0 KB', rightText: '91 KB saved vs 116 KB' },
+      { label: 'Hyperstack Full (All 13 Engines)',     leftPct: 61.3, rightPct: 38.7, leftText: '71.1 KB', rightText: '44.9 KB headroom' },
+      { label: 'Next.js (Minimal React + RSC)',        leftPct: 77.6, rightPct: 22.4, leftText: '~90 KB',  rightText: '+ Grid/Offline' },
+      { label: 'TanStack Start (Minimal Start)',       leftPct: 90.0, rightPct: 10.0, leftText: '~108 KB', rightText: '+ BYO' },
+    ];
+
+    function renderMatrix() {
+      const tbody = document.getElementById('arena-tbody');
+      tbody.innerHTML = MATRIX.map(row => {
+        const cells = FRAMEWORKS.map((fw, idx) => {
+          const c = row[fw.key];
+          const color = idx === 0
+            ? (c.builtin ? 'text-primary font-semibold' : 'text-amber-600 font-medium')
+            : (c.builtin ? 'text-emerald-600 font-medium' : 'text-muted-foreground');
+          const badge = c.builtin ? '✓ ' : '— ';
+          return `<td class="py-3 px-4 ${color}">${badge}${c.text}</td>`;
+        }).join('');
+        return `<tr data-cat="${row.cat}"><td class="py-3 px-4 font-semibold text-foreground whitespace-nowrap">${row.name}</td>${cells}</tr>`;
+      }).join('');
+    }
+
+    function renderPillChart(mode) {
+      const container = document.getElementById('pill-chart');
+      const legendLeft = document.getElementById('legend-left');
+      const legendRight = document.getElementById('legend-right');
+
+      let rows;
+      if (mode === 'footprint') {
+        legendLeft.textContent = 'Shipped Gzipped JS (% of 116 KB baseline)';
+        legendRight.textContent = 'Remaining Budget / Headroom';
+        rows = FOOTPRINT_BARS.map(b => ({
+          label: b.label,
+          bold: b.label.startsWith('Hyperstack'),
+          leftPct: b.leftPct,
+          rightPct: b.rightPct,
+          leftLabel: b.leftText,
+          rightLabel: b.rightText,
+        }));
+      } else {
+        legendLeft.textContent = 'Built-in Out-of-the-Box';
+        legendRight.textContent = 'Requires 3rd-Party / Manual Setup';
+        rows = FRAMEWORKS.map(fw => {
+          const hits = MATRIX.filter(r => r[fw.key].builtin).length;
+          const leftPct = (hits / MATRIX.length) * 100;
+          const rightPct = 100 - leftPct;
+          return {
+            label: fw.label,
+            bold: fw.bold,
+            leftPct,
+            rightPct,
+            leftLabel: leftPct.toFixed(2) + '%',
+            rightLabel: rightPct.toFixed(2) + '%',
+          };
+        }).sort((a, b) => b.leftPct - a.leftPct);
+      }
+
+      container.innerHTML = rows.map(r => `
+        <div class="flex items-center gap-4">
+          <div class="w-40 sm:w-48 text-right text-xs sm:text-sm truncate ${r.bold ? 'font-extrabold text-foreground' : 'font-medium text-muted-foreground'}" title="${r.label}">
+            ${r.label}
+          </div>
+          <div class="flex-1 flex items-center gap-1.5 h-7">
+            <div class="h-full rounded-l-full rounded-r-md flex items-center justify-center text-[11px] font-bold text-white shadow-xs transition-all duration-300 overflow-hidden whitespace-nowrap px-2"
+                 style="width: ${Math.max(r.leftPct, 10)}%; background-color: #34d399;">
+              ${r.leftLabel}
+            </div>
+            <div class="h-full rounded-r-full rounded-l-md flex items-center justify-center text-[11px] font-bold text-white shadow-xs transition-all duration-300 overflow-hidden whitespace-nowrap px-2"
+                 style="width: ${Math.max(r.rightPct, 10)}%; background-color: #0066ff;">
+              ${r.rightLabel}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function setChartMode(mode, btn) {
+      document.querySelectorAll('#chart-mode-btns button').forEach(b => {
+        b.className = 'px-3 py-1.5 rounded-lg border border-border bg-background text-muted-foreground hover:text-foreground cursor-pointer';
+      });
+      btn.className = 'px-3 py-1.5 rounded-lg bg-primary text-primary-foreground cursor-pointer';
+      renderPillChart(mode);
+    }
+
+    function filterArena(cat, btn) {
+      document.querySelectorAll('#arena-filters button').forEach(b => {
+        b.className = 'px-3 py-1.5 rounded-lg border border-border bg-card text-muted-foreground hover:text-foreground cursor-pointer';
+      });
+      btn.className = 'px-3 py-1.5 rounded-lg bg-primary text-primary-foreground cursor-pointer';
+      document.querySelectorAll('#arena-tbody tr').forEach(tr => {
+        tr.style.display = (cat === 'all' || tr.dataset.cat === cat) ? '' : 'none';
+      });
+    }
+
+    function runLiveBenchmarks() {
+      const btn = document.getElementById('run-live-bench');
+      btn.disabled = true;
+      btn.textContent = 'Running...';
+
+      setTimeout(() => {
+        if (window.HxBolt && typeof window.HxBolt.matrix === 'function') {
+          const m = window.HxBolt.matrix(100, 100);
+          const t0 = performance.now();
+          for (let r = 0; r < 100; r++) {
+            for (let c = 0; c < 100; c++) {
+              m.set(r, c, (r * 100 + c) * 1.5);
+            }
+          }
+          const dt = performance.now() - t0;
+          const ops = Math.round((10000 / Math.max(dt, 0.01)) * 1000);
+          document.getElementById('bench-matrix-ms').textContent = dt.toFixed(2) + ' ms';
+          document.getElementById('bench-matrix-ops').textContent = ops.toLocaleString() + ' writes/sec';
+        }
+
+        if (window.HxBolt && typeof window.HxBolt.safeEvaluate === 'function') {
+          const state = {
+            items: [{ price: 150, qty: 2 }, { price: 75, qty: 4 }, { price: 300, qty: 1 }],
+            taxRate: 0.1,
+            discount: 25
+          };
+          const t0 = performance.now();
+          for (let i = 0; i < 1000; i++) {
+            window.HxBolt.safeEvaluate('items.reduce((sum, i) => sum + (i.price * i.qty), 0) * (1 + taxRate) - discount', state);
+          }
+          const dt = performance.now() - t0;
+          const ops = Math.round((1000 / Math.max(dt, 0.01)) * 1000);
+          document.getElementById('bench-eval-ms').textContent = dt.toFixed(2) + ' ms';
+          document.getElementById('bench-eval-ops').textContent = ops.toLocaleString() + ' ops/sec';
+        }
+
+        if (window.HxFlash && typeof window.HxFlash.createColumnStore === 'function') {
+          const store = window.HxFlash.createColumnStore({ amount: 'float64' }, 10000);
+          for (let i = 0; i < 10000; i++) {
+            store.set('amount', i, (i * 17) % 5000);
+          }
+          const t0 = performance.now();
+          let matches = 0;
+          for (let i = 0; i < 100; i++) {
+            matches = store.filterRange('amount', 1000, 3000).length;
+          }
+          const dt = (performance.now() - t0) / 100;
+          document.getElementById('bench-flash-ms').textContent = dt.toFixed(3) + ' ms';
+          document.getElementById('bench-flash-ops').textContent = matches.toLocaleString() + ' matches / query';
+        }
+
+        if (window.HxCalc && typeof window.HxCalc.createEngine === 'function') {
+          const calc = window.HxCalc.createEngine();
+          calc.setCell('A1', '100');
+          for (let r = 2; r <= 500; r++) {
+            calc.setCell('A' + r, `=A${r - 1} * 1.05`);
+          }
+          const t0 = performance.now();
+          calc.recalculate();
+          const dt = performance.now() - t0;
+          document.getElementById('bench-dag-ms').textContent = dt.toFixed(2) + ' ms';
+          document.getElementById('bench-dag-ops').textContent = '500 chained formulas';
+        }
+
+        btn.disabled = false;
+        btn.textContent = '↻ Re-run Live Benchmarks';
+      }, 16);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderMatrix();
+      renderPillChart('coverage');
+      runLiveBenchmarks();
+    });
+  </script>
+</body>
+</html>

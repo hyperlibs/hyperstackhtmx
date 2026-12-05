@@ -181,21 +181,30 @@ const KNOWN_ATTRIBUTES = new Set([
   'hx-transition:leave', 'hx-transition:leave-start', 'hx-transition:leave-end',
   // Forms & Wizards
   'hx-validate', 'hx-error-for', 'hx-optimistic', 'hx-wizard', 'hx-step', 'hx-depends',
-  'hx-wizard-next', 'hx-wizard-prev', 'hx-wizard-next-text', 'hx-wizard-submit-text',
-  // Virtual Scrolling & Data Grids
+  'hx-wizard-next', 'hx-wizard-prev', 'hx-wizard-next-text', 'hx-wizard-submit-text', 'hx-wizard-progress-bar',
+  // Virtual Scrolling, Data Grids, Offline & Caching
   'hx-virtual', 'hx-virtual-item', 'hx-virtual-height', 'hx-virtual-buffer', 'hx-virtual-src',
-  'hx-grid', 'hx-grid-src', 'hx-grid-row-height',
+  'hx-grid', 'hx-grid-src', 'hx-grid-row-height', 'hx-grid-threshold', 'hx-grid-row', 'hx-grid-toolbar',
+  'hx-offline', 'hx-offline-indicator', 'hx-offline-queue-count', 'hx-cache', 'hx-prefetch',
   // Flash In-Memory Search
   'hx-flash-src', 'hx-flash-db', 'hx-flash-search', 'hx-flash-filter', 'hx-flash-sort', 'hx-flash-limit', 'hx-flash-empty',
-  // Vibe Physics & FLIP
-  'hx-vibe-flip', 'hx-vibe-stagger', 'hx-vibe-view', 'hx-vibe-initial', 'hx-vibe-once',
+  // Vibe Physics, FLIP & MicroFX
+  'hx-vibe', 'hx-vibe-flip', 'hx-vibe-stagger', 'hx-vibe-view', 'hx-vibe-initial', 'hx-vibe-once',
+  'hx-vibe-card', 'hx-vibe-tilt', 'hx-vlt-glare', 'hx-vibe-magnetic', 'hx-vibe-split', 'hx-vibe-physics',
+  'hx-vpx-blast', 'hx-vpx-radius', 'hx-vpx-force', 'hx-vpx-target', 'hx-tick',
   'hx-motion-flip', 'hx-motion-stagger', 'hx-motion-view', 'hx-motion-initial', 'hx-motion-once',
+  'hx-number-ticker', 'hx-marquee', 'hx-dock', 'hx-beam',
+  // Spatial Canvas, Slots & Micro-components
+  'hx-url-sync', 'hx-layer', 'hx-slot', 'hx-accepts', 'hx-selectable',
+  'hx-component', 'hx-fn', 'hx-blips', 'hx-actions', 'hx-attr-src',
+  'hx-canvas', 'hx-drag', 'hx-drag-handle', 'hx-snap', 'hx-connect', 'hx-connect-from', 'hx-connect-to',
+  'hx-cell-active', 'hx-chan-send', 'hx-pull-refresh', 'hx-config',
   // Accessibility
   'hx-trap-focus', 'hx-roving', 'scaleui',
   // Spatial 3D
-  'hx-3d', '3denv', '3datmos', '3dfx', 'hx-spatial', 'hx-spatial-focus', 'hx-spatial-explode',
+  'hx-3d', '3denv', '3datmos', '3dfx', 'hx-spatial', 'hx-spatial-focus', 'hx-spatial-explode', 'hx-three-mesh', 'hx-cosmos',
   // Simulations (Boids, Gravity, Collisions, Life, Slime)
-  'hx-sim', 'hx-sim-count', 'hx-sim-speed', 'hx-sim-interactive', 'hx-sim-trails', 'hx-sim-theme'
+  'hx-sim', 'hx-sim-count', 'hx-sim-speed', 'hx-sim-interactive', 'hx-sim-trails', 'hx-sim-particles', 'hx-sim-responsive', 'hx-sim-theme'
 ]);
 
 function levenshteinDistance(a: string, b: string): number {
@@ -1486,12 +1495,43 @@ export function safeEvaluate(expr: string, context: any, extraScope: Record<stri
     }
   }
 
+  // 17b. Bracket indexing on compound expression: expr[indexExpr]
+  if (trimmed.endsWith(']')) {
+    let depth = 0;
+    let inQ: string | null = null;
+    let openBr = -1;
+    for (let i = trimmed.length - 1; i >= 0; i--) {
+      const ch = trimmed[i];
+      if (inQ) {
+        if (ch === inQ && trimmed[i - 1] !== '\\') inQ = null;
+        continue;
+      }
+      if (ch === '"' || ch === "'" || ch === '`') { inQ = ch; continue; }
+      if (ch === ']') depth++;
+      else if (ch === '[') {
+        depth--;
+        if (depth === 0) { openBr = i; break; }
+      }
+    }
+    if (openBr > 0) {
+      const objExpr = trimmed.slice(0, openBr).trim();
+      const keyExpr = trimmed.slice(openBr + 1, -1).trim();
+      const objVal = safeEvaluate(objExpr, context, extraScope);
+      const keyVal = safeEvaluate(keyExpr, context, extraScope);
+      if (objVal !== undefined && objVal !== null && keyVal !== undefined && keyVal !== null) {
+        return objVal[keyVal];
+      }
+    }
+  }
+
   // 18. Property lookup: scope (extraScope -> ctx -> global)
-  if (trimmed in extraScope) return extraScope[trimmed];
-  if (trimmed in ctx) return ctx[trimmed];
+  if (!trimmed.includes('.') && !trimmed.includes('[')) {
+    if (trimmed in extraScope) return extraScope[trimmed];
+    if (trimmed in ctx) return ctx[trimmed];
+  }
   const nestedVal = getNestedProperty(scope, trimmed);
   if (nestedVal !== undefined) return nestedVal;
-  if (trimmed in globalThis) return (globalThis as any)[trimmed];
+  if (!trimmed.includes('.') && !trimmed.includes('[') && trimmed in globalThis) return (globalThis as any)[trimmed];
 
   return undefined;
 }
@@ -1827,18 +1867,103 @@ export function initComponent(rootEl: HTMLElement): ReactiveProxy {
 
   let initialData: Record<string, any> = {};
 
-  // 1. Check for child <script type="application/json" hx-state> or <script type="text/hx-state">
-  const stateScript = rootEl.querySelector(':scope > script[type="application/json"][hx-state], :scope > script[type="text/hx-state"], :scope > script[hx-state]')
+  const splitMxRow = (line: string): string[] => {
+    const trimmed = line.trim();
+    const inner = trimmed.slice(trimmed.startsWith('|') ? 1 : 0, trimmed.endsWith('|') && !trimmed.endsWith('\\|') ? -1 : trimmed.length);
+    const cells: string[] = [];
+    let cur = '';
+    for (let i = 0; i < inner.length; i++) {
+      const ch = inner[i];
+      if (ch === '\\' && i + 1 < inner.length) {
+        const next = inner[i + 1];
+        if (next === '|') { cur += '|'; i++; continue; }
+        if (next === 'n') { cur += '\n'; i++; continue; }
+      }
+      if (ch === '|') { cells.push(cur.trim()); cur = ''; }
+      else { cur += ch; }
+    }
+    cells.push(cur.trim());
+    return cells;
+  };
+
+  const parseMxScalar = (raw: string): any => {
+    const v = raw.trim();
+    if (v === 'true') return true;
+    if (v === 'false') return false;
+    if (v === 'null') return null;
+    if (/^-?\d+(?:\.\d+)?$/.test(v)) return Number(v);
+    if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) return v.slice(1, -1);
+    if ((v.startsWith('{') && v.endsWith('}')) || (v.startsWith('[') && v.endsWith(']'))) {
+      try { return JSON.parse(v); } catch { /* fall through */ }
+    }
+    return v;
+  };
+
+  const parseMxState = (src: string): Record<string, any> => {
+    const out: Record<string, any> = {};
+    const lines = src.split(/\r?\n/);
+    let currentTableKey: string | null = null;
+    let headers: string[] | null = null;
+    let rows: Record<string, any>[] = [];
+
+    const flushTable = () => {
+      if (headers && rows.length > 0) {
+        out[currentTableKey || 'rows'] = rows;
+      }
+      headers = null;
+      rows = [];
+    };
+
+    for (const rawLine of lines) {
+      const t = rawLine.trim();
+      if (!t || t === '---' || t.startsWith('//')) continue;
+      if (t.startsWith('#') || t.startsWith('@table') || t.startsWith('@state') || t.startsWith('@meta')) {
+        flushTable();
+        const heading = t.replace(/^#+\s*/, '').replace(/^@(table|state|meta)\s*/, '').split('|')[0].trim();
+        if (heading) currentTableKey = heading.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+        continue;
+      }
+      if (t.startsWith('|')) {
+        const cols = splitMxRow(t);
+        if (!headers) {
+          headers = cols;
+        } else if (!cols.every(c => /^:?-{2,}:?$/.test(c))) {
+          const obj: Record<string, any> = {};
+          headers.forEach((h, idx) => { obj[h] = parseMxScalar(cols[idx] ?? ''); });
+          rows.push(obj);
+        }
+        continue;
+      }
+      flushTable();
+      const colonIdx = t.indexOf(':');
+      if (colonIdx > 0) {
+        const k = t.slice(0, colonIdx).trim();
+        const v = t.slice(colonIdx + 1);
+        out[k] = parseMxScalar(v);
+      }
+    }
+    flushTable();
+    return out;
+  };
+
+  // 1. Check for child <script type="text/mx" hx-state> or <script type="application/json" hx-state>
+  const stateScript = rootEl.querySelector(':scope > script[type="text/mx"][hx-state], :scope > script[type="application/mx"][hx-state], :scope > script[type="application/json"][hx-state], :scope > script[type="text/hx-state"], :scope > script[hx-state]')
     || (Array.from(rootEl.children).find(c => c.tagName === 'SCRIPT' && c.hasAttribute('hx-state')) as HTMLElement | null)
-    || rootEl.querySelector('script[type="application/json"][hx-state], script[type="text/hx-state"], script[hx-state]');
+    || rootEl.querySelector('script[type="text/mx"][hx-state], script[type="application/mx"][hx-state], script[type="application/json"][hx-state], script[type="text/hx-state"], script[hx-state]');
   if (stateScript && stateScript.textContent) {
-    try {
-      initialData = JSON.parse(stateScript.textContent.trim());
-    } catch (e: any) {
+    const scriptType = (stateScript.getAttribute('type') || '').toLowerCase();
+    const rawContent = stateScript.textContent.trim();
+    if (scriptType === 'text/mx' || scriptType === 'application/mx') {
+      initialData = parseMxState(rawContent);
+    } else {
       try {
-        initialData = safeEvaluate(stateScript.textContent.trim(), {}) || {};
-      } catch (err: any) {
-        reportError('HYPERSTACK-BOLT-001', `Failed to parse <script hx-state> content: ${err.message}`, rootEl);
+        initialData = JSON.parse(rawContent);
+      } catch (e: any) {
+        try {
+          initialData = safeEvaluate(rawContent, {}) || {};
+        } catch (err: any) {
+          reportError('HYPERSTACK-BOLT-001', `Failed to parse <script hx-state> content: ${err.message}`, rootEl);
+        }
       }
     }
   } else {
@@ -1864,6 +1989,22 @@ export function initComponent(rootEl: HTMLElement): ReactiveProxy {
     const refName = el.getAttribute('hx-ref');
     if (refName) refs[refName] = el as HTMLElement;
   });
+
+  // Hydrate URLSearchParams into initialData BEFORE Proxy & bindDirectives when hx-url-sync is declared
+  const urlSyncAttr = rootEl.getAttribute('hx-url-sync');
+  const syncKeys = urlSyncAttr ? urlSyncAttr.split(',').map(k => k.trim()).filter(Boolean) : [];
+  if (syncKeys.length > 0 && typeof window !== 'undefined' && window.location) {
+    const params = new URLSearchParams(window.location.search);
+    syncKeys.forEach((key) => {
+      if (params.has(key)) {
+        const raw = params.get(key)!;
+        if (raw === 'true') initialData[key] = true;
+        else if (raw === 'false') initialData[key] = false;
+        else if (/^-?\d+(?:\.\d+)?$/.test(raw) && typeof initialData[key] === 'number') initialData[key] = Number(raw);
+        else initialData[key] = raw;
+      }
+    });
+  }
 
   const reactiveState = createReactiveObject(initialData);
   elementStates.set(rootEl, reactiveState);
@@ -1894,6 +2035,42 @@ export function initComponent(rootEl: HTMLElement): ReactiveProxy {
 
   // Bindings
   bindDirectives(rootEl, reactiveState);
+
+  // URLSearchParams reactive sync & popstate updates (hx-url-sync="q,tab,page")
+  if (syncKeys.length > 0 && typeof window !== 'undefined' && window.location) {
+    const applyParamsToState = () => {
+      const params = new URLSearchParams(window.location.search);
+      syncKeys.forEach((key) => {
+        if (params.has(key)) {
+          const raw = params.get(key)!;
+          if (raw === 'true') (reactiveState as any)[key] = true;
+          else if (raw === 'false') (reactiveState as any)[key] = false;
+          else if (/^-?\d+(?:\.\d+)?$/.test(raw) && typeof (reactiveState as any)[key] === 'number') (reactiveState as any)[key] = Number(raw);
+          else (reactiveState as any)[key] = raw;
+        }
+      });
+    };
+    window.addEventListener('popstate', applyParamsToState);
+
+    let firstRun = true;
+    runWithEffect(() => {
+      const params = new URLSearchParams(window.location.search);
+      syncKeys.forEach((key) => {
+        const v = (reactiveState as any)[key];
+        if (v === undefined || v === null || v === '') params.delete(key);
+        else params.set(key, String(v));
+      });
+      if (firstRun) {
+        firstRun = false;
+        return;
+      }
+      const nextQs = params.toString();
+      const nextUrl = `${window.location.pathname}${nextQs ? '?' + nextQs : ''}${window.location.hash || ''}`;
+      if (nextUrl !== `${window.location.pathname}${window.location.search}${window.location.hash || ''}`) {
+        window.history.replaceState(null, '', nextUrl);
+      }
+    });
+  }
 
   // Events
   bindEvents(rootEl, reactiveState);
@@ -3151,6 +3328,7 @@ export const HxBolt: HxBoltAPI = {
   },
   struct: defineStructSchema,
   validateStruct,
+  authState,
   stream: getOrCreateStream,
   applyPatch: applyStreamPatch,
   undo(objid?: string, authorId?: string): any {
@@ -3322,51 +3500,55 @@ if (typeof window !== 'undefined') {
     }
   });
 
-  // Server-driven RBAC synchronization via headers
-  document.addEventListener('htmx:afterOnLoad', function (evt: any) {
-    const xhr = evt.detail?.xhr;
-    if (xhr && typeof xhr.getResponseHeader === 'function') {
-      const rolesHeader = xhr.getResponseHeader('HX-Auth-Roles');
+  // Server-driven RBAC synchronization via headers (HTMX 4 ctx.response.headers)
+  document.addEventListener('htmx:after:request', function (evt: any) {
+    const headers = evt.detail?.ctx?.response?.headers;
+    if (headers && typeof headers.get === 'function') {
+      const rolesHeader = headers.get('HX-Auth-Roles');
       if (rolesHeader) {
         authState.roles = rolesHeader.split(',').map((s: string) => s.trim()).filter(Boolean);
       }
-      const permsHeader = xhr.getResponseHeader('HX-Auth-Permissions');
+      const permsHeader = headers.get('HX-Auth-Permissions');
       if (permsHeader) {
         authState.permissions = permsHeader.split(',').map((s: string) => s.trim()).filter(Boolean);
       }
     }
   });
 
-  if (typeof (window as any).htmx !== 'undefined') {
-    (window as any).htmx.defineExtension('reactive', {
-      onEvent: function (name: string, evt: any) {
-        if (name === 'htmx:beforeProcessNode' || name === 'htmx:afterProcessNode') {
-          const elt = evt.detail.elt;
-          if (elt && elt.nodeType === 1) {
-            bindAuthDirectives(elt);
-            if (elt.hasAttribute('hx-state') || elt.querySelector('script[hx-state]') || elt.getAttribute('hx-ext') === 'reactive') {
-              initComponent(elt);
-            }
-          }
+  if (typeof (window as any).htmx?.registerExtension === 'function') {
+    const processBoltTree = (root: HTMLElement) => {
+      if (!root || root.nodeType !== 1) return;
+      const targets: HTMLElement[] = [root, ...(Array.from(root.querySelectorAll?.('[hx-state], [hx-ext="reactive"], [hx-role], [hx-can]') || []) as HTMLElement[])];
+      targets.forEach((el) => {
+        bindAuthDirectives(el);
+        if (el.hasAttribute('hx-state') || el.querySelector?.(':scope > script[hx-state]') || el.getAttribute('hx-ext') === 'reactive') {
+          initComponent(el);
         }
+      });
+    };
+
+    (window as any).htmx.registerExtension('reactive', {
+      htmx_before_process(elt: HTMLElement) {
+        processBoltTree(elt);
+      },
+      htmx_after_process(elt: HTMLElement) {
+        processBoltTree(elt);
       }
     });
 
-    (window as any).htmx.defineExtension('grid-delta', {
-      onEvent: function (name: string, evt: any) {
-        if (name === 'htmx:sseMessage' || name === 'htmx:wsAfterMessage' || name === 'htmx:afterOnLoad') {
-          const text = evt.detail?.data || evt.detail?.xhr?.responseText;
-          if (text && typeof text === 'string' && (text.includes('Δ') || text.includes('delta:'))) {
-            const matrixName = evt.detail?.elt?.getAttribute('hx-matrix') || 'default';
-            const targetMat = matrices[matrixName] || matrices['default'];
-            if (targetMat) {
-              const streamBatchAttr = evt.detail?.elt?.getAttribute('hx-stream-batch');
-              if (streamBatchAttr) {
-                const fps = parseInt(streamBatchAttr.replace('fps', ''), 10) || 60;
-                streamBatch(() => parseMicroDelta(text, targetMat), fps);
-              } else {
-                parseMicroDelta(text, targetMat);
-              }
+    (window as any).htmx.registerExtension('grid-delta', {
+      htmx_after_request(elt: HTMLElement, detail: any) {
+        const text = detail?.ctx?.text;
+        if (text && typeof text === 'string' && (text.includes('Δ') || text.includes('delta:'))) {
+          const matrixName = elt?.getAttribute?.('hx-matrix') || 'default';
+          const targetMat = matrices[matrixName] || matrices['default'];
+          if (targetMat) {
+            const streamBatchAttr = elt?.getAttribute?.('hx-stream-batch');
+            if (streamBatchAttr) {
+              const fps = parseInt(streamBatchAttr.replace('fps', ''), 10) || 60;
+              streamBatch(() => parseMicroDelta(text, targetMat), fps);
+            } else {
+              parseMicroDelta(text, targetMat);
             }
           }
         }
@@ -3456,7 +3638,7 @@ if (typeof window !== 'undefined') {
       const root = el.tagName === 'SCRIPT' ? el.parentElement : el;
       if (root) initComponent(root as HTMLElement);
     });
-    if (document.body && (document.body.hasAttribute('hx-state') || document.body.querySelector('script[hx-state]'))) {
+    if (document.body && (document.body.hasAttribute('hx-state') || document.body.querySelector(':scope > script[hx-state]'))) {
       initComponent(document.body);
     }
     document.querySelectorAll('[scaleui]').forEach(el => handleScaleUI(el as HTMLElement));

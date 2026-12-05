@@ -146,3 +146,15 @@ func HxBeam(p HxBeamProps) Component {
 	return Component{html: fmt.Sprintf(`<hx-beam id="%s" from="%s" to="%s" class="pointer-events-none absolute inset-0 %s"></hx-beam>`,
 		p.ID, p.From, p.To, p.Class)}
 }
+
+type HxPartialProps struct {
+	ID      string
+	Class   string
+	Content string
+}
+
+// HxPartial emits an <hx-partial> boundary container matching hyperstack.Partial.
+func HxPartial(p HxPartialProps) Component {
+	return Component{html: fmt.Sprintf(`<hx-partial id="%s" class="%s">%s</hx-partial>`,
+		p.ID, p.Class, p.Content)}
+}

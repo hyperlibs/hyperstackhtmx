@@ -7,16 +7,27 @@
 ## 1. Non-Negotiable Architectural Principles
 
 ### 🚫 ZERO Node.js & ZERO NPM
-- **Node.js is strictly prohibited at all costs.**
+- **Node.js is strictly prohibited in maintainer tooling and end-user app builds.**
 - **Never** execute `node`, `npm`, `npx`, or `yarn`.
 - **Allowed Tooling & Runtimes ONLY**:
-  - **`bun`** (for TypeScript execution, bundler, test runner, and local dev server: `bun run server.ts`, `bun test`, `bun build`).
+  - **`bun`** (for maintainer TypeScript execution, bundling, test runner, and local dev server: `bun run server.ts`, `bun test`, `bun build`).
   - **`go`** (for native backend servers, Go component DSL, and single-binary production builds: `go run server.go`, `go test ./...`).
+  - **End-user apps** require zero Node/NPM/bundler setup—include prebuilt scripts or single-binary Go templates.
 
-### 🚫 ZERO React / Virtual DOM / Heavy SPA Bloat
+### 🚫 ZERO React / Virtual DOM / External UI Kits / SPA Bloat
 - No React, Vue, Angular, Svelte, or Virtual DOM libraries.
+- **No external component kits (Shadcn, MUI, Chakra, DaisyUI, etc.)**: Hyperstack ships 170+ native components & domain blocks out of the box—external UI kits are strictly prohibited in Hyperstack apps.
+- **HTMX 4+ Native Only**: Target **HTMX 4 (`registerExtension`, `fetch()`, native morphing, `<hx-partial>`, colon lifecycle events `htmx:before:request`, `htmx:after:request`, `htmx:after:process`, `htmx:response:error`, `htmx:error`)** and forward. Do NOT add or maintain HTMX 2 backward compatibility layers (`defineExtension`, `htmx:afterOnLoad`, `htmx:afterProcessNode`).
 - The server is the source of truth; HTML is the medium of state transfer.
-- State is managed either server-side via HTMX partials or client-side using **Hyperstack Micro-Engines** (`htmx-bolt.js`, `htmx-flash.js`, `appz.js`).
+- State is managed either server-side via HTMX partials, in `.fx`/`.mx` contracts, or client-side via **Hyperstack Micro-Engines** (`htmx-bolt.js`, `htmx-flash.js`, `appz.js`).
+
+### 🤖 AI-Agent Application Boundary (Do Not Confuse Hyperstack With a TS Framework)
+- **Apps built ON Hyperstack contain ZERO `.ts` files, ZERO `.jsx/.tsx` files, ZERO external component libraries, and ZERO JS build tools.**
+- AI agents building applications author **Go (hybrid Hyperstack + Go backend, or Python / PHP / .NET / Rust / Flutter / Swift) + HTML (`hx-*`) + `.mx` + `.fx`** — never TypeScript SPA components.
+- `.ts` in [`src/`](src/) is strictly reserved for **Core Runtime Kernel maintainers** when `.fx` / HTML cannot express low-level browser APIs (`Proxy` signals, `IndexedDB`, `navigator.locks`, `BroadcastChannel`, `EventSource`, `requestAnimationFrame` loops, Canvas/WebGL, Service Worker, or DOM hardware bridges).
+- **`.mx` First vs `.json`**: Default to `.mx` for schemas (`schema/hyperstack.mx`), contracts, inline `<script type="text/mx" hx-state>`, and tabular configs. Use `.json` strictly where browser specs or external tooling explicitly mandate JSON (`package.json`, `tsconfig.json`, PWA `manifest.json`, extension `manifest.json`, external SARIF/JSON-API interop).
+- **Predefined Hybrid Full-Stack Architecture**: **Go (`go/hyperstack` + `go/components`)** is Hyperstack's predefined, integrated backend for routing, auth/RBAC, CSRF, SSE, and `//go:embed` single-binary serving (forming a hybrid **Hyperstack + Go** full-stack model, yet 100% bypassable by Python, PHP, .NET, Rust, Flutter, or Swift).
+- **Post-2028 Non-Chromium Guardrail (Internal Only — Not Public Docs)**: Keep all core engines zero-`eval`, free of Chromium-only private APIs, and Web-standard / CDP compatible so Hyperstack runs cleanly on future Rust/WASM edge browser targets such as Cloudflare Kitesurf.
 
 ---
 
@@ -73,24 +84,9 @@ Mobile and gaming layouts MUST use the standardized `appz` custom elements and n
 
 ---
 
-## 5. Go DSL 1:1 Parity Requirement
+## 5. Go DSL Parity & Component Scope
 
-**Every single HTML component** created in `views/components/<name>.html` MUST have a matching Go DSL constructor in `go/components/components.go` or `go/components/appz.go`.
-
-Example:
-```go
-// Go DSL component pattern
-type GalleryProps struct {
-    Columns int
-    Slots   int
-    Dashed  bool
-    Images  []string
-}
-
-func Gallery(p GalleryProps) Component {
-    // Returns renderable HTML matching views/components/gallery.html
-}
-```
+Core layout primitives, `appz` shell elements, and MetaComponents (`MetaText`, `MetaGrid`) MUST maintain 1:1 Go DSL constructors in `go/components/` matching their HTML counterparts in `views/components/`. Do not claim 100% Go parity for HTML-only utility partials unless their Go constructors exist and compile.
 
 ---
 
@@ -105,25 +101,42 @@ All servers (`server.ts` and `server.go`) **MUST normalize pathnames by trimming
 ## 7. Strict Maintainer Verification Protocol
 
 Before reporting any task as completed:
-1. **Build all engines**: Run `bun run build:engines` (all 13 engines must compile cleanly).
-2. **Run all test suites**: Run `bun test tests/` (must achieve **100% pass rate**).
-3. **Verify Go compilation**: Run `go build -o hyperstack-server.exe server.go`.
-4. **Test live endpoints**: Never assume localhost works; test with `bun -e "fetch(...)"` or automated HTTP checks.
-5. **Sync repository**: Commit with conventional commit messages and push to `master` and `main`.
+1. **Typecheck**: Run `bun run typecheck` (`tsc --noEmit` must exit 0).
+2. **Build all engines & static site**: Run `bun run build` (all micro-engines, `dist/index.mjs`, CSS, and static pages must compile cleanly).
+3. **Run all test suites**: Run `bun test tests/` (must achieve **100% pass rate**, including `tests/benchmarks.test.ts` doc-vs-artifact drift checks).
+4. **Verify Go compilation**: Run `go build -o hyperstack-server.exe server.go` and `go build ./...` in `go/`.
+5. **Test live endpoints**: Never assume localhost works; test with `bun -e "fetch(...)"` or automated HTTP checks.
+6. **Sync repository**: Commit with conventional commit messages and push to `master` and `main`.
 
 ---
 
-## 8. Sacred Ecosystem Boundary: Zero Bleed from Hyperbase / Hyperpage
+## 8. Sacred Ecosystem Boundary & Capability Focus
 
-Hyperstack is strictly and literally a **hyperlanguage framework & foundational application runtime**.
+Hyperstack is strictly a **hyperlanguage framework, performance runtime, and foundational UI primitive system** — NOT a demo showcase or CMS.
 
 ### Absolute Boundary Enforcement
+- **Capabilities & Performance Over Demos**:
+  - Prioritize engine throughput, payload efficiency, offline resilience, and protocol contracts over adding new demo pages.
 - **DO NOT add `hyperbase` features to `hyperstack`**:
   - `hyperbase` is a separate repository/addon tier housing composite workstation packs (`uipack/web`, `uipack/app`, `uipack/os`).
   - Never bundle complex macroscopic workstations (e.g., complete multi-track video timelines, full DAW audio mixers, or Kiosk checkout flows) into Hyperstack Core. Hyperstack only houses the foundational engines and atomic UI primitives.
 - **DO NOT add `hyperpage` features to `hyperstack`**:
   - `hyperpage` is a separate CMS & site-building platform containing the `hyperblock` visual editor.
   - Never add CMS page-builders, document trees, block serializers, or Gutenberg-style CMS plugins into Hyperstack.
-- **Enforcement Mandate**:
-  - If the user or any agent ever attempts or suggests deviating by introducing `hyperbase` composite packs or `hyperpage` CMS features into this repository, you **MUST immediately intercept, prevent the deviation, and uphold this boundary**. Hyperstack must remain the lean, unbloated, high-speed hyperlanguage primitive foundation (<48KB).
+
+---
+
+## 9. Single-Source-of-Truth, Drift Control & v2.0 Offline-First Mandate
+
+To prevent documentation drift and unverified claims across releases:
+1. **Version & Metrics Single Source**:
+   - Package version comes from `package.json`. Never leave stale release badges in `README.md`, `views/components/introduction.html`, or `schema/hyperstack.json`.
+   - Bundle sizes and algorithmic throughput numbers MUST come exclusively from `docs/BENCHMARKS.md` (enforced by `tests/benchmarks.test.ts`). Never maintain duplicate benchmark files or quote unmeasured numbers.
+   - Whenever `llms.txt` is edited, mirror it identically to `public/llms.txt` and `dist/llms.txt`.
+2. **Zero External CDN Leaks**:
+   - Shipped views, layouts, and quickstart docs MUST use vendored `/vendor/htmx.min.js` and compiled `/styles.css` — never `unpkg.com` or `cdn.tailwindcss.com` in production paths.
+3. **Honest Protocol Claims**:
+   - Only document transport/runtime capabilities that exist in `src/*.ts` (e.g., `hy-hook.ts` implements SSE + `BroadcastChannel` mesh + binary framing; label WebTransport/WS as v2.0 roadmap until implemented).
+4. **v2.0 Full-Stack Offline-First Roadmap**:
+   - Every architectural evolution toward v2.0 MUST advance full-stack offline capability: Service Worker (`sw.js`) app-shell precaching, `manifest.webmanifest`, IndexedDB mutation sync + conflict hooks (`htmx-offline.ts`), `//go:embed` single-binary offline serving, and build-time HTML attribute validation against `schema/hyperstack.json`.
 

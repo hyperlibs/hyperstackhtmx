@@ -55,5 +55,77 @@
         <span class="text-emerald-500 font-bold">Good:</span> &lt;input type="number" hx-model.number="qty"&gt;
       </div>
     </div>
+
+    <!-- Item 5 -->
+    <div class="p-5 rounded-xl border border-border bg-card shadow-sm space-y-2">
+      <div class="font-semibold text-sm text-foreground flex items-center gap-2">
+        <span class="text-destructive font-mono">❌ Mistake 5:</span> Using React/Alpine event handlers (onClick, @click.stop) without hx-on:
+      </div>
+      <p class="text-xs text-muted-foreground">Hyperstack uses <code class="bg-muted px-1 rounded text-xs">hx-on:event</code> (or <code class="bg-muted px-1 rounded text-xs">hx-action</code>), never React <code class="bg-muted px-1 rounded text-xs">onClick={...}</code>.</p>
+      <div class="p-3 bg-muted/50 rounded font-mono text-xs text-foreground">
+        <span class="text-destructive">Bad:</span> &lt;button onClick={() =&gt; count++}&gt;Add&lt;/button&gt;<br>
+        <span class="text-emerald-500 font-bold">Good:</span> &lt;button hx-on:click="count++"&gt;Add&lt;/button&gt;
+      </div>
+    </div>
+
+    <!-- Item 6 -->
+    <div class="p-5 rounded-xl border border-border bg-card shadow-sm space-y-2">
+      <div class="font-semibold text-sm text-foreground flex items-center gap-2">
+        <span class="text-destructive font-mono">❌ Mistake 6:</span> Mutating DOM directly instead of updating reactive state
+      </div>
+      <p class="text-xs text-muted-foreground">Let <code class="bg-muted px-1 rounded text-xs">hx-text</code>, <code class="bg-muted px-1 rounded text-xs">hx-show</code>, and <code class="bg-muted px-1 rounded text-xs">hx-class</code> react to signal changes instead of manual <code class="bg-muted px-1 rounded text-xs">document.getElementById</code> calls.</p>
+      <div class="p-3 bg-muted/50 rounded font-mono text-xs text-foreground">
+        <span class="text-destructive">Bad:</span> document.getElementById('status').innerText = 'Saved'<br>
+        <span class="text-emerald-500 font-bold">Good:</span> &lt;span hx-text="status"&gt;&lt;/span&gt; + status = 'Saved'
+      </div>
+    </div>
+
+    <!-- Item 7 -->
+    <div class="p-5 rounded-xl border border-border bg-card shadow-sm space-y-2">
+      <div class="font-semibold text-sm text-foreground flex items-center gap-2">
+        <span class="text-destructive font-mono">❌ Mistake 7:</span> Relying on eval() or new Function() under strict CSP
+      </div>
+      <p class="text-xs text-muted-foreground">Hyperstack runs zero-eval recursive descent parsing by default. Avoid dynamic <code class="bg-muted px-1 rounded text-xs">eval()</code> or inline <code class="bg-muted px-1 rounded text-xs">javascript:</code> URLs.</p>
+      <div class="p-3 bg-muted/50 rounded font-mono text-xs text-foreground">
+        <span class="text-destructive">Bad:</span> hx-on:click="eval(dynamicCode)"<br>
+        <span class="text-emerald-500 font-bold">Good:</span> Register helpers via HyperFX.register('myFn', fn) and call $myFn()
+      </div>
+    </div>
+
+    <!-- Item 8 -->
+    <div class="p-5 rounded-xl border border-border bg-card shadow-sm space-y-2">
+      <div class="font-semibold text-sm text-foreground flex items-center gap-2">
+        <span class="text-destructive font-mono">❌ Mistake 8:</span> Linking external CDNs instead of vendored runtime assets
+      </div>
+      <p class="text-xs text-muted-foreground">External CDN scripts break offline-first ERP/ward deployments and CSP policies.</p>
+      <div class="p-3 bg-muted/50 rounded font-mono text-xs text-foreground">
+        <span class="text-destructive">Bad:</span> &lt;script src="https://unpkg.com/htmx.org@2.0.4"&gt;&lt;/script&gt;<br>
+        <span class="text-emerald-500 font-bold">Good:</span> &lt;script src="/vendor/htmx.min.js"&gt;&lt;/script&gt;
+      </div>
+    </div>
+
+    <!-- Item 9 -->
+    <div class="p-5 rounded-xl border border-border bg-card shadow-sm space-y-2">
+      <div class="font-semibold text-sm text-foreground flex items-center gap-2">
+        <span class="text-destructive font-mono">❌ Mistake 9:</span> Missing hx-validate pipe delimiters or error slots
+      </div>
+      <p class="text-xs text-muted-foreground"><code class="bg-muted px-1 rounded text-xs">hx-validate</code> rules use pipe (<code class="bg-muted px-1 rounded text-xs">|</code>) separators, and errors bind via <code class="bg-muted px-1 rounded text-xs">hx-error-for="fieldName"</code>.</p>
+      <div class="p-3 bg-muted/50 rounded font-mono text-xs text-foreground">
+        <span class="text-destructive">Bad:</span> &lt;input name="email" hx-validate="required, email"&gt;<br>
+        <span class="text-emerald-500 font-bold">Good:</span> &lt;input name="email" hx-validate="required|email"&gt;&lt;span hx-error-for="email"&gt;&lt;/span&gt;
+      </div>
+    </div>
+
+    <!-- Item 10 -->
+    <div class="p-5 rounded-xl border border-border bg-card shadow-sm space-y-2">
+      <div class="font-semibold text-sm text-foreground flex items-center gap-2">
+        <span class="text-destructive font-mono">❌ Mistake 10:</span> Rendering 10,000+ rows in a plain DOM loop instead of hx-virtual / hx-grid
+      </div>
+      <p class="text-xs text-muted-foreground">Using <code class="bg-muted px-1 rounded text-xs">hx-for</code> for massive datasets creates thousands of DOM nodes. Use <code class="bg-muted px-1 rounded text-xs">hx-virtual</code> or <code class="bg-muted px-1 rounded text-xs">&lt;meta-grid&gt;</code> for constant 32-node windowing.</p>
+      <div class="p-3 bg-muted/50 rounded font-mono text-xs text-foreground">
+        <span class="text-destructive">Bad:</span> &lt;template hx-for="row in tenThousandRows"&gt;...&lt;/template&gt;<br>
+        <span class="text-emerald-500 font-bold">Good:</span> &lt;div hx-grid hx-virtual-2d hx-pinned-left="2"&gt;...&lt;/div&gt;
+      </div>
+    </div>
   </div>
 </div>

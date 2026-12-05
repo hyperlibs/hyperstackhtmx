@@ -209,7 +209,7 @@ async function buildComponentPage(slug: string): Promise<string> {
             Components include <code class="bg-muted px-1 py-0.5 rounded text-xs font-mono">hx-ext="reactive"</code> for htmx-bolt integration.
           </p>
           <div class="code-block"><code><pre>&lt;!-- Import in your layout --&gt;
-&lt;script src="https://unpkg.com/htmx.org@4.0.0/dist/htmx.min.js"&gt;&lt;/script&gt;
+&lt;script src="/vendor/htmx.min.js"&gt;&lt;/script&gt;
 &lt;script src="/htmx-bolt.js"&gt;&lt;/script&gt;
 
 &lt;!-- Use the component --&gt;
@@ -299,7 +299,7 @@ function recordDiagLog(event: Partial<ServerDiagEvent>): ServerDiagEvent {
 }
 
 const server = Bun.serve({
-  port: 3000,
+  port: Number(process.env.PORT) || 3000,
   async fetch(req: Request): Promise<Response> {
     const url = new URL(req.url);
     if (url.pathname.length > 1 && url.pathname.endsWith("/")) {
@@ -501,6 +501,10 @@ const server = Bun.serve({
 
     if (url.pathname === "/demo" || url.pathname === "/demos") {
       return new Response(Bun.file("views/demos-hub.html"), { headers: { "Content-Type": "text/html; charset=utf-8" } });
+    }
+
+    if (url.pathname === "/benchmarks" || url.pathname === "/docs/benchmarks") {
+      return new Response(Bun.file("views/benchmarks.html"), { headers: { "Content-Type": "text/html; charset=utf-8" } });
     }
 
     if (url.pathname === "/app/erp" || url.pathname === "/demo/erp") {

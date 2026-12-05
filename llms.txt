@@ -1,5 +1,5 @@
 # Hyperstack — Hyper Reactive Lean Framework Suite for Humans and AI Agents
-> A hyperreactive, lean hypermedia-first application suite. ~74 KB gzipped for all 13 micro-engines, zero Virtual DOM, zero NPM build step for logic.
+> A hyperreactive, lean hypermedia-first application suite. 72.8 KB gzipped for all 13 core micro-engines (plus `hy-hook.js` streaming extension), zero Virtual DOM, zero Node/NPM build step required for app users.
 
 ## 🏛️ Core Philosophy
 1. **Hypermedia First**: HTML is the primary medium over the wire; the server remains the authoritative source of truth.
@@ -15,19 +15,21 @@
 
 | Engine | Bundle | Size | Primary Capabilities |
 |---|---|---|---|
-| **HxBolt** | `htmx-bolt.js` | 19.86KB | Signal-based reactive state (`hx-state`), bindings (`hx-text`, `hx-show`, `hx-class`, `hx-style`), 2D sparse matrix (`HxBolt.matrix`), 60fps RAF stream throttle (`hx-stream-batch`). |
-| **HxFlash** | `htmx-flash.js` | 3.29KB | 0ms in-memory fuzzy search (`hx-flash-search`), multi-column filters (`hx-flash-filter`), TypedArray ColumnStore (`HxFlash.createColumnStore`). |
-| **HxForm** | `htmx-form.js` | 3.47KB | Declarative validation pipes (`hx-validate`), multi-step wizard (`hx-wizard`), cascading fields (`hx-depends`), cell transactions (`cellTransaction`). |
-| **HxVibe** | `htmx-vibe.js` | 5.88KB | 60fps FLIP layout animation (`hx-vibe-flip`), 3D card tilt (`hx-vibe-card`), magnetic cursor snapping (`hx-vibe-magnetic`), physics shockwave (`hx-vpx-blast`), `hx-component` & `hx-blips`. |
+| **HxBolt** | `htmx-bolt.js` | 21.28KB | Signal-based reactive state (`hx-state`), bindings (`hx-text`, `hx-show`, `hx-class`, `hx-style`), 2D sparse matrix (`HxBolt.matrix`), 60fps RAF stream throttle (`hx-stream-batch`). |
+| **HxFlash** | `htmx-flash.js` | 3.42KB | 0ms in-memory fuzzy search (`hx-flash-search`), multi-column filters (`hx-flash-filter`), TypedArray ColumnStore (`HxFlash.createColumnStore`). |
+| **HxForm** | `htmx-form.js` | 3.88KB | Declarative validation pipes (`hx-validate`), multi-step wizard (`hx-wizard`), cascading fields (`hx-depends`), cell transactions (`cellTransaction`). |
+| **HxVibe** | `htmx-vibe.js` | 5.87KB | 60fps FLIP layout animation (`hx-vibe-flip`), 3D card tilt (`hx-vibe-card`), magnetic cursor snapping (`hx-vibe-magnetic`), physics shockwave (`hx-vpx-blast`), `hx-component` & `hx-blips`. |
 | **HxA11y** | `htmx-a11y.js` | 2.35KB | WAI-ARIA focus trapping (`hx-trap-focus`), roving tabindex (`hx-roving`), 2D matrix navigation (`hx-matrix-nav`, `Shift+Arrow` range selection). |
-| **HxVirtual** | `htmx-virtual.js` | 2.62KB | 1D & 2D bi-directional viewport windowing (`hx-virtual`, `hx-virtual-2d`), pinned sticky left/right columns (`hx-pinned-left`), 100k+ row recycling. |
-| **HxGrid** | `htmx-grid.js` | 7.98KB | Enterprise Data Grid (`<div hx-grid>`) & MetaGrid (`<meta-grid>`), `.fx` pane config, pagination, CSV export. |
+| **HxVirtual** | `htmx-virtual.js` | 2.61KB | 1D & 2D bi-directional viewport windowing (`hx-virtual`, `hx-virtual-2d`), pinned sticky left/right columns (`hx-pinned-left`), 100k+ row recycling. |
+| **HxGrid** | `htmx-grid.js` | 8.68KB | Enterprise Data Grid (`<div hx-grid>`) & MetaGrid (`<meta-grid>`), `.fx` pane config, pagination, CSV export. |
 | **HxCalc** | `htmx-calc.js` | 2.29KB | Zero-dependency reactive formula engine with topological sorting DAG (Kahn's algorithm), cycle detection (`#CYCLE!`), coordinate resolver (`A1` $\leftrightarrow$ `(0, 0)`). |
-| **HxOffline** | `htmx-offline.js` | 1.84KB | IndexedDB offline mutation queue, optimistic local persistence, automatic sync on reconnect, 409 conflict resolution. |
-| **HxDevTools**| `htmx-devtools.js`| 5.90KB | In-browser visualizer (`Hyperstack.devtools`), reactive signal inspector, mutation timeline profiler. |
+| **HxOffline** | `htmx-offline.js` | 4.39KB | IndexedDB offline mutation queue, optimistic local persistence, automatic sync on reconnect, 409 conflict resolution. |
+| **HxDevTools**| `htmx-devtools.js`| 6.07KB | In-browser visualizer (`Hyperstack.devtools`), reactive signal inspector, mutation timeline profiler. |
 | **HxSim** | `htmx-sim.js` | 4.74KB | Kinetic particle physics, Boids flocking, N-body orbital dynamics, elastic momentum, Conway Life. |
 | **HxCanvas** | `htmx-canvas.js` | 3.37KB | Layer-indexed spatial node graph (`hx-canvas`), draggable nodes, automatic connector routing between nodes. |
 | **Appz** | `appz.js` | 7.53KB | Mobile & spatial OS shell: `<app-shellui>`, `<app-bar>`, `<app-seg>`, `<app-layer level="0..9">`, `<app-navbar>`, bottom sheets, joystick HUD, haptics, coroutine channels (`AppzChan`). |
+
+> **Streaming Extension:** `hy-hook.js` (`src/hy-hook.ts`) adds declarative hypermedia webhooks over SSE + `BroadcastChannel` mesh with zero-copy binary framing (`hy-hook`, `hy-action`, `hy-filter`, `hy-target`).
 
 ---
 
@@ -97,7 +99,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <script src="https://unpkg.com/htmx.org@4.0.0/dist/htmx.min.js"></script>
+  <script src="/vendor/htmx.min.js"></script>
   <script src="/htmx-bolt.js"></script>
   <script src="/htmx-flash.js"></script>
   <script src="/htmx-vibe.js"></script>
@@ -126,3 +128,14 @@
 </body>
 </html>
 ```
+
+
+## AI-Agent Boundary & Hybrid Stack Rules (Non-Negotiable)
+- **Zero App TypeScript / External UI Kits**: Applications built ON Hyperstack contain **ZERO `.ts`**, **ZERO `.jsx`/`.tsx`**, **ZERO JS build steps**, and **ZERO external UI kits** (no Shadcn, MUI, Chakra, DaisyUI). Compose strictly from Hyperstack's 170+ native HTML partials (`views/components/*.html`), MetaComponents, `.mx` configs/schemas, and `.fx` shaders.
+- **HTMX 4.0+ Native Only**: Target HTMX `4.0+` (`htmx.registerExtension`, `htmx:before:request`, `htmx:after:request`, `htmx:after:process`, `htmx:response:error`, `htmx:error`). Never use HTMX 2 `defineExtension` or `htmx:afterOnLoad` / `htmx:afterProcessNode`.
+- **Hybrid `Hyperstack + Go` Backend (Bypassable)**: Go (`go/hyperstack` + `go/components`) provides the integrated full-stack router, middleware, CSRF/RBAC, SSE streaming, and `//go:embed` single binary, while remaining 100% bypassable with Python, PHP, .NET, Rust, Flutter, Swift, or any HTML server.
+
+## Additional Core & MetaComponent Primitives
+- **Data Grid & MetaGrid**: `hx-grid-src` (external/remote JSON array or URL), `<meta-grid>` high-density matrix, `hx-grid-threshold` (client-vs-server sort/filter cutoff), `CellRegistry` & `CellDirectives` keyed by `compid` (`text`, `metatext`, `dropdown`, `chipsui`, `checkbox`, `date`), headless `<template hx-grid-row>` / toolbar overrides.
+- **Micro-Components & Slots**: `hx-component`, `hx-fn`, `hx-blips` (scoped reusable HTML behavior partials), and spatial slot containers `[hx-slot]`, `[hx-accepts]`, `[hx-selectable]`, `hx-layer` (`0..9` Photoshop Z-index matrix).
+- **`.mx` First-Class Config & Schema**: Author declarative tables, schemas, and initial component state in `.mx` (`schema/hyperstack.mx`, `<script type="text/mx" hx-state>`). Validate HTML contracts with `bun run check:contracts`.

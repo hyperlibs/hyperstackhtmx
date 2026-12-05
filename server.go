@@ -1,18 +1,52 @@
 package main
 
 import (
+	"embed"
 	"encoding/json"
 	"fmt"
 	"log"
 	"math/rand"
+	"mime"
 	"net/http"
 	"os"
+	"path"
 	"path/filepath"
 	"strconv"
 	"strings"
 	"sync"
 	"time"
 )
+
+//go:embed public views
+var embeddedAssets embed.FS
+
+func readAsset(relSlashPath string) ([]byte, error) {
+	clean := strings.TrimPrefix(path.Clean("/"+relSlashPath), "/")
+	if os.Getenv("HYPERSTACK_LIVE_DISK") == "1" {
+		if data, err := os.ReadFile(filepath.FromSlash(clean)); err == nil {
+			return data, nil
+		}
+	}
+	if data, err := embeddedAssets.ReadFile(clean); err == nil {
+		return data, nil
+	}
+	return os.ReadFile(filepath.FromSlash(clean))
+}
+
+func serveAsset(w http.ResponseWriter, relSlashPath string, contentType string) bool {
+	data, err := readAsset(relSlashPath)
+	if err != nil {
+		return false
+	}
+	if contentType == "" {
+		contentType = mime.TypeByExtension(path.Ext(relSlashPath))
+	}
+	if contentType != "" {
+		w.Header().Set("Content-Type", contentType)
+	}
+	_, _ = w.Write(data)
+	return true
+}
 
 type GoDiagEvent struct {
 	ID        string `json:"id"`
@@ -138,8 +172,7 @@ func escapeHTML(s string) string {
 func buildComponentPage(slug string) string {
 	name := formatName(slug)
 	sidebar := buildSidebar(slug)
-	filePath := filepath.Join("views", "components", slug+".html")
-	sourceBytes, err := os.ReadFile(filePath)
+	sourceBytes, err := readAsset("views/components/" + slug + ".html")
 	sourceHTML := "<!-- Component source not found -->"
 	if err == nil {
 		sourceHTML = string(sourceBytes)
@@ -232,43 +265,48 @@ func main() {
 		}
 
 		if p == "" || p == "/" || p == "/index.html" {
-			http.ServeFile(w, r, filepath.Join("views", "landing.html"))
+			serveAsset(w, "views/landing.html", "text/html; charset=utf-8")
 			return
 		}
 
 		if p == "/demo" || p == "/demos" {
-			http.ServeFile(w, r, filepath.Join("views", "demos-hub.html"))
+			serveAsset(w, "views/demos-hub.html", "text/html; charset=utf-8")
+			return
+		}
+
+		if p == "/benchmarks" || p == "/docs/benchmarks" {
+			serveAsset(w, "views/benchmarks.html", "text/html; charset=utf-8")
 			return
 		}
 
 		if p == "/app/tailadmin" || p == "/demo/tailadmin" {
-			http.ServeFile(w, r, filepath.Join("views", "app-tailadmin.html"))
+			serveAsset(w, "views/app-tailadmin.html", "text/html; charset=utf-8")
 			return
 		}
 
 		if p == "/app/erp" || p == "/demo/erp" {
-			http.ServeFile(w, r, filepath.Join("views", "app-erp.html"))
+			serveAsset(w, "views/app-erp.html", "text/html; charset=utf-8")
 			return
 		}
 
 		if p == "/app/hypersheet" || p == "/demo/hypersheet" {
-			http.ServeFile(w, r, filepath.Join("views", "app-hypersheet.html"))
+			serveAsset(w, "views/app-hypersheet.html", "text/html; charset=utf-8")
 			return
 		}
 
 		if p == "/app/universe" || p == "/demo/universe" || p == "/cosmos" {
-			http.ServeFile(w, r, filepath.Join("views", "app-universe.html"))
+			serveAsset(w, "views/app-universe.html", "text/html; charset=utf-8")
 			return
 		}
 
 		if p == "/app/mobile" || p == "/demo/mobile" || p == "/mobile" || p == "/appz" {
-			http.ServeFile(w, r, filepath.Join("views", "app-mobile.html"))
+			serveAsset(w, "views/app-mobile.html", "text/html; charset=utf-8")
 			return
 		}
 
 		// Distinct URLs for Bio App, Tabs & Deep-link Control
 		if p == "/bio" || p == "/demo/bio" || p == "/app/bio" || p == "/app-bio" || strings.HasPrefix(p, "/bio/") || strings.HasPrefix(p, "/demo/bio/") {
-			http.ServeFile(w, r, filepath.Join("views", "app-bio.html"))
+			serveAsset(w, "views/app-bio.html", "text/html; charset=utf-8")
 			return
 		}
 
@@ -331,13 +369,12 @@ func main() {
 		}
 
 		if p == "/app/dicom" || p == "/demo/dicom" || p == "/dicom" {
-			http.ServeFile(w, r, filepath.Join("views", "app-dicom.html"))
+			serveAsset(w, "views/app-dicom.html", "text/html; charset=utf-8")
 			return
 		}
 
 		if p == "/styles.css" {
-			w.Header().Set("Content-Type", "text/css")
-			http.ServeFile(w, r, filepath.Join("public", "styles", "output.css"))
+			serveAsset(w, "public/styles/output.css", "text/css; charset=utf-8")
 			return
 		}
 
@@ -533,19 +570,27 @@ func main() {
 		}
 
 		if p == "/docs" || p == "/docs/1.0" || p == "/docs/release-1.0" {
-			http.ServeFile(w, r, filepath.Join("public", "docs", "index.html"))
+			serveAsset(w, "public/docs/index.html", "text/html; charset=utf-8")
 			return
 		}
 
-		// Public files
-		publicFile := filepath.Join("public", filepath.Clean(p))
-		if info, err := os.Stat(publicFile); err == nil && !info.IsDir() {
-			if strings.HasPrefix(p, "/vendor/") {
+		// Embedded / Public files (Zero-dependency //go:embed binary serving)
+		publicRel := "public" + path.Clean("/"+p)
+		if data, err := readAsset(publicRel); err == nil {
+			if p == "/sw.js" {
+				w.Header().Set("Cache-Control", "no-cache, no-store, must-revalidate")
+				w.Header().Set("Service-Worker-Allowed", "/")
+			} else if strings.HasPrefix(p, "/vendor/") {
 				w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
 			} else {
 				w.Header().Set("Cache-Control", "public, max-age=3600")
 			}
-			http.ServeFile(w, r, publicFile)
+			if ct := mime.TypeByExtension(path.Ext(p)); ct != "" {
+				w.Header().Set("Content-Type", ct)
+			} else if strings.HasSuffix(p, ".mx") {
+				w.Header().Set("Content-Type", "text/mx; charset=utf-8")
+			}
+			_, _ = w.Write(data)
 			return
 		}
 

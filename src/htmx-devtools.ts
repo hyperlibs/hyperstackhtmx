@@ -4,7 +4,7 @@
  * Provides:
  * 1. $diag: Autonomous client-side error interceptor & telemetry collector
  *    - Catches CSS & asset load failures (<link>, <script>, <img>)
- *    - Catches HTMX request & partial swap failures (htmx:responseError, targetError, swapError)
+ *    - Catches HTMX 4 request & partial swap failures (htmx:response:error, htmx:error)
  *    - Catches unhandled JS runtime exceptions & promise rejections
  *    - Beacons live errors to backend (/api/diag/log)
  *    - Emits machine-actionable @diag SARIF 2.1.0 and AI self-healing repair prompts
@@ -118,14 +118,15 @@ export class DiagnosticService {
       });
     });
 
-    // 3. HTMX Lifecycle Errors
+    // 3. HTMX 4 Lifecycle Errors
     if (typeof document !== 'undefined') {
-      document.addEventListener('htmx:responseError', (event: any) => {
-        const xhr = event.detail?.xhr;
-        const status = xhr ? xhr.status : 0;
-        const path = event.detail?.requestConfig?.path || xhr?.responseURL || 'unknown endpoint';
-        const target = event.detail?.target ? (event.detail.target.id ? `#${event.detail.target.id}` : event.detail.target.tagName.toLowerCase()) : 'document';
-        
+      document.addEventListener('htmx:response:error', (event: any) => {
+        const ctx = event.detail?.ctx;
+        const status = ctx?.response?.status ?? 0;
+        const path = ctx?.request?.action || 'unknown endpoint';
+        const tgtEl = ctx?.target as HTMLElement | undefined;
+        const target = tgtEl ? (tgtEl.id ? `#${tgtEl.id}` : tgtEl.tagName?.toLowerCase() || 'document') : 'document';
+
         this.record({
           code: status === 404 ? 'HTMX_404_NOT_FOUND' : (status >= 500 ? 'HTMX_500_SERVER_ERROR' : `HTMX_HTTP_${status}`),
           category: 'HTMX_SWAP',
@@ -134,42 +135,23 @@ export class DiagnosticService {
           culprit: path,
           target,
           message: `HTMX request failed with HTTP ${status} when requesting ${path}`,
-          fixHint: status === 404 
+          fixHint: status === 404
             ? `Add endpoint route handler in server.ts and server.go for ${path}`
-            : `Inspect server logs for 500 crash on ${path}`
+            : `Inspect server logs for ${status} error on ${path}`
         });
       });
 
-      document.addEventListener('htmx:targetError', (event: any) => {
-        this.record({
-          code: 'HTMX_TARGET_MISSING',
-          category: 'HTMX_SWAP',
-          severity: 'ERROR',
-          culprit: event.detail?.target || 'unknown target',
-          message: `HTMX target element not found in DOM for swap: ${event.detail?.target || ''}`,
-          fixHint: `Verify hx-target selector exists in the page before triggering request.`
-        });
-      });
-
-      document.addEventListener('htmx:swapError', (event: any) => {
-        this.record({
-          code: 'HTMX_SWAP_ERROR',
-          category: 'HTMX_SWAP',
-          severity: 'ERROR',
-          culprit: event.detail?.requestConfig?.path || 'swap operation',
-          message: `HTMX failed to swap HTML content into target element`,
-          fixHint: `Verify server response contains valid HTML snippet matching swap strategy.`
-        });
-      });
-
-      document.addEventListener('htmx:sendError', (event: any) => {
+      document.addEventListener('htmx:error', (event: any) => {
+        const err = event.detail?.error;
+        const srcEl = event.target as HTMLElement | null;
+        const path = srcEl?.getAttribute?.('hx-get') || srcEl?.getAttribute?.('hx-post') || srcEl?.getAttribute?.('hx-action') || 'network';
         this.record({
           code: 'HTMX_NETWORK_ERROR',
           category: 'HTMX_SWAP',
           severity: 'ERROR',
-          culprit: event.detail?.requestConfig?.path || 'network',
-          message: `Network failure: HTMX could not reach endpoint`,
-          fixHint: `Verify network connectivity or CORS headers on backend.`
+          culprit: path,
+          message: `HTMX 4 error on ${path}: ${err?.message || String(err || 'Network or target failure')}`,
+          fixHint: `Verify endpoint availability, target selector, and CORS headers on backend.`
         });
       });
     }
@@ -486,11 +468,19 @@ class DevToolsPanel {
         </div>
         <!-- OFFLINE TAB CONTENT -->
         <div class="hx-section-offline space-y-2 hidden">
-          <div class="text-[10px] text-slate-400 uppercase font-semibold">Offline Status &amp; Queue</div>
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] text-slate-400 uppercase font-semibold">Offline Sync &amp; SWR Cache</span>
+            <div class="flex gap-1.5">
+              <button class="hx-dev-btn-sim-offline px-1.5 py-0.5 bg-amber-500/20 text-amber-300 hover:bg-amber-500/30 rounded text-[9px] border border-amber-500/30">Toggle Offline</button>
+              <button class="hx-dev-btn-flush-queue px-1.5 py-0.5 bg-cyan-500/20 text-cyan-300 hover:bg-cyan-500/30 rounded text-[9px] border border-cyan-500/30">Flush Queue</button>
+            </div>
+          </div>
           <div class="p-2 bg-slate-900 rounded border border-slate-800/80 text-[11px] text-slate-300 space-y-1">
             <div>Network: <span class="hx-dev-net-status text-emerald-400">Online</span></div>
             <div>IndexedDB Pending Mutations: <span class="hx-dev-queue-count font-bold">0</span></div>
+            <div>IndexedDB SWR HTML Cache: <span class="hx-dev-cache-count font-bold">0</span></div>
           </div>
+          <pre class="hx-dev-offline-queue p-2 bg-slate-900 rounded border border-slate-800/80 text-[10px] text-cyan-300 overflow-x-auto max-h-40">[]</pre>
         </div>
       </div>
     `;
@@ -522,6 +512,22 @@ class DevToolsPanel {
     });
     this.panelEl.querySelector('.hx-dev-btn-redo')?.addEventListener('click', () => {
       if ((window as any).HxBolt && (window as any).HxBolt.redo) (window as any).HxBolt.redo();
+      this.refresh();
+    });
+
+    this.panelEl.querySelector('.hx-dev-btn-sim-offline')?.addEventListener('click', () => {
+      const off = (window as any).HxOffline;
+      if (off && typeof off.simulateOffline === 'function') {
+        off.simulateOffline(!off.simulatedOffline);
+      }
+      this.refresh();
+    });
+
+    this.panelEl.querySelector('.hx-dev-btn-flush-queue')?.addEventListener('click', async () => {
+      const off = (window as any).HxOffline;
+      if (off && typeof off.replayQueue === 'function') {
+        await off.replayQueue();
+      }
       this.refresh();
     });
   }
@@ -607,15 +613,25 @@ class DevToolsPanel {
       storesEl.textContent = JSON.stringify(activeData, null, 2);
     }
 
-    // Refresh Offline
+    // Refresh Offline & SWR Cache
     const netEl = this.panelEl.querySelector('.hx-dev-net-status');
     const queueEl = this.panelEl.querySelector('.hx-dev-queue-count');
+    const cacheEl = this.panelEl.querySelector('.hx-dev-cache-count');
+    const queuePre = this.panelEl.querySelector('.hx-dev-offline-queue');
+    const off = (window as any).HxOffline;
+    const isEffOnline = off ? off.effectiveOnline : navigator.onLine;
     if (netEl) {
-      netEl.textContent = navigator.onLine ? 'Online 🟢' : 'Offline 📴';
-      netEl.className = navigator.onLine ? 'hx-dev-net-status text-emerald-400 font-semibold' : 'hx-dev-net-status text-amber-400 font-semibold';
+      netEl.textContent = isEffOnline ? 'Online 🟢' : (off?.simulatedOffline ? 'Simulated Offline 🟡' : 'Offline 📴');
+      netEl.className = isEffOnline ? 'hx-dev-net-status text-emerald-400 font-semibold' : 'hx-dev-net-status text-amber-400 font-semibold';
     }
-    if (queueEl && (window as any).HxOffline) {
-      queueEl.textContent = String((window as any).HxOffline.queueCount);
+    if (off) {
+      if (queueEl) queueEl.textContent = String(off.queueCount ?? 0);
+      if (cacheEl) cacheEl.textContent = String(off.cacheCount ?? 0);
+      if (queuePre && typeof off.inspectQueue === 'function') {
+        off.inspectQueue().then((items: any[]) => {
+          queuePre.textContent = JSON.stringify(items.map((i) => ({ id: i.id, method: i.method, url: i.url, retries: i.retries || 0 })), null, 2);
+        }).catch(() => {});
+      }
     }
   }
 }

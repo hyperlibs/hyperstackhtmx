@@ -434,106 +434,125 @@ export const HxFlash: HxFlashAPI = {
   }
 };
 
+export function initFlash(root: HTMLElement | Document = document): void {
+  if (!root || typeof (root as HTMLElement).querySelectorAll !== 'function') return;
+
+  const collect = (selector: string): HTMLElement[] => {
+    const out: HTMLElement[] = [];
+    if ((root as HTMLElement).matches?.(selector)) out.push(root as HTMLElement);
+    out.push(...(Array.from(root.querySelectorAll(selector)) as HTMLElement[]));
+    return out;
+  };
+
+  collect('[hx-flash-src]').forEach((elt) => {
+    if (elt.dataset.hxFlashBound) return;
+    elt.dataset.hxFlashBound = '1';
+    const src = elt.getAttribute('hx-flash-src')!;
+    const dbName = elt.getAttribute('hx-flash-db') || 'default';
+    const db = getOrCreateDB(dbName);
+
+    if (db.status === 'idle') {
+      db.status = 'loading';
+      fetch(src)
+        .then(res => res.json())
+        .then(data => {
+          db.load(data);
+          console.log(`[htmx-flash] ⚡ Indexed ${data.length} records in-memory for DB: '${dbName}'`);
+          elt.dispatchEvent(new CustomEvent('flash:ready', { bubbles: true, detail: { dbName } }));
+        })
+        .catch(err => {
+          console.error(`[htmx-flash] Failed to fetch data from ${src}:`, err);
+          db.status = 'error';
+        });
+    }
+  });
+
+  collect('input[hx-flash-search]').forEach((elt) => {
+    if (elt.dataset.hxFlashBound) return;
+    elt.dataset.hxFlashBound = '1';
+    const dbName = elt.getAttribute('hx-flash-db') || 'default';
+    const targetSel = elt.getAttribute('hx-target')!;
+    const limit = parseInt(elt.getAttribute('hx-flash-limit') || "50", 10);
+    const emptyHtml = elt.getAttribute('hx-flash-empty');
+
+    elt.addEventListener('input', (e: any) => {
+      const target = document.querySelector(targetSel);
+      if (!target) return;
+
+      executeSearch({
+        dbName,
+        targetEl: target,
+        emptyHtml,
+        limit,
+        query: e.target.value
+      });
+    });
+  });
+
+  collect('[hx-flash-filter]').forEach((elt) => {
+    if (elt.dataset.hxFlashBound) return;
+    elt.dataset.hxFlashBound = '1';
+    const field = elt.getAttribute('hx-flash-filter')!;
+    const dbName = elt.getAttribute('hx-flash-db') || 'default';
+    const targetSel = elt.getAttribute('hx-target')!;
+
+    elt.addEventListener('change', (e: any) => {
+      const target = document.querySelector(targetSel);
+      if (!target) return;
+
+      const db = getOrCreateDB(dbName);
+      db.filters[field] = e.target.value;
+
+      executeSearch({
+        dbName,
+        targetEl: target,
+        filters: db.filters
+      });
+    });
+  });
+
+  collect('[hx-flash-sort]').forEach((elt) => {
+    if (elt.dataset.hxFlashBound) return;
+    elt.dataset.hxFlashBound = '1';
+    const field = elt.getAttribute('hx-flash-sort')!;
+    const dbName = elt.getAttribute('hx-flash-db') || 'default';
+    const targetSel = elt.getAttribute('hx-target')!;
+
+    elt.style.cursor = 'pointer';
+    elt.addEventListener('click', () => {
+      const target = document.querySelector(targetSel);
+      if (!target) return;
+
+      const db = getOrCreateDB(dbName);
+      if (db.sortField === field) {
+        db.sortDir = db.sortDir === 'asc' ? 'desc' : 'asc';
+      } else {
+        db.sortField = field;
+        db.sortDir = 'asc';
+      }
+
+      executeSearch({
+        dbName,
+        targetEl: target,
+        sortField: db.sortField,
+        sortDir: db.sortDir,
+        filters: db.filters
+      });
+    });
+  });
+}
+
 if (typeof window !== 'undefined') {
   window.HxFlash = HxFlash;
 
-  if (typeof (window as any).htmx !== 'undefined') {
-    (window as any).htmx.defineExtension('flash', {
-      onEvent: function (name: string, evt: any) {
-        if (name === "htmx:afterProcessNode") {
-          const elt = evt.detail.elt as HTMLElement;
-
-          if (elt.hasAttribute && elt.hasAttribute('hx-flash-src')) {
-            const src = elt.getAttribute('hx-flash-src')!;
-            const dbName = elt.getAttribute('hx-flash-db') || 'default';
-            const db = getOrCreateDB(dbName);
-
-            if (db.status === 'idle') {
-              db.status = 'loading';
-              fetch(src)
-                .then(res => res.json())
-                .then(data => {
-                  db.load(data);
-                  console.log(`[htmx-flash] ⚡ Indexed ${data.length} records in-memory for DB: '${dbName}'`);
-                  elt.dispatchEvent(new CustomEvent('flash:ready', { bubbles: true, detail: { dbName } }));
-                })
-                .catch(err => {
-                  console.error(`[htmx-flash] Failed to fetch data from ${src}:`, err);
-                  db.status = 'error';
-                });
-            }
-          }
-
-          if (elt.tagName === "INPUT" && elt.hasAttribute('hx-flash-search')) {
-            const dbName = elt.getAttribute('hx-flash-db') || 'default';
-            const targetSel = elt.getAttribute('hx-target')!;
-            const limit = parseInt(elt.getAttribute('hx-flash-limit') || "50", 10);
-            const emptyHtml = elt.getAttribute('hx-flash-empty');
-
-            elt.addEventListener('input', (e: any) => {
-              const target = document.querySelector(targetSel);
-              if (!target) return;
-
-              const query = e.target.value;
-              executeSearch({
-                dbName,
-                targetEl: target,
-                emptyHtml,
-                limit,
-                query
-              });
-            });
-          }
-
-          if (elt.hasAttribute && elt.hasAttribute('hx-flash-filter')) {
-            const field = elt.getAttribute('hx-flash-filter')!;
-            const dbName = elt.getAttribute('hx-flash-db') || 'default';
-            const targetSel = elt.getAttribute('hx-target')!;
-
-            elt.addEventListener('change', (e: any) => {
-              const target = document.querySelector(targetSel);
-              if (!target) return;
-
-              const db = getOrCreateDB(dbName);
-              db.filters[field] = e.target.value;
-
-              executeSearch({
-                dbName,
-                targetEl: target,
-                filters: db.filters
-              });
-            });
-          }
-
-          if (elt.hasAttribute && elt.hasAttribute('hx-flash-sort')) {
-            const field = elt.getAttribute('hx-flash-sort')!;
-            const dbName = elt.getAttribute('hx-flash-db') || 'default';
-            const targetSel = elt.getAttribute('hx-target')!;
-
-            elt.style.cursor = 'pointer';
-            elt.addEventListener('click', () => {
-              const target = document.querySelector(targetSel);
-              if (!target) return;
-
-              const db = getOrCreateDB(dbName);
-              if (db.sortField === field) {
-                db.sortDir = db.sortDir === 'asc' ? 'desc' : 'asc';
-              } else {
-                db.sortField = field;
-                db.sortDir = 'asc';
-              }
-
-              executeSearch({
-                dbName,
-                targetEl: target,
-                sortField: db.sortField,
-                sortDir: db.sortDir,
-                filters: db.filters
-              });
-            });
-          }
-        }
+  if (typeof (window as any).htmx?.registerExtension === 'function') {
+    (window as any).htmx.registerExtension('flash', {
+      htmx_after_process(elt: HTMLElement) {
+        initFlash(elt);
       }
     });
   }
+
+  const bootFlash = () => { if (document.body) initFlash(document.body); };
+  document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', bootFlash) : bootFlash();
 }

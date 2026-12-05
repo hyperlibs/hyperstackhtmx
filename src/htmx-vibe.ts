@@ -621,12 +621,10 @@ if (typeof window !== 'undefined') {
     (window as any).Hyperstack.vibe = HxVibe;
   }
 
-  if (typeof (window as any).htmx !== 'undefined') {
-    (window as any).htmx.defineExtension('vibe', {
-      onEvent: function (name: string, evt: any) {
-        if (name === "htmx:afterProcessNode") {
-          initVibe(evt.detail.elt as HTMLElement);
-        }
+  if (typeof (window as any).htmx?.registerExtension === 'function') {
+    (window as any).htmx.registerExtension('vibe', {
+      htmx_after_process(elt: HTMLElement) {
+        initVibe(elt);
       }
     });
   }

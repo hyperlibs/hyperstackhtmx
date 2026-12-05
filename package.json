@@ -76,6 +76,9 @@
     "deploy:pages": "bun run build && wrangler pages deploy dist --project-name=hyperstack",
     "deploy:worker": "bun run build && wrangler deploy",
     "benchmark": "bun run scripts/benchmark.ts",
+    "benchmark:compare": "bun run scripts/compare-bench.ts",
+    "check:contracts": "bun run scripts/check-contracts.ts",
+    "lint:html": "bun run scripts/check-contracts.ts",
     "release:local": "bun run scripts/bump-version.ts",
     "test:ui": "bunx playwright test",
     "pack:clean": "git archive --format=zip -o hyperstack-clean.zip HEAD"

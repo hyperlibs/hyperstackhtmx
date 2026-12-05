@@ -1,0 +1,243 @@
+@meta
+  project: Hyperstack
+  version: 1.2.0
+  htmx_target: 4.0+
+  format: mx/1.0
+  schema_role: Canonical Hyperstack Attribute, Custom Element, Scope & Error Contract
+  json_interop: schema/hyperstack.json (generated projection only)
+
+@type AttrKind = boolean* | string | integer | expression | json_or_mx
+@type EngineOwner = htmx4* | bolt | flash | form | vibe | a11y | virtual | grid | offline | calc | sim | canvas | devtools | appz | hy-hook | mfx
+
+@model DirectiveSpec
+  name: string
+  engine: EngineOwner
+  kind: AttrKind
+  description: string
+  example: string
+
+@model ElementSpec
+  tag: string
+  engine: EngineOwner
+  description: string
+
+@model ScopeVarSpec
+  symbol: string
+  engine: EngineOwner
+  description: string
+
+@model ErrorSpec
+  code: string
+  severity: string
+  message: string
+
+# Hyperstack Canonical Contract Schema (.mx)
+
+## Core HTMX 4 Attributes | @model DirectiveSpec
+| name | engine | kind | description | example |
+| hx-get | htmx4 | string | Issues HTMX 4 HTTP GET request and swaps HTML partial | hx-get="/api/users" |
+| hx-post | htmx4 | string | Issues HTMX 4 HTTP POST request | hx-post="/api/save" |
+| hx-put | htmx4 | string | Issues HTMX 4 HTTP PUT request | hx-put="/api/item/1" |
+| hx-delete | htmx4 | string | Issues HTMX 4 HTTP DELETE request | hx-delete="/api/item/1" |
+| hx-patch | htmx4 | string | Issues HTMX 4 HTTP PATCH request | hx-patch="/api/item/1" |
+| hx-target | htmx4 | string | CSS selector specifying swap target container | hx-target="#main-panel" |
+| hx-swap | htmx4 | string | Swap strategy (innerHTML, outerHTML, morph, beforeend) | hx-swap="innerHTML" |
+| hx-trigger | htmx4 | string | Event trigger specification with delay/throttle/changed filters | hx-trigger="keyup changed delay:300ms" |
+| hx-ext | htmx4 | string | Enables HTMX 4 extension via registerExtension | hx-ext="reactive" |
+| hx-select | htmx4 | string | CSS selector extracted from HTML response fragment | hx-select="#table-body" |
+| hx-select-oob | htmx4 | string | Out-of-band swap selectors in response fragment | hx-select-oob="#toast-slot" |
+| hx-indicator | htmx4 | string | Request in-flight loading indicator selector | hx-indicator="#spinner" |
+| hx-push-url | htmx4 | string | Pushes URL into browser History API on swap | hx-push-url="true" |
+| hx-replace-url | htmx4 | string | Replaces current browser History URL on swap | hx-replace-url="true" |
+| hx-params | htmx4 | string | Filters submitted request parameters | hx-params="not csrf_token" |
+| hx-headers | htmx4 | json_or_mx | Additional HTTP headers serialized with request | hx-headers='{"X-View":"compact"}' |
+| hx-vals | htmx4 | json_or_mx | Additional parameter values merged into request | hx-vals='{"page":1}' |
+| hx-vars | htmx4 | expression | Computed parameter values for request | hx-vars="ts:Date.now()" |
+| hx-include | htmx4 | string | Extra form/input selectors included in request | hx-include="#filter-form" |
+| hx-sync | htmx4 | string | Coordinated request queue/abort strategy | hx-sync="this:replace" |
+| hx-boost | htmx4 | boolean | Progressively enhances links and forms into HTMX requests | hx-boost="true" |
+| hx-confirm | htmx4 | string | Interactive confirmation prompt before request dispatch | hx-confirm="Delete record?" |
+| hx-disabled-elt | htmx4 | string | Elements disabled while request is active | hx-disabled-elt="this" |
+| hx-disinherit | htmx4 | string | Disables HTMX attribute inheritance for subtree | hx-disinherit="*" |
+| hx-encoding | htmx4 | string | Overrides request content encoding (e.g. multipart/form-data) | hx-encoding="multipart/form-data" |
+| hx-history | htmx4 | boolean | Controls snapshot participation in HTMX history | hx-history="false" |
+| hx-history-elt | htmx4 | boolean | Marks container snapshot element for history navigation | hx-history-elt |
+| hx-preserve | htmx4 | boolean | Preserves element identity across HTMX swaps | hx-preserve="true" |
+| hx-prompt | htmx4 | string | Prompts user input sent via HX-Prompt header | hx-prompt="Reason for change" |
+| hx-request | htmx4 | json_or_mx | Per-element timeout/credentials config | hx-request='{"timeout":3000}' |
+| hx-config | htmx4 | json_or_mx | HTMX 4 inline meta/config override | hx-config='{"defaultSwap":"innerHTML"}' |
+
+## Bolt Reactivity, Signals, RBAC & Matrix Attributes | @model DirectiveSpec
+| name | engine | kind | description | example |
+| hx-state | bolt | json_or_mx | Declares zero-eval scoped reactive signal state (supports \<script type="text/mx" hx-state\>) | hx-state='{ "count": 0 }' |
+| hx-url-sync | bolt | string | Bi-directional URLSearchParams sync for specified signal keys | hx-url-sync="q,tab,page" |
+| hx-computed | bolt | expression | Read-only derived reactive signal getters | hx-computed='{ "total": "price * qty" }' |
+| hx-effect | bolt | expression | Side-effect expression re-run on reactive dependency change | hx-effect="document.title = title" |
+| hx-model | bolt | expression | Two-way reactive binding on form inputs/selects/textareas | hx-model="email" |
+| hx-text | bolt | expression | Safe textContent binding (XSS immune) | hx-text="user.name" |
+| hx-html | bolt | expression | Dynamic innerHTML binding | hx-html="badgeHtml" |
+| hx-show | bolt | expression | Reactive display visibility toggle | hx-show="isOpen" |
+| hx-if | bolt | expression | Conditional structural comment-anchor mount/unmount | hx-if="rows.length > 0" |
+| hx-for | bolt | expression | Keyed template array loop repeater | hx-for="item in items" |
+| hx-class | bolt | expression | Conditional CSS class toggle object | hx-class='{ "bg-emerald-50": active }' |
+| hx-style | bolt | expression | Reactive inline style object binding | hx-style='{ "width": pct + "%" }' |
+| hx-ref | bolt | string | Registers DOM element handle into $refs dictionary | hx-ref="searchInput" |
+| hx-action | bolt | expression | Executes zero-eval click/trigger action in reactive scope | hx-action="count = count + 1" |
+| hx-actions | bolt | expression | Multi-step action chain attached to control | hx-actions="open = false" |
+| hx-on | bolt | expression | Attaches DOM event listener with modifiers (prefix hx-on:*) | hx-on:keydown.escape="open = false" |
+| hx-attr-src | bolt | expression | Dynamic reactive image/media src binding | hx-attr-src="previewUrl" |
+| hx-can | bolt | string | Client RBAC permission gate mapped from HX-User-Permissions | hx-can="order.write" |
+| hx-role | bolt | string | Client RBAC role gate mapped from HX-User-Roles | hx-role="physician" |
+| hx-auth | bolt | string | Composite RBAC auth rule binding | hx-auth="physician \| admin" |
+| hx-modal | bolt | string | Binds modal open/close state controller | hx-modal="confirmDialog" |
+| hx-undoable | bolt | boolean | Enables element/state snapshot history for $undo/$redo | hx-undoable |
+| hx-undo | bolt | string | Trigger button invoking $undo() in active scope | hx-undo |
+| hx-redo | bolt | string | Trigger button invoking $redo() in active scope | hx-redo |
+| hx-cell | bolt | string | Registers O(1) sparse matrix subscriber cell "row,col" or "row:col" | hx-cell="0,1" |
+| hx-cell-active | bolt | string | Active cell highlight coordinate binding | hx-cell-active="selectedCell" |
+| hx-matrix | bolt | string | Names sparse matrix namespace for hxMatrixUpdate deltas | hx-matrix="market_depth" |
+| hx-matrix-cell | bolt | string | Alternative sparse matrix cell coordinate attribute | hx-matrix-cell="2:4" |
+| hx-stream | bolt | boolean | Enables collaborative patch stream & inverse delta support | hx-stream |
+| hx-stream-batch | bolt | string | Batches SSE matrix deltas at fixed FPS (e.g. 60fps) | hx-stream-batch="60fps" |
+| hx-virtual-2d | bolt | boolean | Enables bi-directional X/Y matrix virtualization | hx-virtual-2d |
+| hx-matrix-nav | bolt | boolean | Enables 2D ARIA matrix keyboard navigation | hx-matrix-nav |
+| hx-calc | bolt | expression | Topological spreadsheet formula expression for HxCalc DAG | hx-calc="=SUM(A1:B5)" |
+| hx-pinned-left | bolt | integer | Sticky pinned columns on left edge in 2D grid | hx-pinned-left="1" |
+| hx-pinned-right | bolt | integer | Sticky pinned columns on right edge in 2D grid | hx-pinned-right="1" |
+| hx-virtual-row-height | bolt | integer | Fixed row height in px for 2D matrix virtualization | hx-virtual-row-height="32" |
+| hx-virtual-col-width | bolt | integer | Fixed column width in px for 2D matrix virtualization | hx-virtual-col-width="120" |
+| hx-layer | bolt | integer | Photoshop-style 0..9 Z-index layer elevation | hx-layer="9" |
+| hx-slot | bolt | string | Named structural slot container for drag/compose primitives | hx-slot="sidebar" |
+| hx-accepts | bolt | string | Space-separated allowed component slugs for hx-slot | hx-accepts="card metric-tile" |
+| hx-selectable | bolt | boolean | Enables selection lease & active outline inside spatial container | hx-selectable |
+| hx-component | bolt | string | Scoped reusable behavior identifier on HTML element | hx-component="metric-card" |
+| hx-fn | bolt | string | Named declarative client behavior hook without custom TS | hx-fn="formatCurrency" |
+| hx-blips | bolt | string | Live status indicator micro-blip binding | hx-blips="online" |
+| objid | bolt | string | Universal deterministic node identifier for AI & stream patching | objid="blk_body_1" |
+| docid | bolt | string | Root collaborative document identifier for lease bubbling | docid="doc_q4_plan" |
+| sceneid | bolt | string | Root spatial viewport identifier | sceneid="scene_main" |
+| compid | grid | string | CellRegistry/CellDirectives renderer identifier | compid="dropdown" |
+
+## Flash, Form, Virtual, Grid, Offline, Vibe, Sim, A11y & Hy-Hook | @model DirectiveSpec
+| name | engine | kind | description | example |
+| hx-flash-src | flash | string | JSON URL or dataset identifier to load into HxFlash columnar index | hx-flash-src="/api/users" |
+| hx-flash-db | flash | string | Target HxFlash database store key | hx-flash-db="users" |
+| hx-flash-search | flash | string | Binds 0ms fuzzy search input to HxFlash database | hx-flash-search |
+| hx-flash-filter | flash | string | Multi-column exact/range filter control binding | hx-flash-filter="role" |
+| hx-flash-sort | flash | string | Column sort toggle control for HxFlash database | hx-flash-sort="created_at" |
+| hx-flash-limit | flash | integer | Maximum rendered results returned by query | hx-flash-limit="50" |
+| hx-flash-empty | flash | string | Selector displayed when query yields 0 rows | hx-flash-empty="#no-results" |
+| hx-validate | form | string | Declarative validation pipe rules (required \| email \| min:N \| max:N \| numeric \| match:field) | hx-validate="required\|email\|min:5" |
+| hx-error-for | form | string | Targets active validation or HTTP 422 field error slot | hx-error-for="email" |
+| hx-optimistic | form | boolean | Optimistic UI update with automatic rollback on 4xx/5xx error | hx-optimistic |
+| hx-wizard | form | boolean | Multi-step wizard state machine with validation gates | hx-wizard |
+| hx-step | form | integer | Declares step index within an hx-wizard form | hx-step="1" |
+| hx-depends | form | string | Cascading field reset chain parent-\>child1,child2 | hx-depends="country-\>state,city" |
+| hx-wizard-next | form | string | Selector/button advancing hx-wizard step | hx-wizard-next |
+| hx-wizard-prev | form | string | Selector/button moving back in hx-wizard | hx-wizard-prev |
+| hx-wizard-next-text | form | string | Label override for Next button inside wizard | hx-wizard-next-text="Continue" |
+| hx-wizard-submit-text | form | string | Label override for Final Submit button inside wizard | hx-wizard-submit-text="Submit Order" |
+| hx-wizard-progress-bar | form | string | Progress bar fill element updated per step | hx-wizard-progress-bar |
+| hx-virtual | virtual | boolean | Enables 1D windowing DOM recycling for 100k+ rows | hx-virtual |
+| hx-virtual-item | virtual | boolean | Template prototype row inside hx-virtual viewport | hx-virtual-item |
+| hx-virtual-height | virtual | integer | Item row height in pixels | hx-virtual-height="40" |
+| hx-virtual-buffer | virtual | integer | Overscan row buffer count | hx-virtual-buffer="10" |
+| hx-virtual-src | virtual | string | Dataset endpoint feeding virtual list | hx-virtual-src="/api/logs" |
+| hx-grid | grid | boolean | Initializes EnterpriseDataGrid interactive sortable/filterable grid | hx-grid |
+| hx-grid-src | grid | string | JSON URL or window global key providing grid rows | hx-grid-src="/api/erp-invoices.json" |
+| hx-grid-row-height | grid | integer | Virtualized grid row height in pixels | hx-grid-row-height="42" |
+| hx-grid-threshold | grid | integer | Row count threshold switching local Flash sort/search to server HTMX pagination | hx-grid-threshold="5000" |
+| hx-grid-row | grid | string | Marks headless \<template hx-grid-row\> row renderer slot | \<template hx-grid-row\> |
+| hx-grid-toolbar | grid | string | Marks headless toolbar override slot for grid | \<div hx-grid-toolbar\> |
+| hx-offline | offline | boolean | Marks container/form as offline-queueable via IndexedDB sync engine | hx-offline |
+| hx-cache | offline | string | Enables Stale-While-Revalidate IndexedDB HTML cache (max-age or swr) | hx-cache="swr:60s" |
+| hx-prefetch | offline | string | Prefetches hover/visible HTMX link fragments into IndexedDB cache | hx-prefetch="hover" |
+| hx-offline-indicator | offline | boolean | Element automatically displaying online/offline connectivity badge | hx-offline-indicator |
+| hx-offline-queue-count | offline | boolean | Element displaying count of queued offline IndexedDB mutations | hx-offline-queue-count |
+| hx-transition | vibe | string | CSS transition preset name (fade, slide, scale) | hx-transition="fade" |
+| hx-vibe | vibe | string | General Vibe animation/physics effect preset | hx-vibe="spring" |
+| hx-vibe-flip | vibe | boolean | Enables 60fps FLIP layout animations on reordering | hx-vibe-flip |
+| hx-vibe-card | vibe | boolean | 3D perspective card tilt following pointer | hx-vibe-card |
+| hx-vibe-tilt | vibe | boolean | Tactile cursor tilt preset on surface | hx-vibe-tilt |
+| hx-vlt-glare | vibe | boolean | Specular sheen glare overlay on 3D tilted cards | hx-vlt-glare |
+| hx-vibe-magnetic | vibe | string | Elastic magnetic cursor attraction factor | hx-vibe-magnetic="0.4" |
+| hx-vibe-split | vibe | string | Kinetic text splitting into chars, words, or lines | hx-vibe-split="chars" |
+| hx-vibe-stagger | vibe | string | Stagger delay across child entrance animations | hx-vibe-stagger="40ms" |
+| hx-vibe-view | vibe | string | IntersectionObserver scroll-reveal classes | hx-vibe-view="opacity-100" |
+| hx-vibe-initial | vibe | string | Initial pre-reveal classes for hx-vibe-view | hx-vibe-initial="opacity-0" |
+| hx-vibe-once | vibe | boolean | Trigger scroll reveal only once | hx-vibe-once |
+| hx-vibe-physics | vibe | string | Damped harmonic spring presets | hx-vibe-physics="snappy" |
+| hx-vpx-blast | vibe | boolean | Radial shockwave particle impulse on trigger | hx-vpx-blast |
+| hx-vpx-radius | vibe | integer | Blast shockwave pixel radius | hx-vpx-radius="300" |
+| hx-vpx-force | vibe | integer | Blast radial impulse strength | hx-vpx-force="50" |
+| hx-vpx-target | vibe | string | CSS selector matching blast-affected nodes | hx-vpx-target=".chip" |
+| hx-tick | vibe | expression | Expression evaluated on shared RAF game loop tick | hx-tick="angle += 0.02 * dt" |
+| hx-number-ticker | vibe | boolean | Smooth animated numeric counter display | hx-number-ticker |
+| hx-marquee | vibe | boolean | Smooth CSS/RAF infinite marquee ticker | hx-marquee |
+| hx-motion-flip | vibe | boolean | Alias enabling FLIP layout motion | hx-motion-flip |
+| hx-motion-stagger | vibe | string | Alias stagger delay | hx-motion-stagger="40ms" |
+| hx-motion-view | vibe | string | Alias IntersectionObserver reveal | hx-motion-view |
+| hx-motion-initial | vibe | string | Alias pre-reveal classes | hx-motion-initial |
+| hx-motion-once | vibe | boolean | Alias one-shot scroll reveal | hx-motion-once |
+| hx-sim | sim | string | Kinetic particle / boids / gravity simulation preset | hx-sim="boids" |
+| hx-sim-count | sim | integer | Simulation entity/particle count | hx-sim-count="120" |
+| hx-sim-speed | sim | expression | Simulation speed multiplier | hx-sim-speed="1.5" |
+| hx-sim-interactive | sim | boolean | Enables pointer attractor/repulsor physics | hx-sim-interactive |
+| hx-sim-trails | sim | boolean | Enables phosphor velocity trails on simulation canvas | hx-sim-trails |
+| hx-sim-particles | sim | integer | Particle burst emitter count | hx-sim-particles="60" |
+| hx-sim-responsive | sim | boolean | Auto-scales simulation canvas to ResizeObserver parent | hx-sim-responsive |
+| hx-sim-theme | sim | string | Color palette theme preset for simulation | hx-sim-theme="emerald" |
+| hx-cosmos | sim | boolean | Enables full-screen procedural 3D solar/universe canvas mode | hx-cosmos |
+| hx-canvas | canvas | boolean | Spatial node/wire diagram interactive canvas | hx-canvas |
+| hx-drag | canvas | boolean | Marks node draggable inside spatial canvas/container | hx-drag |
+| hx-drag-handle | canvas | boolean | Restricts drag initiation to handle child | hx-drag-handle |
+| hx-snap | canvas | integer | Grid snap step size in pixels | hx-snap="16" |
+| hx-connect | canvas | string | Declares wire connection endpoint identifier | hx-connect="out-1" |
+| hx-connect-from | canvas | string | Wire source port id | hx-connect-from="nodeA:out" |
+| hx-connect-to | canvas | string | Wire destination port id | hx-connect-to="nodeB:in" |
+| hx-dock | mfx | boolean | Interactive macOS-style magnification dock | hx-dock |
+| hx-beam | mfx | boolean | Animated SVG connector beam between DOM nodes | hx-beam |
+| hx-pull-refresh | appz | string | Pull-to-refresh HTMX trigger endpoint inside Appz shell | hx-pull-refresh="/api/feed" |
+| hx-chan-send | appz | string | Dispatches payload into named AppzChan\<T\> channel | hx-chan-send="nav_events" |
+| hx-trap-focus | a11y | boolean | WAI-ARIA modal keyboard Tab focus trapping | hx-trap-focus |
+| hx-roving | a11y | boolean | Roving tabindex keyboard arrow navigation | hx-roving |
+| scaleui | a11y | string | Enables fluid preview viewport scale factor | scaleui="1" |
+| hy-hook | hy-hook | string | SSE + BroadcastChannel real-time hyperhook stream URL | hy-hook="/api/doc/stream" |
+| hy-target | hy-hook | string | Swap target for incoming hy-hook SSE messages | hy-target="#live-feed" |
+| hy-action | hy-hook | string | Mutation action (innerHTML, append, merge, patch) for hy-hook | hy-action="merge" |
+| hy-channel | hy-hook | string | Cross-tab BroadcastChannel mesh room identifier | hy-channel="room-1" |
+| hy-trigger | hy-hook | string | Event filter triggering outbound/inbound hy-hook | hy-trigger="hx-stream:patch" |
+| hy-ai-stream | hy-hook | string | Streaming token receiver binding for LLM/SSE output | hy-ai-stream="#ai-out" |
+
+## Standard Hyperstack & Appz Custom Elements | @model ElementSpec
+| tag | engine | description |
+| app-shellui | appz | Top-level mobile/game application shell (replaces Scaffold) |
+| app-bar | appz | Mobile top navigation header with leading/title/trailing slots |
+| app-seg | appz | Independent scrollable or spatial viewport segment |
+| app-layer | appz | Photoshop-style 0..9 Z-index overlay plane inside Appz |
+| app-navbar | appz | Bottom tab bar supporting sticky/float/hide-on-scroll modes |
+| app-bottom-sheet | appz | Spring-animated modal bottom sheet controller ($appz.sheet) |
+| app-joystick | appz | Virtual twin-stick touch/pointer game HUD controller |
+| app-gauge | appz | Radial industrial/cockpit KPI gauge element |
+| app-keypad | appz | Tactile numeric/PIN keypad custom element |
+| app-statusbar | appz | Top status bar telemetry indicator |
+| app-swipeout | appz | Swipe-to-reveal action row custom element |
+| app-thermostat | appz | Circular interactive climate setpoint dial |
+| app-control-center | appz | Quick-toggles iOS/Android style control sheet |
+| app-lockscreen | appz | Interactive lock screen notification widget |
+| app-multitask | appz | App switcher card stack viewport |
+| hx-layer | bolt | Spatial Z-index layer plane (0..9) supporting pointer pass-through |
+| hx-partial | bolt | Go/server structural partial boundary container |
+| hx-dock | mfx | Magnetic spring-physics dock element |
+| hx-beam | mfx | Animated SVG trace beam connecting two DOM anchors |
+| hx-marquee | vibe | Continuous smooth marquee scroller container |
+| hx-number-ticker | vibe | Rolling animated numeric telemetry counter |
+| meta-grid | grid | High-density ERP/spreadsheet declarative MetaGrid custom element |
+
+## Scope Variables & Error Catalog | @model ErrorSpec
+| code | severity | message |
+| HYPERSTACK-BOLT-001 | error | Invalid JSON/JS/MX syntax in hx-state or \<script type="text/mx" hx-state\> |
+| HYPERSTACK-BOLT-002 | error | Circular dependency detected in hx-computed property |
+| HYPERSTACK-BOLT-003 | error | Invalid hx-for expression syntax (expected item in list or (item, index) in list) |
+| HYPERSTACK-BOLT-004 | warning | Referenced undefined property or store in reactive expression |
+| HYPERSTACK-BOLT-005 | warning | Unknown hx-* attribute detected (typo guard suggestion emitted) |

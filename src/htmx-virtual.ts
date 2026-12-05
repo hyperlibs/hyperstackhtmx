@@ -375,12 +375,10 @@ export const HxVirtual = {
 if (typeof window !== 'undefined') {
   (window as any).HxVirtual = HxVirtual;
 
-  if (typeof (window as any).htmx !== 'undefined') {
-    (window as any).htmx.defineExtension('virtual', {
-      onEvent: function (name: string, evt: any) {
-        if (name === "htmx:afterProcessNode") {
-          initVirtual(evt.detail.elt as HTMLElement);
-        }
+  if (typeof (window as any).htmx?.registerExtension === 'function') {
+    (window as any).htmx.registerExtension('virtual', {
+      htmx_after_process(elt: HTMLElement) {
+        initVirtual(elt);
       }
     });
   }

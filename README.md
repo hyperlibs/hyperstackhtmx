@@ -2,7 +2,7 @@
 
 <div align="center">
   <p><strong>A hyperreactive, lean, hypermedia-first frontend platform built natively on HTMX 4 for backend engineers and AI agent swarms.</strong></p>
-  <p><em>Zero Virtual DOM. Zero Hydration Mismatches. Zero Node/NPM build step required. Server remains the single source of truth.</em></p>
+  <p><em>Zero Virtual DOM. Zero Hydration Mismatches. Zero Node/NPM build step for app users (maintainer builds use Bun &amp; Go).</em></p>
   <p>
     <a href="https://github.com/hyperlibs/hyperstack/actions/workflows/ci.yml"><img src="https://github.com/hyperlibs/hyperstack/actions/workflows/ci.yml/badge.svg" alt="CI Status"></a>
     <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/release-v1.2.0-blue?style=flat-square" alt="Release"></a>
@@ -41,13 +41,13 @@ Hyperstack uses the official **HTMX 4** (`4.0.0`) runtime as its underlying hype
 | **`hx-csp`** | `public/vendor/hx-csp.min.js` | Strict Content Security Policy (Level 3) enforcement with zero `eval()` or `new Function()`. |
 | **`hx-live`** | `public/vendor/hx-live.min.js` | DOM-based live reactivity and fine-grained DOM state synchronization. |
 | **`hx-alpine-compat`** | `public/vendor/hx-alpine-compat.min.js` | Direct drop-in syntax compatibility for Alpine.js reactive attribute patterns. |
-| **`htmx-2-compat`** | `public/vendor/htmx-2-compat.min.js` | Backward compatibility layer for legacy HTMX 2 attributes and behaviors. |
+| **`htmx-4`** (native) | `public/vendor/htmx.min.js` | Native HTMX 4 core (`htmx.registerExtension` + colon events `htmx:after:process`, `htmx:after:request`, `htmx:response:error`). Zero HTMX 2 legacy shims. |
 
 ---
 
 ## 🪝 Hyperhooks (`hy-hook`) — Real-Time Hypermedia Webhooks & Streaming
 
-Hyperstack introduces **Hyperhooks (`hy-hook`)**, a declarative hypermedia protocol for real-time webhooks, SSE, WebSockets, and WebTransport streams:
+Hyperstack introduces **Hyperhooks (`hy-hook`)**, a declarative hypermedia protocol for real-time webhooks, SSE, and cross-tab `BroadcastChannel` event meshes:
 
 - **Declarative Wire Subscriptions**: Connect any HTML container to live server webhooks with zero custom JavaScript:
   ```html
@@ -59,7 +59,7 @@ Hyperstack introduces **Hyperhooks (`hy-hook`)**, a declarative hypermedia proto
     <div id="order-list" class="divide-y"></div>
   </div>
   ```
-- **Asymmetric Transport with Fallback**: Transparently connects over UDP/WebTransport or WebSockets with automated, zero-drop fallback to Server-Sent Events (SSE) and HTTP streaming.
+- **Resilient Mesh Transport**: Connects over Server-Sent Events (SSE) and `BroadcastChannel` cross-tab sync, with WebTransport / WebSocket adapters on the v2.0 roadmap.
 - **Bit-Packed Zero-Copy Framing**: Compact serialization format designed for edge AI, mobile POS, and enterprise ERP event streams.
 - **Go Dispatcher DSL**: Native Go server integration via `hy_hook.NewDispatcher()` in `go/components/hy_hook.go`.
 
@@ -100,63 +100,100 @@ Hyperstack = HTMX 4 (Modern DOM & Fetch Hypermedia Core)
        + DevTools (Telemetry Bridge, Real-Time Signal HUD & @diag)
        + Appz (4-Layer Mobile OS, Photoshop 0–9 Layers & Hardware Bridge)
        + Hy-Hook (Hypermedia Webhooks & Streaming Binary Protocol)
-       + 200+ Production-Grade Components (100 Basic + 100 Smart + 10 Design Blocks)
+       + 170+ Native Components (Core Primitives + Smart Telemetry Widgets + 10 Design Blocks)
 ```
 
 ---
 
-## 📦 The 13 Modular Core Micro-Engines (~71 KB Total Gzipped)
+## 📦 The 13 Core Micro-Engines (76.5 KiB Gzipped Total) + `hy-hook`
 
-> Sizes below are exact gzipped bytes of the shipped bundles and are enforced by `tests/benchmarks.test.ts`; see [docs/BENCHMARKS.md](docs/BENCHMARKS.md) for the full raw/gzip table and methodology.
+> Sizes below are exact gzipped bytes of the 13 core bundles and are enforced by `tests/benchmarks.test.ts`; see [docs/BENCHMARKS.md](docs/BENCHMARKS.md) for the full raw/gzip table and methodology. `hy-hook.js` (`src/hy-hook.ts`) ships alongside them as an optional streaming extension.
 
 | Engine | Source (`src/`) | Distribution (`public/`) | Size (Gzipped) | Mathematical & Algorithmic Foundation | Capabilities |
 |---|---|---|---|---|---|
-| **⚡ Bolt** | `htmx-bolt.ts` | `htmx-bolt.js` | 19.86 KB | $O(1)$ coordinate-keyed sparse matrix & microtask batching | Signals, dependency tracking via deep Proxies, computed properties, `$store`, `HxBolt.matrix`, 120 FPS ticker, zero-eval safe evaluator. |
-| **🔍 Flash** | `htmx-flash.ts` | `htmx-flash.js` | 3.29 KB | TypedArray columnar indexing & bitmask query filters | In-memory fuzzy search (`hx-flash-search`), multi-column filters, TypedArray columnar store (`createColumnStore`). |
-| **🪟 Virtual** | `htmx-virtual.ts` | `htmx-virtual.js` | 2.62 KB | $O(1)$ spatial slicing & binary row-height bisecting | Bi-directional 2D windowing virtualization with pinned rows/columns for million-row tables. |
+| **⚡ Bolt** | `htmx-bolt.ts` | `htmx-bolt.js` | 21.28 KB | $O(1)$ coordinate-keyed sparse matrix & microtask batching | Signals, dependency tracking via deep Proxies, computed properties, `$store`, `HxBolt.matrix`, 120 FPS ticker, zero-eval safe evaluator. |
+| **🔍 Flash** | `htmx-flash.ts` | `htmx-flash.js` | 3.42 KB | TypedArray columnar indexing & bitmask query filters | In-memory fuzzy search (`hx-flash-search`), multi-column filters, TypedArray columnar store (`createColumnStore`). |
+| **🪟 Virtual** | `htmx-virtual.ts` | `htmx-virtual.js` | 2.61 KB | $O(1)$ spatial slicing & binary row-height bisecting | Bi-directional 2D windowing virtualization with pinned rows/columns for million-row tables. |
 | **📊 Calc** | `htmx-calc.ts` | `htmx-calc.js` | 2.29 KB | Kahn's algorithm topological DAG sort & cycle detection | Reactive formula DAG engine with coordinate references (`A1`, `SUM(A1:B10)`) and `#CYCLE!` detection. |
-| **📝 Form** | `htmx-form.ts` | `htmx-form.js` | 3.47 KB | Deterministic finite-state machine (FSM) validation | Declarative validation (`hx-validate="required\|email"`), optimistic cell transactions with undo/redo (`Ctrl+Z`). |
-| **🌊 Vibe** | `htmx-vibe.ts` | `htmx-vibe.js` | 5.88 KB | Damped harmonic oscillator kinematics: $m \ddot{x} + c \dot{x} + kx = 0$ | FLIP layout animation engine, spring physics solver (`SpringSolver`), stagger sequences, scroll triggers, `hx-component` & `hx-blips`. |
-| **📋 Grid** | `htmx-grid.ts` | `htmx-grid.js` | 7.98 KB | Frozen-pane offset math over virtualized column indices | Enterprise data grid & MetaGrid: column resize, drag reorder, pinned columns, CSV export, `.fx` panes. |
+| **📝 Form** | `htmx-form.ts` | `htmx-form.js` | 3.88 KB | Deterministic finite-state machine (FSM) validation | Declarative validation (`hx-validate="required\|email"`), optimistic cell transactions with undo/redo (`Ctrl+Z`). |
+| **🌊 Vibe** | `htmx-vibe.ts` | `htmx-vibe.js` | 5.87 KB | Damped harmonic oscillator kinematics: $m \ddot{x} + c \dot{x} + kx = 0$ | FLIP layout animation engine, spring physics solver (`SpringSolver`), stagger sequences, scroll triggers, `hx-component` & `hx-blips`. |
+| **📋 Grid** | `htmx-grid.ts` | `htmx-grid.js` | 8.68 KB | Frozen-pane offset math over virtualized column indices | Enterprise data grid & MetaGrid: column resize, drag reorder, pinned columns, CSV export, `.fx` panes. |
 | **🧬 Sim** | `htmx-sim.ts` | `htmx-sim.js` | 4.74 KB | Particle physics, Boids Reynolds rules, 2D Barnes-Hut gravity | Swarm intelligence flocking, N-Body orbital dynamics, elastic momentum, 23/3 Conway Life, slime mould sensors. |
 | **♿ A11y** | `htmx-a11y.ts` | `htmx-a11y.js` | 2.35 KB | WAI-ARIA roving coordinate space navigation | Modal focus trapping (`hx-trap-focus`), roving tabindex, 2D matrix navigation, Excel range selection. |
-| **📶 Offline** | `htmx-offline.ts` | `htmx-offline.js` | 1.84 KB | FIFO transaction journal with exponential backoff | IndexedDB mutation queues with exponential retry backoff and online sync. |
-| **🛠️ DevTools** | `htmx-devtools.ts` | `htmx-devtools.js` | 5.90 KB | Telemetry bridge & SARIF 2.1.0 diagnostic stream | Real-time signal inspector, swap latency timing metrics, `@diag` HUD. |
+| **📶 Offline** | `htmx-offline.ts` | `htmx-offline.js` | 4.39 KB | FIFO transaction journal with exponential backoff | IndexedDB mutation queues with exponential retry backoff and online sync. |
+| **🛠️ DevTools** | `htmx-devtools.ts` | `htmx-devtools.js` | 6.07 KB | Telemetry bridge & SARIF 2.1.0 diagnostic stream | Real-time signal inspector, swap latency timing metrics, `@diag` HUD. |
 | **🖼️ Canvas** | `htmx-canvas.ts` | `htmx-canvas.js` | 3.37 KB | Layer-indexed spatial node graph with live connector routing | Draggable node diagrams, automatic connector/bézier routing between nodes, per-node layer resolution. |
 | **📱 Appz** | `appz.ts` | `appz.js` | 7.53 KB | 0–9 Photoshop-style layer stack, viewport OS modes & coroutine channels | `app-shellui`, `app-bar`, `app-seg`, `app-layer`, `app-navbar`, bottom sheets, joystick HUD, haptics, hardware/network/battery bridge. |
 
 ---
 
+## 🤖 AI-Agent Application Boundary & Hybrid `Hyperstack + Go` Stack
+
+To ensure AI coding models never treat Hyperstack as a TypeScript SPA framework or import incompatible third-party UI kits:
+
+- **App-Authoring Boundary**: Applications built on Hyperstack contain **ZERO `.ts` files**, **ZERO `.jsx`/`.tsx` files**, **ZERO JS build tools**, and **ZERO external component libraries** (no Shadcn, MUI, Chakra, or DaisyUI — compose strictly from Hyperstack's 170+ native HTML partials, MetaComponents, `.mx` state/schemas, and `.fx` shaders).
+- **Kernel-Only TypeScript**: `src/*.ts` files belong strictly to Core Kernel maintainers when browser low-level APIs (`Proxy`, `IndexedDB`, `navigator.locks`, `BroadcastChannel`, `requestAnimationFrame`, WebGL/Canvas, Service Worker) cannot be expressed in declarative HTML/`.fx`/`.mx`.
+- **Hybrid `Hyperstack + Go` Backend (Bypassable)**: Go (`go/hyperstack` + `go/components`) is the predefined full-stack backend for routing, middleware, RBAC/CSRF, SSE streaming, and `//go:embed` single-binary builds—yet 100% optional and bypassable with Python, PHP, .NET, Rust, Flutter, Swift, or any HTTP HTML server.
+
 ## ⚡ Verified Performance & Automated Benchmarks
 
 Hyperstack includes an automated, reproducible benchmark suite (`bun run benchmark`) measuring real runtime throughput and payload efficiency. Full table, methodology and variance notes: [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 
-- **Complete 13-Engine Suite**: **209,013 B raw / 72,824 B gzipped** — smaller than `react-dom` alone before components or state libraries.
+- **Complete 13-Engine Suite**: **226,979 B raw / 78,312 B gzipped** — smaller than a minimal Next.js (~90+ KB) or TanStack Start (~100–116+ KB) runtime before adding grid, formula, or offline libraries.
 - **Atomic 2D Sparse Matrix**: **427,000+ cell writes / second** in $O(1)$ coordinate space.
 - **In-Memory Columnar Search**: **0.146 ms query latency** across 10,000 rows.
 - **DAG Topological Solver**: **0.15 ms cascade resolution** across 500-level formula dependencies.
 - **Zero-`eval` Strict CSP Parser**: **1,500–3,600 complex expressions & arrow closures / second** with zero dynamic `new Function()`.
-- **Automated Verification**: CI runs `bun run typecheck`, all engine builds, `sha256sum -c CHECKSUMS.sha256`, the full `bun test` suite (109 tests, 100% pass) and a 350 KB bundle budget on Linux, macOS and Windows.
+- **Automated Verification**: CI runs `bun run typecheck`, all engine builds, `sha256sum -c CHECKSUMS.sha256`, the full `bun test` suite (215 tests across 28 files, 100% pass) and a 350 KB bundle budget on Linux, macOS and Windows.
 
 ---
 
-## 🎮 Live Flagship Demos
+## ⚔️ Architecture & Capability Comparison: Hyperstack vs TanStack Start vs Next.js (React) vs SolidStart
+
+| Capability / Criterion | **Hyperstack (`hyperstackhtmx`)** | **TanStack Start** | **Next.js (React)** | **SolidStart** |
+|---|---|---|---|---|
+| **Client Build Pipeline** | **None for app users** — drop in vendored `<script>` tags | Vite / Rolldown + 5-phase RSC pipeline + route tree gen | Webpack / Turbopack + RSC bundler | Vinxi / Vite + Nitro |
+| **Core Runtime Footprint** | **76.5 KiB gzip** (all 13 core engines combined; 34.5 KiB starter w/ HTMX 4 + Bolt) | ~100–116 KB+ gzip minimal React Start app | ~90 KB+ gzip React + Next runtime | ~15–25 KB gzip core, grows with kits |
+| **State & Reactivity Model** | Server HTML + fine-grained `HxBolt` signals (`hx-state`) | Client VDOM + TanStack Query/Router/Store | React VDOM + RSC + client hooks | Fine-grained signals + client hydration |
+| **High-Density Data & Formulas** | Built-in `HxVirtual` (2D), `HxFlash` (ColumnStore), `HxCalc` (DAG), `<meta-grid>` | Headless TanStack Table + Virtual (BYO markup & formula engine) | Bring your own (AG Grid / TanStack) | Bring your own |
+| **Real-Time Streaming** | Declarative `hy-hook` (SSE + `BroadcastChannel` + binary framing) | Custom SSE/WS + Query invalidation | Custom WS/SSE or RSC streaming | Custom WS/SSE |
+| **Offline Mutation Sync** | Built-in `htmx-offline.js` (IndexedDB queue, exponential backoff, 409 conflict hook) | Manual Query persistence / custom sync | Manual SW + IndexedDB | Manual SW + IndexedDB |
+| **Backend Freedom & Concurrency** | **Any backend** (Go, Rust, Python, .NET, PHP) — no server-side Node SSR CPU tax | Node/Nitro (or Vite adapter + `nodejs_compat`) | Node.js / Edge JS runtime | Node / Nitro |
+| **AI Agent Error Surface** | Deterministic `hx-*` grammar + `@diag` SARIF 2.1.0 + `llms.txt` | Strong end-to-end TypeScript types (conceded advantage) | Huge training corpus, high hook/RSC churn | Smaller training corpus, TS types |
+| **Custom Markup Freedom** | Structured primitives + Tailwind utilities | **100% headless control** (conceded advantage) | **100% component control** | **100% component control** |
+
+> [!NOTE]
+> **Where Routing, Auth & Data Live:** Hyperstack intentionally delegates HTTP routing, session/JWT auth, and database persistence to your backend (Go, Rust, Python, .NET, Bun) rather than reinventing a JS meta-framework router. Client-side auth visibility binds declaratively via `HX-Auth-Roles` / `HX-Auth-Permissions` response headers, while offline data & mutations are handled by `HxFlash` (ColumnStore) and `htmx-offline.js` (IndexedDB queue + `409` conflict hook).
+
+---
+
+## 🗺️ Road to v2.0 — Full-Stack Offline-First Platform
+
+To evolve from an offline-sync engine into a complete **full-stack offline-capable platform** by **v2.0**:
+1. **Service Worker + `manifest.webmanifest` App-Shell**: Precached static assets, offline navigation fallback, and versioned cache invalidation paired with `htmx-offline.js` IndexedDB mutation replay.
+2. **Schema-Enforced HTML Linter (`bun run check:contracts` / `bun run lint:html`)**: Compile-time validation of `hx-*` and `hy-*` attributes and `.mx` pipe tables against `schema/hyperstack.mx` (plus synced `schema/hyperstack.json`) so AI agents get TSX-grade error feedback before runtime.
+3. **`hy-hook` v2.0 Transports**: Add WebTransport and WebSocket transport adapters on top of the existing SSE + `BroadcastChannel` mesh, with `Last-Event-ID` sequence resume.
+4. **Single-Binary Go `//go:embed` Distribution**: Embed vendored scripts, CSS, and templates directly into the Go binary for zero-dependency edge/hospital deployment.
+
+---
+
+## 🎮 Reference Implementations (Flagship Suites)
 
 Experience complete, production-grade applications built with zero React/Node runtime:
 
 > [!TIP]
-> **⚡ Live Cloudflare Deployment**: [hyperstack.cgb.workers.dev/demo/](https://hyperstack.cgb.workers.dev/demo/)  
+> **⚡ Live Cloudflare Deployment**: [www.hyperstackhtmx.org/demo/](https://www.hyperstackhtmx.org/demo/)  
 > **💻 Instant Local Run**: `bun run dev` (or `go run server.go` $\to$ `http://localhost:3000/demo/`).  
 > **🚀 Deploy to Cloudflare**: `bun run deploy:pages` (or `bun run deploy:worker`).
 
 | Flagship Demo | Live Cloudflare URL | Source View | Capabilities Demonstrated | Stack / Engines |
 | :--- | :--- | :--- | :--- | :--- |
-| **🎯 Verifiable Demos Hub** | [**/demo/**](https://hyperstack.cgb.workers.dev/demo/) | [`views/demos-hub.html`](views/demos-hub.html) | Master index of live interactive previews, stress tests, and showcases. | All Micro-Engines |
-| **📱 AppzOS Mobile Simulator** | [**/demo/mobile/**](https://hyperstack.cgb.workers.dev/demo/mobile/) | [`views/app-mobile.html`](views/app-mobile.html) | 8 ergonomic mobile/tablet/TV viewports, Photoshop-style 0-9 layer stacking, coroutines, and haptics. | `appz.js`, `HxBolt`, `HxVibe` |
-| **📊 HyperAdmin Dashboard** | [**/demo/tailadmin/**](https://hyperstack.cgb.workers.dev/demo/tailadmin/) | [`views/app-tailadmin.html`](views/app-tailadmin.html) | 100% pure Hyperstack enterprise admin panel with dynamic sales/profit analytics, dark/light theme, and reactive sidebar. | `HxBolt`, `HxFlash`, `HxVibe` |
-| **🏢 Enterprise HyperERP** | [**/demo/erp/**](https://hyperstack.cgb.workers.dev/demo/erp/) | [`views/app-erp.html`](views/app-erp.html) | 10,000+ virtualized rows, zero-latency in-memory fuzzy search, and multi-tier analytics. | `HxVirtual`, `HxFlash`, `HxGrid` |
-| **📈 HyperSheet Spreadsheet** | [**/demo/hypersheet/**](https://hyperstack.cgb.workers.dev/demo/hypersheet/) | [`views/app-hypersheet.html`](views/app-hypersheet.html) | 2D reactive spreadsheet with topological formula DAGs, coordinate resolution (`SUM(A1:B5)`), cycle detection, and roving 2D tabindex. | `HxCalc`, `HxA11y`, `HxBolt.matrix` |
-| **🌌 Cosmic 3D Universe** | [**/demo/universe/**](https://hyperstack.cgb.workers.dev/demo/universe/) | [`views/app-universe.html`](views/app-universe.html) | Autonomous procedural universe viewport with domain-warped solar convection shaders and relativistic accretion disk simulations. | `HxBolt`, `HxSim`, `HxVibe` |
+| **🎯 Verifiable Demos Hub** | [**/demo/**](https://www.hyperstackhtmx.org/demo/) | [`views/demos-hub.html`](views/demos-hub.html) | Master index of live interactive previews, stress tests, and showcases. | All Micro-Engines |
+| **📱 AppzOS Mobile Simulator** | [**/demo/mobile/**](https://www.hyperstackhtmx.org/demo/mobile/) | [`views/app-mobile.html`](views/app-mobile.html) | 8 ergonomic mobile/tablet/TV viewports, Photoshop-style 0-9 layer stacking, coroutines, and haptics. | `appz.js`, `HxBolt`, `HxVibe` |
+| **📊 HyperAdmin Dashboard** | [**/demo/tailadmin/**](https://www.hyperstackhtmx.org/demo/tailadmin/) | [`views/app-tailadmin.html`](views/app-tailadmin.html) | 100% pure Hyperstack enterprise admin panel with dynamic sales/profit analytics, dark/light theme, and reactive sidebar. | `HxBolt`, `HxFlash`, `HxVibe` |
+| **🏢 Enterprise HyperERP** | [**/demo/erp/**](https://www.hyperstackhtmx.org/demo/erp/) | [`views/app-erp.html`](views/app-erp.html) | 10,000+ virtualized rows, zero-latency in-memory fuzzy search, and multi-tier analytics. | `HxVirtual`, `HxFlash`, `HxGrid` |
+| **📈 HyperSheet Spreadsheet** | [**/demo/hypersheet/**](https://www.hyperstackhtmx.org/demo/hypersheet/) | [`views/app-hypersheet.html`](views/app-hypersheet.html) | 2D reactive spreadsheet with topological formula DAGs, coordinate resolution (`SUM(A1:B5)`), cycle detection, and roving 2D tabindex. | `HxCalc`, `HxA11y`, `HxBolt.matrix` |
+| **🌌 Cosmic 3D Universe** | [**/demo/universe/**](https://www.hyperstackhtmx.org/demo/universe/) | [`views/app-universe.html`](views/app-universe.html) | Autonomous procedural universe viewport with domain-warped solar convection shaders and relativistic accretion disk simulations. | `HxBolt`, `HxSim`, `HxVibe` |
 
 ---
 
@@ -194,9 +231,9 @@ Standard web components typically display a single isolated data value per eleme
 
 ---
 
-## 🐹 Go DSL Component Architecture (1:1 Parity)
+## 🐹 Go DSL Component Architecture (Core & MetaComponent Parity)
 
-Every HTML component in Hyperstack has an exact 1:1 Go DSL counterpart in `go/components/`:
+Core layout primitives, `appz` shell elements, and MetaComponents (`MetaText`, `MetaGrid`) in Hyperstack have typed Go DSL counterparts in `go/components/`:
 
 ```go
 package main
@@ -324,7 +361,7 @@ func main() {
 
 ## 🛠️ Local Development & Contributing
 
-> **Strict Maintainer Principle**: Zero Node.js and Zero NPM. Hyperstack uses `bun` for TypeScript/bundling and `go` for native servers.
+> **Strict Maintainer Principle**: Zero Node.js and Zero NPM. Hyperstack uses `bun` for maintainer TypeScript/bundling and `go` for native servers; end-user apps require no JS build step.
 
 ```bash
 # Install dependencies
@@ -339,7 +376,7 @@ go run server.go
 # Compile TypeScript engines to public distribution bundles
 bun run build:engines
 
-# Run the automated unit test suite (109 tests, 100% pass)
+# Run the automated unit test suite (215 tests across 28 files, 100% pass)
 bun test
 
 # Verify SHA-256 release checksums
@@ -355,12 +392,12 @@ bun run scripts/verify-checksums.ts
 ### 🧭 Core Principles
 1. **Zero Virtual DOM**: HTML elements are the primary components; the server remains the single source of truth.
 2. **Native HTMX 4 Core**: Modern fetch pipeline, strict CSP Level 3 enforcement, and zero-eval reactivity.
-3. **Lean & Hyperreactive**: All 13 core micro-engines together weigh ~71 KB gzipped — smaller than a typical React hydration runtime.
+3. **Lean & Hyperreactive**: All 13 core micro-engines together weigh **72.8 KB gzipped** — smaller than a typical React hydration runtime.
 4. **Deterministic Structure**: Predictable declarative attributes (`hx-state`, `hx-action`, `hx-text`, `hx-show`, `hy-hook`, `@diag`) make UI easily inspectable and maintainable.
 5. **Backend Freedom**: First-class support for Go, Rust, Python, .NET, PHP, and Bun with zero client build toolchains.
 
-- 🚀 **Live Previews**: [Verifiable Live Demos — Hyperstack](https://hyperstack.cgb.workers.dev/demo/)
-- 📖 **Read More**: [Introduction & Architecture Documentation](https://hyperstack.cgb.workers.dev/docs/components/introduction/)
+- 🚀 **Live Previews**: [Verifiable Live Demos — Hyperstack](https://www.hyperstackhtmx.org/demo/)
+- 📖 **Read More**: [Introduction & Architecture Documentation](https://www.hyperstackhtmx.org/docs/components/introduction/)
 - 💬 **Community & Discussions**: [GitHub Discussions](https://github.com/hyperlibs/hyperstack/discussions)
 - 🤝 **Organization**: [github.com/hyperlibs](https://github.com/hyperlibs)
 

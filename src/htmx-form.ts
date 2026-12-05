@@ -305,11 +305,11 @@ export function initForm(form: HTMLFormElement): FormState {
     }
   });
 
-  // Optimistic UI Rollback Handler
+  // Optimistic UI Rollback Handler (HTMX 4)
   if (form.hasAttribute('hx-optimistic')) {
     let snapshot: string | null = null;
 
-    form.addEventListener('htmx:beforeRequest', () => {
+    form.addEventListener('htmx:before:request', () => {
       const targetSel = form.getAttribute('hx-target') || form;
       const target = typeof targetSel === 'string' ? document.querySelector(targetSel) : targetSel;
       if (target) {
@@ -317,14 +317,16 @@ export function initForm(form: HTMLFormElement): FormState {
       }
     });
 
-    form.addEventListener('htmx:responseError', () => {
+    const rollback = () => {
       const targetSel = form.getAttribute('hx-target') || form;
       const target = typeof targetSel === 'string' ? document.querySelector(targetSel) : targetSel;
       if (target && snapshot !== null) {
         (target as HTMLElement).innerHTML = snapshot;
         console.warn('[htmx-form] Optimistic update failed. Rolled back to previous state.');
       }
-    });
+    };
+    form.addEventListener('htmx:response:error', rollback);
+    form.addEventListener('htmx:error', rollback);
   }
 
   // Initialize Wizard and Cascading features
@@ -473,6 +475,63 @@ export const HxForm: HxFormAPI = {
 if (typeof window !== 'undefined') {
   window.HxForm = HxForm;
 
+  // Global 422 HTML / JSON validation response mapper ([hx-error-for] & [data-error-for])
+  document.addEventListener('htmx:response:error', (evt: any) => {
+    const ctx = evt.detail?.ctx;
+    const res = ctx?.response;
+    if (!res || res.status !== 422) return;
+    const evtEl = evt.target as HTMLElement | null;
+    const form = (
+      ctx?.sourceElement?.closest?.('form') ||
+      ctx?.elt?.closest?.('form') ||
+      evtEl?.closest?.('form') ||
+      ctx?.target?.closest?.('form')
+    ) as HTMLFormElement | null;
+    if (!form) return;
+
+    const applyBody = (bodyText: string) => {
+      const fieldErrors: Record<string, string> = {};
+      const ct = (res.headers?.get?.('content-type') || '').toLowerCase();
+      if (ct.includes('json')) {
+        try {
+          const parsed = JSON.parse(bodyText);
+          const errs = parsed?.errors || parsed;
+          if (errs && typeof errs === 'object') {
+            for (const [k, v] of Object.entries(errs)) fieldErrors[k] = String(v);
+          }
+        } catch { /* ignore */ }
+      } else {
+        const tpl = document.createElement('template');
+        tpl.innerHTML = bodyText;
+        tpl.content.querySelectorAll('[data-error-for], [hx-error-for]').forEach((node) => {
+          const key = node.getAttribute('data-error-for') || node.getAttribute('hx-error-for');
+          if (key) fieldErrors[key] = (node.textContent || '').trim();
+        });
+      }
+
+      for (const [field, msg] of Object.entries(fieldErrors)) {
+        const inputEl = form.querySelector(`[name="${field}"]`) as HTMLElement | null;
+        if (inputEl) {
+          inputEl.setAttribute('aria-invalid', 'true');
+          inputEl.classList.add('border-destructive');
+        }
+        const slots = form.querySelectorAll(`[hx-error-for="${field}"], [data-error-for="${field}"]`);
+        slots.forEach((slot) => {
+          slot.textContent = msg;
+          slot.classList.remove('hidden');
+        });
+      }
+    };
+
+    if (typeof ctx?.text === 'string') {
+      applyBody(ctx.text);
+    } else if (res.raw && typeof res.raw.clone === 'function') {
+      res.raw.clone().text().then(applyBody).catch(() => {});
+    } else if (typeof res.text === 'function') {
+      res.text().then(applyBody).catch(() => {});
+    }
+  });
+
   // Keyboard shortcut listener for cell transaction undo/redo
   window.addEventListener('keydown', (e: KeyboardEvent) => {
     if ((e.ctrlKey || e.metaKey) && e.key === 'z') {
@@ -495,14 +554,13 @@ if (typeof window !== 'undefined') {
     }
   });
 
-  if (typeof (window as any).htmx !== 'undefined') {
-    (window as any).htmx.defineExtension('form', {
-      onEvent: function (name: string, evt: any) {
-        if (name === "htmx:afterProcessNode") {
-          const elt = evt.detail.elt;
-          if (elt.tagName === 'FORM') {
-            initForm(elt as HTMLFormElement);
-          }
+  if (typeof (window as any).htmx?.registerExtension === 'function') {
+    (window as any).htmx.registerExtension('form', {
+      htmx_after_process(elt: HTMLElement) {
+        if (elt?.tagName === 'FORM') {
+          initForm(elt as HTMLFormElement);
+        } else {
+          elt?.querySelectorAll?.('form').forEach(f => initForm(f as HTMLFormElement));
         }
       }
     });

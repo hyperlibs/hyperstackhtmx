@@ -2,6 +2,7 @@
 @source "../../views";
 @source "../../demos.ts";
 @source "../../server.ts";
+@source "../../public/docs";
 
 @theme {
   --color-primary: #1e293b;

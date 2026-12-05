@@ -18,12 +18,16 @@ type Context struct {
 // HandlerFunc defines the signature for Hyperstack route handlers.
 type HandlerFunc func(c *Context) error
 
+// Middleware wraps a HandlerFunc cleanly.
+type Middleware func(next HandlerFunc) HandlerFunc
+
 // App represents the lightweight Hyperstack Go web application.
 type App struct {
-	mux      *http.ServeMux
-	routes   map[string]map[string]HandlerFunc
-	channels map[string]*Channel
-	mu       sync.RWMutex
+	mux         *http.ServeMux
+	routes      map[string]map[string]HandlerFunc
+	channels    map[string]*Channel
+	middlewares []Middleware
+	mu          sync.RWMutex
 }
 
 // New creates a new Hyperstack App instance.
@@ -50,23 +54,48 @@ func (a *App) PUT(pattern string, handler HandlerFunc) {
 	a.register("PUT", pattern, handler)
 }
 
+// Use registers one or more global middlewares executed in registration order.
+func (a *App) Use(mw ...Middleware) {
+	a.mu.Lock()
+	defer a.mu.Unlock()
+	a.middlewares = append(a.middlewares, mw...)
+}
+
 // DELETE registers a DELETE route handler.
 func (a *App) DELETE(pattern string, handler HandlerFunc) {
 	a.register("DELETE", pattern, handler)
 }
 
+// PATCH registers a PATCH route handler.
+func (a *App) PATCH(pattern string, handler HandlerFunc) {
+	a.register("PATCH", pattern, handler)
+}
+
+func normalizePattern(pattern string) string {
+	if pattern != "/" && strings.HasSuffix(pattern, "/") {
+		return strings.TrimRight(pattern, "/")
+	}
+	return pattern
+}
+
 func (a *App) register(method, pattern string, handler HandlerFunc) {
+	norm := normalizePattern(pattern)
 	a.mu.Lock()
 	defer a.mu.Unlock()
-	if a.routes[pattern] == nil {
-		a.routes[pattern] = make(map[string]HandlerFunc)
-		a.mux.HandleFunc(pattern, func(w http.ResponseWriter, r *http.Request) {
+	if a.routes[norm] == nil {
+		a.routes[norm] = make(map[string]HandlerFunc)
+		a.mux.HandleFunc(norm, func(w http.ResponseWriter, r *http.Request) {
 			a.mu.RLock()
-			mHandlers := a.routes[pattern]
+			mHandlers := a.routes[norm]
+			mws := append([]Middleware(nil), a.middlewares...)
 			a.mu.RUnlock()
 			if h, ok := mHandlers[r.Method]; ok {
+				chain := h
+				for i := len(mws) - 1; i >= 0; i-- {
+					chain = mws[i](chain)
+				}
 				c := &Context{Response: w, Request: r}
-				if err := h(c); err != nil {
+				if err := chain(c); err != nil {
 					http.Error(w, err.Error(), http.StatusInternalServerError)
 				}
 				return
@@ -74,18 +103,26 @@ func (a *App) register(method, pattern string, handler HandlerFunc) {
 			http.Error(w, "Method Not Allowed", http.StatusMethodNotAllowed)
 		})
 	}
-	a.routes[pattern][method] = handler
+	a.routes[norm][method] = handler
 }
 
-// ServeHTTP satisfies the standard http.Handler interface.
+// ServeHTTP satisfies http.Handler and normalizes trailing slashes identically.
 func (a *App) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+	if r.URL != nil && r.URL.Path != "/" && strings.HasSuffix(r.URL.Path, "/") {
+		cloned := r.Clone(r.Context())
+		u := *r.URL
+		u.Path = normalizePattern(r.URL.Path)
+		cloned.URL = &u
+		a.mux.ServeHTTP(w, cloned)
+		return
+	}
 	a.mux.ServeHTTP(w, r)
 }
 
 // Listen starts the HTTP server on the specified address.
 func (a *App) Listen(addr string) error {
 	fmt.Printf("🚀 Hyperstack Go Server listening on http://localhost%s\n", addr)
-	return http.ListenAndServe(addr, a.mux)
+	return http.ListenAndServe(addr, a)
 }
 
 // --- Request Inspection Helpers ---

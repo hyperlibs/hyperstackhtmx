@@ -7,27 +7,27 @@
 
 ## 1. Micro-Engine Payload Footprint
 
-Measured from the shipped artifacts in `public/` on **2026-10-16** (Bun 1.3.4, Windows x64).
+Measured from the shipped artifacts in `public/` on **2026-12-05** (Bun 1.3.4, Windows x64).
 Raw and gzip figures below are exact byte counts, and `tests/benchmarks.test.ts` fails if this table drifts from the actual bundle sizes.
 
 | Micro-Engine | Responsibility | Raw | Gzipped |
 | :--- | :--- | ---: | ---: |
-| **htmx-bolt.js** | Fine-grained signals, zero-eval parser, auto-fallback | 61,027 B | 20,336 B |
-| **htmx-flash.js** | In-memory fuzzy search & TypedArray columnar queries | 8,166 B | 3,366 B |
-| **htmx-form.js** | Declarative validation, optimistic UI & undo/redo | 9,485 B | 3,550 B |
-| **htmx-vibe.js** | FLIP layout animation & damped-harmonic physics | 16,544 B | 6,023 B |
+| **htmx-bolt.js** | Fine-grained signals, zero-eval parser, auto-fallback | 64,973 B | 21,788 B |
+| **htmx-flash.js** | In-memory fuzzy search & TypedArray columnar queries | 8,646 B | 3,500 B |
+| **htmx-form.js** | Declarative validation, optimistic UI & undo/redo | 10,769 B | 3,969 B |
+| **htmx-vibe.js** | FLIP layout animation & damped-harmonic physics | 16,532 B | 6,013 B |
 | **htmx-a11y.js** | Focus trap, roving tabindex & 2D matrix navigation | 6,245 B | 2,408 B |
-| **htmx-virtual.js** | 1D/2D bi-directional viewport virtualization | 8,616 B | 2,687 B |
-| **htmx-grid.js** | Data grid: column resize, reorder & CSV export | 26,301 B | 8,173 B |
+| **htmx-virtual.js** | 1D/2D bi-directional viewport virtualization | 8,604 B | 2,673 B |
+| **htmx-grid.js** | Data grid: column resize, reorder & CSV export | 28,589 B | 8,890 B |
 | **htmx-calc.js** | Reactive formula engine & Kahn DAG topological sort | 5,960 B | 2,348 B |
-| **htmx-offline.js** | IndexedDB offline cache & 409 conflict resolution | 4,513 B | 1,880 B |
-| **htmx-devtools.js** | Signal graph inspector & `@diag` telemetry | 18,073 B | 6,044 B |
+| **htmx-offline.js** | IndexedDB offline cache & 409 conflict resolution | 13,511 B | 4,498 B |
+| **htmx-devtools.js** | Signal graph inspector & `@diag` telemetry | 19,067 B | 6,216 B |
 | **htmx-canvas.js** | Spatial node diagram engine | 8,613 B | 3,451 B |
 | **htmx-sim.js** | Kinetic particle physics, swarm boids & 2D simulation | 13,537 B | 4,849 B |
 | **appz.js** | App shell, `app-seg`/`app-layer` stacking, hardware bridge | 21,933 B | 7,709 B |
-| **TOTAL (13 engines)** | **Complete full-stack frontend capability** | **209,013 B** | **72,824 B** |
+| **TOTAL (13 engines)** | **Complete full-stack frontend capability** | **226,979 B** | **78,312 B** |
 
-The gzip total is the sum of the per-file gzip figures, which is the honest number because engines are served as separate requests. The CI bundle budget in `.github/workflows/ci.yml` enforces a **350,000 B** ceiling on the uncompressed `public/htmx-*.js` + `public/appz.js` total; the current total is **209,013 B** (~58.3% of budget).
+The gzip total is the sum of the per-file gzip figures, which is the honest number because engines are served as separate requests. The CI bundle budget in `.github/workflows/ci.yml` enforces a **350,000 B** ceiling on the uncompressed `public/htmx-*.js` + `public/appz.js` total; the current total is **226,979 B** (~64.9% of budget).
 
 *For comparison, `react-dom` alone is ~130 KB raw / ~42 KB gzip — before any state management library (Zustand/Redux), router, component primitives, physics, or virtualized grid is added.*
 
@@ -70,3 +70,14 @@ bun run build       # rebuild engines, ESM bundle, CSS and static pages
 bun run benchmark   # run the full suite above
 bun test tests/     # includes the doc-vs-artifact size drift check
 ```
+
+## 3. Hyperstack + Go Full-Stack Measurement (`bun run benchmark:compare`)
+
+Reproducible local measurements on built `public/` artifacts + compiled standalone Go binary (`go build -o hyperstack-server.exe server.go` with `//go:embed public views` executed in `os.tmpdir()` with zero disk assets):
+
+| Stack / Metric | Hyperstack + Go (`v1.2.0`) | Published TanStack Start Baseline |
+| --- | --- | --- |
+| Minimal Reactive Starter Payload (gzip) | **35,335 B (34.51 KiB)** (`htmx.min.js` + `htmx-bolt.js`) | ~100–116 KiB gzipped minimal starter |
+| ERP Offline + Grid + Form Core Payload (gzip) | **52,692 B (51.46 KiB)** (`htmx.min.js` + Bolt/Form/Offline/Grid) | ~100–116 KiB + external grid/query/form libs |
+| All 13 Core Engines Combined (gzip) | **78,312 B (76.48 KiB)** (226,979 B raw) | Requires separate router/VDOM/UI packages |
+| Go `//go:embed` Binary Serving (temp dir) | **p50 = 1.88 ms / p95 = 6.75 ms** (200 sequential reqs) | Node/SSR worker required |

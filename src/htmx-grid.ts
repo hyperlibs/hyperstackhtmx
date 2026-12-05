@@ -247,6 +247,10 @@ export class EnterpriseDataGrid {
   sortField: string | null = null;
   sortDir: 'asc' | 'desc' = 'asc';
   rowHeight: number = 40;
+  threshold: number = 0;
+  remoteUrl: string = '';
+  lastQuery: string = '';
+  totalServerCount: number = 0;
   activeCell: { rowIdx: number; colIdx: number } | null = null;
 
   private tableHeaderEl!: HTMLElement;
@@ -254,11 +258,17 @@ export class EnterpriseDataGrid {
   private topSpacerEl!: HTMLElement;
   private bottomSpacerEl!: HTMLElement;
   private bulkBarEl!: HTMLElement;
+  private rowTemplate: HTMLTemplateElement | null = null;
+  private customToolbar: HTMLElement | null = null;
   private isTicking = false;
 
   constructor(container: HTMLElement, options?: Partial<GridOptions>) {
     this.container = container;
     this.rowHeight = options?.rowHeight || parseInt(container.getAttribute('hx-grid-row-height') || '40', 10);
+    this.threshold = parseInt(container.getAttribute('hx-grid-threshold') || '0', 10) || 0;
+    this.remoteUrl = container.getAttribute('hx-grid-src') || '';
+    this.rowTemplate = container.querySelector('template[hx-grid-row]') as HTMLTemplateElement | null;
+    this.customToolbar = container.querySelector('[hx-grid-toolbar]') as HTMLElement | null;
     this.columns = options?.columns || [];
     this.data = options?.data || [];
     this.filteredData = [...this.data];
@@ -272,10 +282,11 @@ export class EnterpriseDataGrid {
     this.container.setAttribute('role', 'region');
     this.container.setAttribute('aria-label', 'Data Grid');
 
-    // 1. Toolbar (Search, Filter, Export)
-    const toolbar = document.createElement('div');
-    toolbar.className = 'hx-grid-toolbar p-3 border-b border-border flex items-center justify-between gap-4 bg-muted/30';
-    toolbar.innerHTML = `
+    // 1. Toolbar (Headless [hx-grid-toolbar] slot or Default Search, Filter, Export)
+    const toolbar = this.customToolbar || document.createElement('div');
+    if (!this.customToolbar) {
+      toolbar.className = 'hx-grid-toolbar p-3 border-b border-border flex items-center justify-between gap-4 bg-muted/30';
+      toolbar.innerHTML = `
       <div class="flex items-center gap-2 flex-1 max-w-sm">
         <input type="text" placeholder="Filter rows..." aria-label="Filter grid rows" class="hx-grid-search px-3 py-1.5 text-xs bg-background border border-input rounded-md w-full">
       </div>
@@ -284,15 +295,16 @@ export class EnterpriseDataGrid {
         <span class="text-xs text-muted-foreground font-mono"><span class="hx-grid-count">${this.data.length}</span> rows</span>
       </div>
     `;
+    }
     this.container.appendChild(toolbar);
 
     // Bind Search
-    const searchInput = toolbar.querySelector('.hx-grid-search') as HTMLInputElement;
-    searchInput.addEventListener('input', (e: any) => this.filterData(e.target.value));
+    const searchInput = toolbar.querySelector('.hx-grid-search') as HTMLInputElement | null;
+    if (searchInput) searchInput.addEventListener('input', (e: any) => this.filterData(e.target.value));
 
     // Bind CSV Export
-    const csvBtn = toolbar.querySelector('.hx-grid-btn-csv') as HTMLButtonElement;
-    csvBtn.addEventListener('click', () => this.exportCSV());
+    const csvBtn = toolbar.querySelector('.hx-grid-btn-csv') as HTMLButtonElement | null;
+    if (csvBtn) csvBtn.addEventListener('click', () => this.exportCSV());
 
     // 2. Scroll Container (WAI-ARIA Grid)
     const scrollContainer = document.createElement('div');
@@ -428,8 +440,50 @@ export class EnterpriseDataGrid {
     }
   }
 
+  private shouldDelegateToServer(): boolean {
+    const count = Math.max(this.data.length, this.totalServerCount);
+    return this.threshold > 0 && count >= this.threshold && /^(https?:\/\/|\/)/.test(this.remoteUrl);
+  }
+
+  private async fetchRemoteQuery(): Promise<void> {
+    const params = new URLSearchParams();
+    if (this.lastQuery) params.set('q', this.lastQuery);
+    if (this.sortField) {
+      params.set('sort', this.sortField);
+      params.set('dir', this.sortDir);
+    }
+    const sep = this.remoteUrl.includes('?') ? '&' : '?';
+    const url = `${this.remoteUrl}${params.toString() ? sep + params.toString() : ''}`;
+    this.container.setAttribute('data-grid-mode', 'server');
+    this.container.dispatchEvent(new CustomEvent('hx-grid:server-query', {
+      bubbles: true,
+      detail: { url, q: this.lastQuery, sortField: this.sortField, sortDir: this.sortDir }
+    }));
+
+    try {
+      const res = await fetch(url, { headers: { 'HX-Request': 'true', 'Accept': 'application/json' } });
+      if (!res.ok) return;
+      const rows = await res.json();
+      if (Array.isArray(rows)) {
+        this.filteredData = rows;
+        const countEl = this.container.querySelector('.hx-grid-count');
+        if (countEl) countEl.textContent = String(rows.length);
+        const scrollContainer = this.container.querySelector('.hx-grid-scroll-container') as HTMLElement;
+        if (scrollContainer) this.renderVirtualRows(scrollContainer);
+      }
+    } catch (e) {
+      console.error('[htmx-grid] server-query failed:', e);
+    }
+  }
+
   private filterData(query: string): void {
-    const q = query.toLowerCase().trim();
+    this.lastQuery = query.trim();
+    if (this.shouldDelegateToServer()) {
+      void this.fetchRemoteQuery();
+      return;
+    }
+    this.container.setAttribute('data-grid-mode', 'client');
+    const q = this.lastQuery.toLowerCase();
     if (!q) {
       this.filteredData = [...this.data];
     } else {
@@ -559,6 +613,11 @@ export class EnterpriseDataGrid {
       this.sortDir = 'asc';
     }
 
+    if (this.shouldDelegateToServer()) {
+      void this.fetchRemoteQuery();
+      return;
+    }
+
     this.filteredData.sort((a, b) => {
       const valA = a[field];
       const valB = b[field];
@@ -614,6 +673,20 @@ export class EnterpriseDataGrid {
       const row = this.filteredData[i];
       const rowId = row.id || JSON.stringify(row);
       const isSelected = this.selectedIds.has(rowId);
+
+      // Headless <template hx-grid-row> override if supplied
+      if (this.rowTemplate && this.rowTemplate.content.firstElementChild) {
+        const clone = this.rowTemplate.content.firstElementChild.cloneNode(true) as HTMLElement;
+        clone.setAttribute('role', 'row');
+        clone.setAttribute('aria-rowindex', String(i + 1));
+        clone.style.height = `${this.rowHeight}px`;
+        clone.querySelectorAll('[data-field]').forEach((slot) => {
+          const k = slot.getAttribute('data-field') || '';
+          slot.textContent = row[k] !== undefined && row[k] !== null ? String(row[k]) : '';
+        });
+        fragment.appendChild(clone);
+        continue;
+      }
 
       const rowEl = document.createElement('div');
       rowEl.setAttribute('role', 'row');
@@ -898,11 +971,18 @@ export class MetaGridController {
 }
 
 export function initGrids(root: HTMLElement | Document): void {
-  root.querySelectorAll?.('meta-grid, [meta-grid]').forEach((el: any) => {
+  if (!root) return;
+  const targetsMeta: HTMLElement[] = [];
+  if ((root as HTMLElement).matches?.('meta-grid, [meta-grid]')) targetsMeta.push(root as HTMLElement);
+  targetsMeta.push(...(Array.from(root.querySelectorAll?.('meta-grid, [meta-grid]') || []) as HTMLElement[]));
+  targetsMeta.forEach((el: any) => {
     if (!el._metaGrid) el._metaGrid = new MetaGridController(el);
   });
 
-  root.querySelectorAll?.('hx-grid, [hx-grid]').forEach((el: any) => {
+  const targetsGrid: HTMLElement[] = [];
+  if ((root as HTMLElement).matches?.('hx-grid, [hx-grid]')) targetsGrid.push(root as HTMLElement);
+  targetsGrid.push(...(Array.from(root.querySelectorAll?.('hx-grid, [hx-grid]') || []) as HTMLElement[]));
+  targetsGrid.forEach((el: any) => {
     if (el._hxGrid) return;
     const src = el.getAttribute('hx-grid-src');
     const grid = new EnterpriseDataGrid(el);
@@ -920,9 +1000,11 @@ export function initGrids(root: HTMLElement | Document): void {
 
 if (typeof window !== 'undefined') {
   (window as any).HxGrid = { EnterpriseDataGrid, MetaGridController, CellRegistry, parseFxConfig, init: initGrids };
-  (window as any).htmx?.defineExtension('grid', {
-    onEvent: (name: string, evt: any) => { if (name === 'htmx:afterProcessNode') initGrids(evt.detail.elt); }
-  });
+  if (typeof (window as any).htmx?.registerExtension === 'function') {
+    (window as any).htmx.registerExtension('grid', {
+      htmx_after_process(elt: HTMLElement) { initGrids(elt); }
+    });
+  }
   const boot = () => { if (document.body) initGrids(document.body); };
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', boot) : boot();
 }

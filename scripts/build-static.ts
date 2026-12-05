@@ -131,7 +131,7 @@ function buildComponentPage(slug: string): string {
         ` : `
         <div class="space-y-2">
           <h1 class="text-3xl font-extrabold tracking-tight">${name}</h1>
-          <p class="text-muted-foreground text-sm">Interactive Shadcn-quality hypermedia component for Hyperstack.</p>
+          <p class="text-muted-foreground text-sm">Interactive native hypermedia component for Hyperstack.</p>
         </div>
         <div class="space-y-4">
           <h2 class="text-xl font-bold tracking-tight">Interactive Preview</h2>
@@ -196,6 +196,10 @@ writePage("demo/dicom/index.html", dicomHtml);
 writePage("app/dicom/index.html", dicomHtml);
 writePage("dicom/index.html", dicomHtml);
 
+const benchmarksHtml = fs.readFileSync(path.join(__dirname, "..", "views", "benchmarks.html"), "utf8");
+writePage("benchmarks/index.html", benchmarksHtml);
+writePage("docs/benchmarks/index.html", benchmarksHtml);
+
 // 4. Docs Component Pages
 [...GETTING_STARTED, ...COMPONENTS, ...META_COMPONENTS].forEach(slug => {
   const pageHtml = buildComponentPage(slug);
@@ -249,7 +253,11 @@ if (fs.existsSync(path.join(__dirname, "..", "public", "styles", "output.css")))
   fs.copyFileSync(path.join(__dirname, "..", "public", "styles", "output.css"), path.join(DIST_DIR, "styles.css"));
 }
 
-// 7. Schema files
+// 7. Schema files (.mx canonical + generated JSON interop)
+const schemaMxSrc = path.join(__dirname, "..", "schema", "hyperstack.mx");
+if (fs.existsSync(schemaMxSrc)) {
+  writePage("schema/hyperstack.mx", fs.readFileSync(schemaMxSrc, "utf8"));
+}
 const schemaSrc = path.join(__dirname, "..", "schema", "hyperstack.json");
 if (fs.existsSync(schemaSrc)) {
   const schemaContent = fs.readFileSync(schemaSrc, "utf8");

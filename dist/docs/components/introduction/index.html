@@ -214,10 +214,10 @@
     <div class="flex items-center gap-2">
       <span class="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-primary/10 text-primary border border-primary/20 flex items-center gap-1.5">
         <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
-        v0.10.30 • October 2026 Release
+        v1.2.0 • December 2026 Release
       </span>
       <span class="px-2.5 py-1 rounded-full text-xs font-mono bg-muted text-muted-foreground border border-border">
-        HTMX 4 Core • 13 Micro-Engines • Zero VDOM • ~71 KB Gzipped
+        HTMX 4 Core • 13 Core Engines + Hy-Hook • Zero VDOM • 72.8 KB Gzipped
       </span>
     </div>
     <h1 class="text-4xl font-extrabold tracking-tight text-foreground">Introduction</h1>
@@ -233,10 +233,10 @@
       Hyperstack is built natively on top of HTMX 4. It completes HTML as a hyperreactive, lean, hypermedia-first application platform — with zero Virtual DOM, zero NPM runtime bloat, and sub-millisecond local reactivity.
     </p>
     <p class="text-sm text-muted-foreground leading-relaxed">
-      Original htmx completed HTML as a hypermedia. Hyperstack completes it as a high-performance, signal-reactive, agent-friendly application platform — providing 13 modular micro-engines, real-time webhooks (<code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">hy-hook</code>), and a 200+ component library (100 Basic + 100 Smart components + 10 domain workstations).
+      Original htmx completed HTML as a hypermedia. Hyperstack completes it as a high-performance, signal-reactive, agent-friendly application platform — providing 13 modular micro-engines, real-time webhooks (<code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">hy-hook</code>), and a 170+ native component library across core primitives, smart telemetry widgets, and 10 domain blocks.
     </p>
     <div class="p-4 rounded-xl border border-border bg-muted/40 font-mono text-sm text-foreground leading-relaxed shadow-sm">
-      <span class="text-primary font-bold">Hyperstack</span> = HTMX 4 Core + Bolt (Signals &amp; State) + Flash (Fuzzy Search) + Form (Validation FSM) + Vibe (FLIP Layout) + A11y (Matrix Nav) + Virtual (100k Windowing) + Grid (Data Grid) + Offline (IndexedDB Sync) + Calc (Excel DAG) + Sim (Kinetics) + Canvas (Spatial Graphs) + DevTools (HUD) + Appz (4-Layer Mobile OS) + Hy-Hook (Streaming Webhooks) + 200+ Components
+      <span class="text-primary font-bold">Hyperstack</span> = HTMX 4 Core + Bolt (Signals &amp; State) + Flash (Fuzzy Search) + Form (Validation FSM) + Vibe (FLIP Layout) + A11y (Matrix Nav) + Virtual (100k Windowing) + Grid (Data Grid) + Offline (IndexedDB Sync) + Calc (Excel DAG) + Sim (Kinetics) + Canvas (Spatial Graphs) + DevTools (HUD) + Appz (4-Layer Mobile OS) + Hy-Hook (Streaming Webhooks) + 170+ Native Components
     </div>
   </div>
 
@@ -306,7 +306,7 @@
 
   <!-- Section: The Micro-Engines Suite -->
   <div class="space-y-4">
-    <h2 class="text-2xl font-bold tracking-tight text-foreground border-b border-border pb-2">The Micro-Engines Suite (~71 KB Gzipped)</h2>
+    <h2 class="text-2xl font-bold tracking-tight text-foreground border-b border-border pb-2">The Micro-Engines Suite (76.5 KiB Gzipped)</h2>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       <!-- 1. htmx-bolt.js -->
       <div class="rounded-xl border border-border bg-card p-5 text-card-foreground shadow-sm space-y-2">
@@ -458,7 +458,7 @@
           <span class="bg-primary/10 text-primary px-2 py-0.5 rounded-full text-xs font-mono font-medium">Hyperhooks Protocol</span>
         </div>
         <p class="text-sm text-muted-foreground leading-relaxed">
-          Declarative hypermedia webhooks and real-time event streaming (<code class="bg-muted px-1 py-0.5 rounded text-xs font-mono">hy-hook</code>). Asymmetric transport over WebTransport/UDP and WebSockets with automatic fallback to SSE and HTTP streaming.
+          Declarative hypermedia webhooks and real-time event streaming (<code class="bg-muted px-1 py-0.5 rounded text-xs font-mono">hy-hook</code>) over SSE and multi-tab <code class="bg-muted px-1 py-0.5 rounded text-xs font-mono">BroadcastChannel</code> mesh synchronization (with WebSockets and WebTransport on the v2.0 roadmap).
         </p>
       </div>
     </div>
@@ -469,7 +469,7 @@
     <h2 class="text-2xl font-bold tracking-tight text-foreground border-b border-border pb-2">Benefits for Human Developers</h2>
     <ol class="list-decimal list-inside space-y-2.5 text-sm text-muted-foreground leading-relaxed marker:text-foreground marker:font-medium">
       <li><strong class="text-foreground">Zero NPM runtime dependencies</strong> — no node_modules, no webpack/vite config nightmares</li>
-      <li><strong class="text-foreground">Full reactive suite at ~71 KB gzipped total</strong> — smaller than <code>react-dom</code> alone, before any router or state library</li>
+      <li><strong class="text-foreground">Full reactive suite at 76.5 KiB gzipped total</strong> — smaller than <code>react-dom</code> alone, before any router or state library</li>
       <li><strong class="text-foreground">Native HTMX 4 Core</strong> — modern fetch-based swaps, official CSP Level 3 safe parser, and live DOM reactivity</li>
       <li><strong class="text-foreground">Server remains the source of truth</strong> — true hypermedia architecture with hyperreactive client ergonomics</li>
       <li><strong class="text-foreground">Computed values &amp; fine-grained signals</strong> — no unnecessary re-renders or brute-force DOM sweeps</li>
@@ -485,16 +485,16 @@
   <div class="space-y-4">
     <h2 class="text-2xl font-bold tracking-tight text-foreground border-b border-border pb-2">Benefits for Agentic AI Coders</h2>
     <ol class="list-decimal list-inside space-y-2.5 text-sm text-muted-foreground leading-relaxed marker:text-foreground marker:font-medium">
-      <li><strong class="text-foreground">Highly regular declarative HTML</strong> — AI agents can parse, generate, and refactor UI with near 100% success rate</li>
+      <li><strong class="text-foreground">Highly regular declarative HTML</strong> — machine-validated attributes and predictable selectors replace ad-hoc React hook trees</li>
       <li><strong class="text-foreground">No hydration or hook-order bugs</strong> — eliminates React's Rules of Hooks, stale closures, and useEffect race conditions</li>
       <li><strong class="text-foreground">Predictable signal grammar</strong> — <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">hx-state</code>, <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">hx-model</code>, <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">hx-for</code>, <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">hx-if</code> form an unambiguous grammar</li>
       <li><strong class="text-foreground">Server-driven atomic mutations</strong> — AI agents can update parts of the UI by simply returning standard HTML fragments</li>
       <li><strong class="text-foreground">Zero build configuration fragility</strong> — agents don't get stuck debugging tsconfig, Babel, or Vite plugin errors</li>
-      <li><strong class="text-foreground">Machine-readable component contracts</strong> — uniform attribute standards across 200+ production-grade components</li>
+      <li><strong class="text-foreground">Machine-readable component contracts</strong> — uniform attribute standards across 170+ native components</li>
       <li><strong class="text-foreground">Self-contained components</strong> — copy, paste, or mutate an HTML block without breaking distant client state graphs</li>
       <li><strong class="text-foreground">Declarative validation rules</strong> — form validation in pure HTML attributes (<code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">hx-validate="required|email"</code>)</li>
       <li><strong class="text-foreground">Autonomous self-healing via @diag</strong> — machine-actionable error codes and replacement suggestions directly in SARIF 2.1.0</li>
-      <li><strong class="text-foreground">Vastly lower token overhead</strong> — concise declarative templates require ~75% fewer prompt tokens than React/JSX</li>
+      <li><strong class="text-foreground">Minimal boilerplate overhead</strong> — concise declarative HTML attributes eliminate React/JSX wrapper components and bundler config</li>
     </ol>
   </div>
 
@@ -518,7 +518,7 @@
           </tr>
           <tr>
             <td class="py-3 px-4 font-bold text-foreground">Lean</td>
-            <td class="py-3 px-4">Minimal runtime footprint (~71 KB gzipped for all 13 core engines combined)</td>
+            <td class="py-3 px-4">Minimal runtime footprint (76.5 KiB gzipped for all 13 core engines combined)</td>
             <td class="py-3 px-4">Megabyte-scale dependency graphs and build pipelines</td>
           </tr>
           <tr>

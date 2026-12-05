@@ -50,7 +50,14 @@ if (fs.existsSync(boltPath)) {
   console.log(`  ✓ src/htmx-bolt.ts: ${nextVersion}`);
 }
 
-// 3. schema/hyperstack.json
+// 3. schema/hyperstack.mx & schema/hyperstack.json
+const schemaMxPath = path.join(rootDir, "schema", "hyperstack.mx");
+if (fs.existsSync(schemaMxPath)) {
+  let mx = fs.readFileSync(schemaMxPath, "utf8");
+  mx = mx.replace(/^(\s*version:\s*).*$/m, `$1${nextVersion}`);
+  fs.writeFileSync(schemaMxPath, mx);
+  console.log(`  ✓ schema/hyperstack.mx: ${nextVersion}`);
+}
 const schemaPath = path.join(rootDir, "schema", "hyperstack.json");
 if (fs.existsSync(schemaPath)) {
   let schema = fs.readFileSync(schemaPath, "utf8");
