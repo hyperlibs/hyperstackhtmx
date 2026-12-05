@@ -49,7 +49,9 @@ function formatName(slug: string): string {
 }
 
 function buildSidebar(active: string): string {
-  let html = `<div class="mb-6"><h4 class="mb-2 px-3 text-sm font-semibold tracking-tight">Getting Started</h4><div class="space-y-1">`;
+  const isOverview = active === "__overview__";
+  let html = `<div class="mb-4"><a href="/docs/components/" class="block rounded-md px-3 py-1.5 text-sm ${isOverview ? 'bg-accent font-semibold text-accent-foreground' : 'text-foreground font-medium hover:bg-accent/50'} transition-colors">Overview &amp; Benchmark</a></div>`;
+  html += `<div class="mb-6"><h4 class="mb-2 px-3 text-sm font-semibold tracking-tight">Getting Started</h4><div class="space-y-1">`;
   html += GETTING_STARTED.map(c => {
     const isActive = c === active;
     return `<a href="/docs/components/${c}/" class="block rounded-md px-3 py-1.5 text-sm ${isActive ? 'bg-accent font-medium text-accent-foreground' : 'text-muted-foreground hover:text-foreground hover:bg-accent/50'} transition-colors">${formatName(c)}</a>`;
@@ -73,10 +75,13 @@ function escapeHtml(str: string): string {
 }
 
 function buildComponentPage(slug: string): string {
-  const name = formatName(slug);
+  const isOverview = slug === "__overview__";
+  const name = isOverview ? "Components Overview & Benchmark" : formatName(slug);
   const sidebar = buildSidebar(slug);
-  const filePath = slug === "metatext" 
-    ? path.join(__dirname, "..", "views", "components", "text.html") 
+  const filePath = isOverview
+    ? path.join(__dirname, "..", "views", "components-overview.html")
+    : slug === "metatext"
+    ? path.join(__dirname, "..", "views", "components", "text.html")
     : path.join(__dirname, "..", "views", "components", `${slug}.html`);
   const sourceHtml = fs.existsSync(filePath) ? fs.readFileSync(filePath, "utf8") : "<!-- Component source not found -->";
   
@@ -126,7 +131,7 @@ function buildComponentPage(slug: string): string {
         <a href="https://github.com/hyperlibs/hyperstack" target="_blank" class="text-xs text-muted-foreground hover:text-foreground">GitHub ↗</a>
       </header>
       <div class="flex-1 p-8 max-w-5xl mx-auto w-full space-y-8">
-        ${GETTING_STARTED.includes(slug) || slug === "text" || slug === "metatext" || slug === "metagrid" || slug === "hx-component" ? `
+        ${isOverview || GETTING_STARTED.includes(slug) || slug === "text" || slug === "metatext" || slug === "metagrid" || slug === "hx-component" ? `
           ${sourceHtml}
         ` : `
         <div class="space-y-2">
@@ -201,6 +206,7 @@ writePage("benchmarks/index.html", benchmarksHtml);
 writePage("docs/benchmarks/index.html", benchmarksHtml);
 
 // 4. Docs Component Pages
+writePage("docs/components/index.html", buildComponentPage("__overview__"));
 [...GETTING_STARTED, ...COMPONENTS, ...META_COMPONENTS].forEach(slug => {
   const pageHtml = buildComponentPage(slug);
   writePage(`docs/components/${slug}/index.html`, pageHtml);

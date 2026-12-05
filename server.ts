@@ -40,7 +40,9 @@ function formatName(slug: string): string {
 }
 
 function buildSidebar(active: string): string {
-  let html = `<div class="mb-6"><h4 class="mb-2 px-3 text-sm font-semibold tracking-tight">Getting Started</h4><div class="space-y-1">`;
+  const isOverview = active === "__overview__";
+  let html = `<div class="mb-4"><a href="/docs/components" class="block rounded-md px-3 py-1.5 text-sm ${isOverview ? 'bg-accent font-semibold text-accent-foreground' : 'text-foreground font-medium hover:bg-accent/50'} transition-colors">Overview &amp; Benchmark</a></div>`;
+  html += `<div class="mb-6"><h4 class="mb-2 px-3 text-sm font-semibold tracking-tight">Getting Started</h4><div class="space-y-1">`;
   html += GETTING_STARTED.map(c => {
     const isActive = c === active;
     return `<a href="/docs/components/${c}" class="block rounded-md px-3 py-1.5 text-sm ${isActive ? 'bg-accent font-medium text-accent-foreground' : 'text-muted-foreground hover:text-foreground hover:bg-accent/50'} transition-colors">${formatName(c)}</a>`;
@@ -73,10 +75,13 @@ const NO_SCALE_UI = [
 ];
 
 async function buildComponentPage(slug: string): Promise<string> {
-  const name = formatName(slug);
+  const isOverview = slug === "__overview__";
+  const name = isOverview ? "Components Overview & Benchmark" : formatName(slug);
   const sidebar = buildSidebar(slug);
   const isGettingStarted = GETTING_STARTED.includes(slug);
-  const sourceFile = slug === "metatext" ? Bun.file("views/components/text.html") : Bun.file(`views/components/${slug}.html`);
+  const sourceFile = isOverview
+    ? Bun.file("views/components-overview.html")
+    : slug === "metatext" ? Bun.file("views/components/text.html") : Bun.file(`views/components/${slug}.html`);
   const sourceHtml = await sourceFile.exists() ? await sourceFile.text() : "<!-- Component source not found -->";
   
   const demo = DEMOS[slug] || (await sourceFile.exists() ? sourceHtml : `<div class="flex items-center justify-center py-12 text-muted-foreground text-sm">Interactive demo coming soon.</div>`);
@@ -139,7 +144,7 @@ async function buildComponentPage(slug: string): Promise<string> {
       </header>
 
       <main class="flex-1 p-6 lg:p-10 max-w-4xl">
-        ${isGettingStarted || slug === "text" || slug === "metatext" || slug === "metagrid" || slug === "hx-component" ? `
+        ${isOverview || isGettingStarted || slug === "text" || slug === "metatext" || slug === "metagrid" || slug === "hx-component" ? `
           ${sourceHtml}
         ` : `
         <!-- Title -->
@@ -750,6 +755,9 @@ const server = Bun.serve({
     }
 
     // Component doc pages
+    if (url.pathname === "/docs/components") {
+      return new Response(await buildComponentPage("__overview__"), { headers: { "Content-Type": "text/html; charset=utf-8" } });
+    }
     const match = url.pathname.match(/^\/docs\/components\/(.+)$/);
     if (match) {
       const slug = match[1];

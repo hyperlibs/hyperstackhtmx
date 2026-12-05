@@ -1,0 +1,287 @@
+<div class="space-y-10" hx-state='{ "cat": "all" }'>
+  <!-- Header -->
+  <div class="space-y-3 border-b border-border pb-6">
+    <div class="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-mono font-semibold text-emerald-700">
+      v1.2.0 • 173 HTML Partials • Zero React / Zero NPM / HTMX 4 Native
+    </div>
+    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
+      Hyperstack (<code class="bg-muted px-2 py-0.5 rounded font-mono text-2xl">hyperstackhtmx</code>) Components Overview &amp; Shadcn Benchmark
+    </h1>
+    <p class="text-base text-muted-foreground max-w-3xl leading-relaxed">
+      Production-ready HTML hypermedia primitives, MetaComponents, Smart telemetry widgets, and typed Go DSL constructors
+      designed to replace heavy React/Shadcn/Radix dependency trees with direct HTML partials and zero-eval micro-engines.
+    </p>
+  </div>
+
+  <!-- Measured Inventory Cards -->
+  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+    <div class="rounded-xl border border-border bg-card p-4 shadow-sm">
+      <div class="text-2xl font-extrabold text-foreground font-mono">173</div>
+      <div class="text-xs font-medium text-muted-foreground mt-0.5">HTML Partials (<code class="font-mono">views/components</code>)</div>
+    </div>
+    <div class="rounded-xl border border-border bg-card p-4 shadow-sm">
+      <div class="text-2xl font-extrabold text-foreground font-mono">113</div>
+      <div class="text-xs font-medium text-muted-foreground mt-0.5">Core UI Primitives</div>
+    </div>
+    <div class="rounded-xl border border-border bg-card p-4 shadow-sm">
+      <div class="text-2xl font-extrabold text-foreground font-mono">26</div>
+      <div class="text-xs font-medium text-muted-foreground mt-0.5">Smart &amp; Appz Widgets</div>
+    </div>
+    <div class="rounded-xl border border-border bg-card p-4 shadow-sm">
+      <div class="text-2xl font-extrabold text-foreground font-mono">10</div>
+      <div class="text-xs font-medium text-muted-foreground mt-0.5">Science &amp; Industrial Blocks</div>
+    </div>
+    <div class="rounded-xl border border-border bg-card p-4 shadow-sm">
+      <div class="text-2xl font-extrabold text-foreground font-mono">9 + 2</div>
+      <div class="text-xs font-medium text-muted-foreground mt-0.5">Layouts &amp; MetaComponents</div>
+    </div>
+    <div class="rounded-xl border border-border bg-card p-4 shadow-sm">
+      <div class="text-2xl font-extrabold text-emerald-700 font-mono">34.5 KiB</div>
+      <div class="text-xs font-medium text-muted-foreground mt-0.5">Starter Gzip (HTMX 4 + Bolt)</div>
+    </div>
+  </div>
+
+  <!-- Head-to-Head Benchmark: Hyperstack vs Shadcn UI -->
+  <section class="space-y-4">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <h2 class="text-2xl font-bold tracking-tight text-foreground">Hyperstack Components vs. Shadcn UI (React + Radix)</h2>
+        <p class="text-sm text-muted-foreground mt-1">
+          Grounded comparison between shipped Hyperstack <code class="font-mono text-xs">v1.2.0</code> artifacts (<a href="/benchmarks" class="underline text-primary font-medium">docs/BENCHMARKS.md</a>) and standard Shadcn UI React architectures.
+        </p>
+      </div>
+      <a href="/benchmarks" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-border bg-muted/50 hover:bg-muted transition-colors">
+        Open Full Framework Benchmarks →
+      </a>
+    </div>
+
+    <div class="overflow-x-auto rounded-xl border border-border bg-card shadow-sm">
+      <table class="w-full text-left text-xs sm:text-sm border-collapse">
+        <thead class="bg-muted/60 border-b border-border text-foreground font-semibold">
+          <tr>
+            <th class="py-3 px-4">Criterion / Metric</th>
+            <th class="py-3 px-4 text-emerald-700">Hyperstack (<code class="font-mono text-xs">hyperstackhtmx</code>)</th>
+            <th class="py-3 px-4 text-muted-foreground">Shadcn UI (React + Radix)</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-border">
+          <tr>
+            <td class="py-3 px-4 font-semibold">Client Runtime Floor (Gzipped)</td>
+            <td class="py-3 px-4 font-mono text-emerald-700 font-semibold">34.51 KiB (<code class="font-mono">htmx.min.js</code> + <code class="font-mono">htmx-bolt.js</code>), or 76.48 KiB all 13 engines</td>
+            <td class="py-3 px-4 text-muted-foreground">~42 KiB gzip (<code class="font-mono">react</code> + <code class="font-mono">react-dom</code>) before Radix primitives, Lucide, Hook Form, Table, or Router (~100–116+ KiB minimal starters)</td>
+          </tr>
+          <tr>
+            <td class="py-3 px-4 font-semibold">Node.js / NPM Build Pipeline</td>
+            <td class="py-3 px-4 text-emerald-700 font-semibold">Zero client build step, zero <code class="font-mono">node_modules</code> in end-user apps</td>
+            <td class="py-3 px-4 text-muted-foreground">Required (Node/NPM, Vite/Next/Webpack, TSX compilation, Radix &amp; CVA trees)</td>
+          </tr>
+          <tr>
+            <td class="py-3 px-4 font-semibold">Component Delivery Model</td>
+            <td class="py-3 px-4">Server-authoritative HTML partials (<code class="font-mono">662 B–3.1 KB</code> on disk) + optional <code class="font-mono">go/components/</code> DSL</td>
+            <td class="py-3 px-4 text-muted-foreground">Client JSX/TSX trees requiring JSON API serialization &amp; React hydration</td>
+          </tr>
+          <tr>
+            <td class="py-3 px-4 font-semibold">Enterprise Data Grid &amp; Formulas</td>
+            <td class="py-3 px-4 font-mono text-emerald-700">Built-in <code class="font-mono">HxGrid</code> (8.68 KiB gzip) + Kahn DAG formulas (0.10 ms / 500 links) + <code class="font-mono">TypedArray</code> search (0.165 ms)</td>
+            <td class="py-3 px-4 text-muted-foreground">BYO (<code class="font-mono">@tanstack/react-table</code> + external virtualization + external DAG library)</td>
+          </tr>
+          <tr>
+            <td class="py-3 px-4 font-semibold">Forms &amp; Server Validation</td>
+            <td class="py-3 px-4">Built-in <code class="font-mono">HxForm</code> (3.88 KiB gzip): validation pipes, optimistic rollback, HTTP 422 slot binding</td>
+            <td class="py-3 px-4 text-muted-foreground">BYO (<code class="font-mono">react-hook-form</code> + <code class="font-mono">zod</code> + manual error wiring)</td>
+          </tr>
+          <tr>
+            <td class="py-3 px-4 font-semibold">Offline SWR Cache &amp; Queue</td>
+            <td class="py-3 px-4 font-mono text-emerald-700">Built-in <code class="font-mono">HxOffline</code> (4.39 KiB gzip): IndexedDB SWR, <code class="font-mono">HX-Invalidate</code>, <code class="font-mono">navigator.locks</code></td>
+            <td class="py-3 px-4 text-muted-foreground">BYO (<code class="font-mono">@tanstack/react-query</code> + persister plugins)</td>
+          </tr>
+          <tr>
+            <td class="py-3 px-4 font-semibold">Content Security Policy (CSP)</td>
+            <td class="py-3 px-4 text-emerald-700 font-semibold">Zero <code class="font-mono">eval()</code> / zero <code class="font-mono">new Function()</code> (recursive-descent AST parser)</td>
+            <td class="py-3 px-4 text-muted-foreground">Depends on bundle tooling &amp; runtime dependencies</td>
+          </tr>
+          <tr>
+            <td class="py-3 px-4 font-semibold">Backend Portability</td>
+            <td class="py-3 px-4">Any backend (Go <code class="font-mono">go/hyperstack</code> + <code class="font-mono">//go:embed</code>, Python, PHP, Rust, .NET)</td>
+            <td class="py-3 px-4 text-muted-foreground">Assumes JavaScript/TypeScript SSR or separate JSON API layer</td>
+          </tr>
+          <tr>
+            <td class="py-3 px-4 font-semibold">Best Fit Trade-off</td>
+            <td class="py-3 px-4">Forms, ERP grids, dashboards, offline PWAs, AI-generated hypermedia</td>
+            <td class="py-3 px-4 text-muted-foreground">Teams already standardized on React/Next.js SPAs wanting Radix TSX primitives</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Measured Partial Sizes on Disk -->
+  <section class="space-y-4">
+    <h2 class="text-xl font-bold tracking-tight text-foreground">Measured Component Partial Sizes (Direct HTML on Disk)</h2>
+    <p class="text-sm text-muted-foreground">
+      Each component ships as plain declarative HTML (<code class="bg-muted px-1 py-0.5 rounded text-xs font-mono">views/components/*.html</code>) ready for server rendering or HTMX swaps without bundling overhead:
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs font-mono">
+      <a href="/docs/components/form/" class="p-4 rounded-xl border border-border bg-card hover:border-primary/40 transition-colors flex items-center justify-between">
+        <div>
+          <div class="font-bold text-sm text-foreground font-sans">Form Control</div>
+          <div class="text-muted-foreground">views/components/form.html</div>
+        </div>
+        <span class="px-2 py-1 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold">662 B</span>
+      </a>
+      <a href="/docs/components/data-table/" class="p-4 rounded-xl border border-border bg-card hover:border-primary/40 transition-colors flex items-center justify-between">
+        <div>
+          <div class="font-bold text-sm text-foreground font-sans">Data Table</div>
+          <div class="text-muted-foreground">views/components/data-table.html</div>
+        </div>
+        <span class="px-2 py-1 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold">732 B</span>
+      </a>
+      <a href="/docs/components/select/" class="p-4 rounded-xl border border-border bg-card hover:border-primary/40 transition-colors flex items-center justify-between">
+        <div>
+          <div class="font-bold text-sm text-foreground font-sans">Select Menu</div>
+          <div class="text-muted-foreground">views/components/select.html</div>
+        </div>
+        <span class="px-2 py-1 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold">941 B</span>
+      </a>
+      <a href="/docs/components/button/" class="p-4 rounded-xl border border-border bg-card hover:border-primary/40 transition-colors flex items-center justify-between">
+        <div>
+          <div class="font-bold text-sm text-foreground font-sans">Button</div>
+          <div class="text-muted-foreground">views/components/button.html</div>
+        </div>
+        <span class="px-2 py-1 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold">1,463 B</span>
+      </a>
+      <a href="/docs/components/dialog/" class="p-4 rounded-xl border border-border bg-card hover:border-primary/40 transition-colors flex items-center justify-between">
+        <div>
+          <div class="font-bold text-sm text-foreground font-sans">Dialog (A11y Trap)</div>
+          <div class="text-muted-foreground">views/components/dialog.html</div>
+        </div>
+        <span class="px-2 py-1 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold">3,126 B</span>
+      </a>
+      <a href="/docs/components/hx-wizard/" class="p-4 rounded-xl border border-border bg-card hover:border-primary/40 transition-colors flex items-center justify-between">
+        <div>
+          <div class="font-bold text-sm text-foreground font-sans">Multi-Step Wizard</div>
+          <div class="text-muted-foreground">views/components/hx-wizard.html</div>
+        </div>
+        <span class="px-2 py-1 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold">5,969 B</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Interactive Category Filter & Catalog -->
+  <section class="space-y-5">
+    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-3">
+      <h2 class="text-2xl font-bold tracking-tight text-foreground">Component Catalog Directory</h2>
+      <div class="flex flex-wrap gap-2 text-xs font-medium">
+        <button hx-action="cat = 'all'"
+                hx-class='{ "bg-primary text-primary-foreground shadow-sm": cat === "all", "bg-muted text-muted-foreground hover:text-foreground": cat !== "all" }'
+                class="px-3 py-1.5 rounded-lg transition-colors cursor-pointer">All Categories</button>
+        <button hx-action="cat = 'core'"
+                hx-class='{ "bg-primary text-primary-foreground shadow-sm": cat === "core", "bg-muted text-muted-foreground hover:text-foreground": cat !== "core" }'
+                class="px-3 py-1.5 rounded-lg transition-colors cursor-pointer">Core UI &amp; Forms</button>
+        <button hx-action="cat = 'meta'"
+                hx-class='{ "bg-primary text-primary-foreground shadow-sm": cat === "meta", "bg-muted text-muted-foreground hover:text-foreground": cat !== "meta" }'
+                class="px-3 py-1.5 rounded-lg transition-colors cursor-pointer">Grids, Layouts &amp; Meta</button>
+        <button hx-action="cat = 'smart'"
+                hx-class='{ "bg-primary text-primary-foreground shadow-sm": cat === "smart", "bg-muted text-muted-foreground hover:text-foreground": cat !== "smart" }'
+                class="px-3 py-1.5 rounded-lg transition-colors cursor-pointer">Smart &amp; Appz</button>
+        <button hx-action="cat = 'blocks'"
+                hx-class='{ "bg-primary text-primary-foreground shadow-sm": cat === "blocks", "bg-muted text-muted-foreground hover:text-foreground": cat !== "blocks" }'
+                class="px-3 py-1.5 rounded-lg transition-colors cursor-pointer">Design Blocks (10)</button>
+      </div>
+    </div>
+
+    <!-- Core UI & Forms -->
+    <div hx-show="cat === 'all' || cat === 'core'" class="space-y-3">
+      <h3 class="text-base font-bold text-foreground">Core Interactive Controls, Inputs, Forms &amp; Overlays</h3>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 text-xs">
+        <a href="/docs/components/accordion/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">Accordion</a>
+        <a href="/docs/components/alert/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">Alert</a>
+        <a href="/docs/components/alert-dialog/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">Alert Dialog</a>
+        <a href="/docs/components/avatar/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">Avatar</a>
+        <a href="/docs/components/badge/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">Badge</a>
+        <a href="/docs/components/breadcrumb/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">Breadcrumb</a>
+        <a href="/docs/components/button/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">Button</a>
+        <a href="/docs/components/calendar/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">Calendar</a>
+        <a href="/docs/components/card/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">Card</a>
+        <a href="/docs/components/checkbox/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">Checkbox</a>
+        <a href="/docs/components/combobox/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">Combobox</a>
+        <a href="/docs/components/command/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">Command Palette</a>
+        <a href="/docs/components/context-menu/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">Context Menu</a>
+        <a href="/docs/components/date-picker/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">Date Picker</a>
+        <a href="/docs/components/dialog/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">Dialog</a>
+        <a href="/docs/components/drawer/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">Drawer</a>
+        <a href="/docs/components/dropdown-menu/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">Dropdown Menu</a>
+        <a href="/docs/components/file-upload/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">File Upload</a>
+        <a href="/docs/components/form/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">Form &amp; Validation</a>
+        <a href="/docs/components/hx-wizard/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">Hx Wizard</a>
+        <a href="/docs/components/input/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">Input</a>
+        <a href="/docs/components/input-otp/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">Input OTP</a>
+        <a href="/docs/components/popover/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">Popover</a>
+        <a href="/docs/components/select/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">Select</a>
+        <a href="/docs/components/sheet/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">Sheet</a>
+        <a href="/docs/components/slider/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">Slider</a>
+        <a href="/docs/components/switch/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">Switch</a>
+        <a href="/docs/components/tabs/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">Tabs</a>
+        <a href="/docs/components/toast/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">Toast</a>
+        <a href="/docs/components/tooltip/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">Tooltip</a>
+        <a href="/docs/components/tree-view/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">Tree View</a>
+        <a href="/docs/components/hx-component/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">Universal hx-component</a>
+      </div>
+    </div>
+
+    <!-- Grids, Layouts & MetaComponents -->
+    <div hx-show="cat === 'all' || cat === 'meta'" class="space-y-3">
+      <h3 class="text-base font-bold text-foreground">Data Grids, Offline Engines, Layouts &amp; MetaComponents</h3>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 text-xs">
+        <a href="/docs/components/metagrid/" class="px-3 py-2 rounded-lg border border-indigo-200 bg-indigo-50/70 hover:bg-indigo-100/70 transition-colors font-semibold text-indigo-900">MetaGrid (2D Matrix)</a>
+        <a href="/docs/components/metatext/" class="px-3 py-2 rounded-lg border border-indigo-200 bg-indigo-50/70 hover:bg-indigo-100/70 transition-colors font-semibold text-indigo-900">MetaText (4-Quadrant)</a>
+        <a href="/docs/components/hx-grid/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">HxGrid Virtual Engine</a>
+        <a href="/docs/components/hx-virtual/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">HxVirtual Windowing</a>
+        <a href="/docs/components/hx-offline/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">HxOffline SWR &amp; Sync</a>
+        <a href="/docs/components/flash-search/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">Flash Search</a>
+        <a href="/docs/components/data-table/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">Data Table</a>
+        <a href="/docs/components/hy-hook/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">Hy-Hook Streaming</a>
+        <a href="/docs/components/layout-scaffold/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">Layout Shell</a>
+        <a href="/docs/components/layout-grid/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">Layout Grid</a>
+        <a href="/docs/components/layout-canvas/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">Layout Canvas</a>
+        <a href="/docs/components/layout-mapp/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">Layout Mobile App</a>
+      </div>
+    </div>
+
+    <!-- Smart Telemetry & AppzOS Widgets -->
+    <div hx-show="cat === 'all' || cat === 'smart'" class="space-y-3">
+      <h3 class="text-base font-bold text-foreground">Smart Telemetry Widgets &amp; AppzOS Hardware Primitives</h3>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 text-xs">
+        <a href="/docs/components/appz-gauge/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">Appz Gauge</a>
+        <a href="/docs/components/appz-keypad/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">Appz Keypad</a>
+        <a href="/docs/components/appz-statusbar/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">Appz Statusbar</a>
+        <a href="/docs/components/appz-swipeout/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">Appz Swipeout</a>
+        <a href="/docs/components/appz-thermostat/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">Appz Thermostat</a>
+        <a href="/docs/components/smart-car-cockpit-hud/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">Car Cockpit HUD</a>
+        <a href="/docs/components/smart-ev-battery-range/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">EV Battery Range</a>
+        <a href="/docs/components/smart-heart-rate/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">Clinical Heart Rate</a>
+        <a href="/docs/components/smart-solar-power-flow/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">Solar Power Flow</a>
+        <a href="/docs/components/smart-air-quality-pill/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">Air Quality Pill</a>
+        <a href="/docs/components/smart-pos-cashier/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">POS Cashier</a>
+        <a href="/docs/components/smart-weather-hero/" class="px-3 py-2 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">Weather Hero</a>
+      </div>
+    </div>
+
+    <!-- 10 Domain Design Blocks -->
+    <div hx-show="cat === 'all' || cat === 'blocks'" class="space-y-3">
+      <h3 class="text-base font-bold text-foreground">10 Research &amp; Industrial Design Blocks</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+        <a href="/docs/components/block-pathology-lab/" class="px-3 py-2.5 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">1. Pathology Lab Workbench</a>
+        <a href="/docs/components/block-radiology-dicom/" class="px-3 py-2.5 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">2. Radiology DICOM &amp; RECIST</a>
+        <a href="/docs/components/block-biology-atlas/" class="px-3 py-2.5 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">3. Cellular Biology Atlas</a>
+        <a href="/docs/components/block-crispr-studio/" class="px-3 py-2.5 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">4. CRISPR Sequence Studio</a>
+        <a href="/docs/components/block-genomic-map/" class="px-3 py-2.5 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">5. Genomic Locus Browser</a>
+        <a href="/docs/components/block-civil-architect/" class="px-3 py-2.5 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">6. Civil Structural BIM</a>
+        <a href="/docs/components/block-marine-navigation/" class="px-3 py-2.5 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">7. Marine Charting &amp; Sonar</a>
+        <a href="/docs/components/block-agriculture-precision/" class="px-3 py-2.5 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">8. Precision Agronomy Telemetry</a>
+        <a href="/docs/components/block-energy-scada/" class="px-3 py-2.5 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">9. Energy SCADA Substation</a>
+        <a href="/docs/components/block-pcb-semiconductor/" class="px-3 py-2.5 rounded-lg border border-border bg-card hover:bg-accent transition-colors font-medium">10. PCB &amp; Semiconductor CAD</a>
+      </div>
+    </div>
+  </section>
+</div>

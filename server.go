@@ -139,6 +139,11 @@ func formatName(slug string) string {
 
 func buildSidebar(active string) string {
 	var sb strings.Builder
+	ovActive := "text-foreground font-medium hover:bg-accent/50"
+	if active == "__overview__" {
+		ovActive = "bg-accent font-semibold text-accent-foreground"
+	}
+	sb.WriteString(fmt.Sprintf(`<div class="mb-4"><a href="/docs/components" class="block rounded-md px-3 py-1.5 text-sm %s transition-colors">Overview &amp; Benchmark</a></div>`, ovActive))
 	sb.WriteString(`<div class="mb-6"><h4 class="mb-2 px-3 text-sm font-semibold tracking-tight">Getting Started</h4><div class="space-y-1">`)
 	for _, c := range gettingStarted {
 		isActive := c == active
@@ -170,12 +175,41 @@ func escapeHTML(s string) string {
 }
 
 func buildComponentPage(slug string) string {
+	isOverview := slug == "__overview__"
 	name := formatName(slug)
+	if isOverview {
+		name = "Components Overview & Benchmark"
+	}
 	sidebar := buildSidebar(slug)
-	sourceBytes, err := readAsset("views/components/" + slug + ".html")
+	assetPath := "views/components/" + slug + ".html"
+	if isOverview {
+		assetPath = "views/components-overview.html"
+	} else if slug == "metatext" {
+		assetPath = "views/components/text.html"
+	}
+	sourceBytes, err := readAsset(assetPath)
 	sourceHTML := "<!-- Component source not found -->"
 	if err == nil {
 		sourceHTML = string(sourceBytes)
+	}
+
+	bodyHTML := ""
+	if isOverview {
+		bodyHTML = fmt.Sprintf(`<div class="flex-1 p-8 max-w-5xl mx-auto w-full">%s</div>`, sourceHTML)
+	} else {
+		bodyHTML = fmt.Sprintf(`<div class="flex-1 p-8 max-w-5xl mx-auto w-full space-y-8">
+        <div class="space-y-2">
+          <h1 class="text-3xl font-extrabold tracking-tight">%s</h1>
+          <p class="text-muted-foreground text-sm">Interactive native hypermedia component for Hyperstack.</p>
+        </div>
+        <div class="rounded-xl border border-border bg-card p-6 shadow-sm overflow-hidden">
+          %s
+        </div>
+        <div class="space-y-3">
+          <h2 class="text-lg font-bold tracking-tight">Source Code</h2>
+          <div class="code-block"><code><pre class="whitespace-pre-wrap">%s</pre></code></div>
+        </div>
+      </div>`, name, sourceHTML, escapeHTML(sourceHTML))
 	}
 
 	return fmt.Sprintf(`<!DOCTYPE html>
@@ -220,23 +254,11 @@ func buildComponentPage(slug string) string {
         </div>
         <a href="https://github.com/hyperlibs/hyperstack" target="_blank" class="text-xs text-muted-foreground hover:text-foreground">GitHub ↗</a>
       </header>
-      <div class="flex-1 p-8 max-w-5xl mx-auto w-full space-y-8">
-        <div class="space-y-2">
-          <h1 class="text-3xl font-extrabold tracking-tight">%s</h1>
-          <p class="text-muted-foreground text-sm">Interactive Shadcn-quality hypermedia component for Hyperstack.</p>
-        </div>
-        <div class="rounded-xl border border-border bg-card p-6 shadow-sm overflow-hidden">
-          %s
-        </div>
-        <div class="space-y-3">
-          <h2 class="text-lg font-bold tracking-tight">Source Code</h2>
-          <div class="code-block"><code><pre class="whitespace-pre-wrap">%s</pre></code></div>
-        </div>
-      </div>
+      %s
     </main>
   </div>
 </body>
-</html>`, name, sidebar, name, name, sourceHTML, escapeHTML(sourceHTML))
+</html>`, name, sidebar, name, bodyHTML)
 }
 
 type Invoice struct {
@@ -557,7 +579,12 @@ func main() {
 			return
 		}
 
-		// Component docs
+		// Component docs overview & individual slugs
+		if p == "/docs/components" {
+			w.Header().Set("Content-Type", "text/html; charset=utf-8")
+			fmt.Fprint(w, buildComponentPage("__overview__"))
+			return
+		}
 		if strings.HasPrefix(p, "/docs/components/") {
 			slug := strings.TrimPrefix(p, "/docs/components/")
 			for _, item := range append(componentsList, gettingStarted...) {
