@@ -195,7 +195,7 @@ func buildComponentPage(slug string) string {
 
 	bodyHTML := ""
 	if isOverview {
-		bodyHTML = fmt.Sprintf(`<div class="flex-1 p-8 max-w-5xl mx-auto w-full">%s</div>`, sourceHTML)
+		bodyHTML = fmt.Sprintf(`<div class="flex-1 p-6 sm:p-8 max-w-7xl mx-auto w-full">%s</div>`, sourceHTML)
 	} else {
 		bodyHTML = fmt.Sprintf(`<div class="flex-1 p-8 max-w-5xl mx-auto w-full space-y-8">
         <div class="space-y-2">

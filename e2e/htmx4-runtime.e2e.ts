@@ -256,6 +256,13 @@ tab: overview
           });
         }
 
+        if (url.pathname === "/docs/components" || url.pathname === "/docs/components/") {
+          const overview = path.join(process.cwd(), "dist", "docs", "components", "index.html");
+          if (existsSync(overview)) {
+            return new Response(Bun.file(overview), { headers: { "Content-Type": "text/html; charset=utf-8" } });
+          }
+        }
+
         if (url.pathname.startsWith("/")) {
           const filePath = path.join(process.cwd(), "public", url.pathname);
           if (existsSync(filePath)) {
@@ -481,6 +488,39 @@ tab: overview
       });
       await cdp.waitFor(() => document.querySelector("#threshold-grid .hx-grid-count")?.textContent === "1");
       expect(await cdp.eval(() => document.querySelector("#threshold-grid")?.getAttribute("data-grid-mode"))).toBe("server");
+    } finally {
+      cdp.close();
+    }
+  });
+
+  test("9. /docs/components/ renders all 167 components with 4-column Shadcn comparison and live filters", async () => {
+    const cdp = await newSession();
+    try {
+      await cdp.goto(`${baseUrl}/docs/components/`);
+      await cdp.waitFor(() => document.querySelectorAll(".hs-comp-row").length === 167);
+      const summary = await cdp.eval(() => {
+        const headers = Array.from(document.querySelectorAll("thead th")).map(th => th.textContent?.trim());
+        const total = document.querySelectorAll(".hs-comp-row").length;
+        (document.querySelector('[data-cat-btn="blocks"]') as HTMLElement).click();
+        const blockCount = Array.from(document.querySelectorAll(".hs-comp-row")).filter(r => (r as HTMLElement).style.display !== "none").length;
+        (document.querySelector('[data-cat-btn="all"]') as HTMLElement).click();
+        const goBox = document.getElementById("hs-only-go") as HTMLInputElement;
+        goBox.checked = true;
+        goBox.dispatchEvent(new Event("change"));
+        const goCount = Array.from(document.querySelectorAll(".hs-comp-row")).filter(r => (r as HTMLElement).style.display !== "none").length;
+        goBox.checked = false;
+        goBox.dispatchEvent(new Event("change"));
+        const search = document.getElementById("hs-comp-search") as HTMLInputElement;
+        search.value = "dicom";
+        search.dispatchEvent(new Event("input"));
+        const dicomCount = Array.from(document.querySelectorAll(".hs-comp-row")).filter(r => (r as HTMLElement).style.display !== "none").length;
+        return { headers, total, blockCount, goCount, dicomCount };
+      });
+      expect(summary.headers).toEqual(["Component Name", "hyperstackhtmx Usage", "React + Shadcn Usage", "Verdict"]);
+      expect(summary.total).toBe(167);
+      expect(summary.blockCount).toBe(10);
+      expect(summary.goCount).toBe(57);
+      expect(summary.dicomCount).toBeGreaterThanOrEqual(1);
     } finally {
       cdp.close();
     }

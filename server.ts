@@ -143,7 +143,7 @@ async function buildComponentPage(slug: string): Promise<string> {
         </nav>
       </header>
 
-      <main class="flex-1 p-6 lg:p-10 max-w-4xl">
+      <main class="flex-1 p-6 lg:p-10 ${isOverview ? 'max-w-7xl' : 'max-w-4xl'}">
         ${isOverview || isGettingStarted || slug === "text" || slug === "metatext" || slug === "metagrid" || slug === "hx-component" ? `
           ${sourceHtml}
         ` : `

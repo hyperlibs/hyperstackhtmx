@@ -130,7 +130,7 @@ function buildComponentPage(slug: string): string {
         </div>
         <a href="https://github.com/hyperlibs/hyperstack" target="_blank" class="text-xs text-muted-foreground hover:text-foreground">GitHub ↗</a>
       </header>
-      <div class="flex-1 p-8 max-w-5xl mx-auto w-full space-y-8">
+      <div class="flex-1 p-6 sm:p-8 ${isOverview ? 'max-w-7xl' : 'max-w-5xl'} mx-auto w-full space-y-8">
         ${isOverview || GETTING_STARTED.includes(slug) || slug === "text" || slug === "metatext" || slug === "metagrid" || slug === "hx-component" ? `
           ${sourceHtml}
         ` : `
