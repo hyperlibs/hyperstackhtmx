@@ -4,7 +4,8 @@ compatibility_date = "2026-09-01"
 workers_dev = true
 
 routes = [
-  { pattern = "www.hyperstackhtmx.org", custom_domain = true }
+  { pattern = "www.hyperstackhtmx.org", custom_domain = true },
+  { pattern = "hyperstackhtmx.org", custom_domain = true }
 ]
 
 [observability]
