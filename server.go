@@ -143,7 +143,14 @@ func buildSidebar(active string) string {
 	if active == "__overview__" {
 		ovActive = "bg-accent font-semibold text-accent-foreground"
 	}
-	sb.WriteString(fmt.Sprintf(`<div class="mb-4"><a href="/docs/components" class="block rounded-md px-3 py-1.5 text-sm %s transition-colors">Overview &amp; Benchmark</a></div>`, ovActive))
+	tsActive := "text-foreground font-medium hover:bg-accent/50"
+	if active == "__vs_tanstack__" {
+		tsActive = "bg-accent font-semibold text-accent-foreground"
+	}
+	sb.WriteString(`<div class="mb-4 space-y-1">`)
+	sb.WriteString(fmt.Sprintf(`<a href="/docs/components" class="block rounded-md px-3 py-1.5 text-sm %s transition-colors">Overview &amp; Benchmark (vs Shadcn)</a>`, ovActive))
+	sb.WriteString(fmt.Sprintf(`<a href="/docs/vs-tanstack" class="block rounded-md px-3 py-1.5 text-sm %s transition-colors">Capabilities: vs TanStack</a>`, tsActive))
+	sb.WriteString(`</div>`)
 	sb.WriteString(`<div class="mb-6"><h4 class="mb-2 px-3 text-sm font-semibold tracking-tight">Getting Started</h4><div class="space-y-1">`)
 	for _, c := range gettingStarted {
 		isActive := c == active
@@ -176,13 +183,19 @@ func escapeHTML(s string) string {
 
 func buildComponentPage(slug string) string {
 	isOverview := slug == "__overview__"
+	isVsTanstack := slug == "__vs_tanstack__"
+	isWide := isOverview || isVsTanstack
 	name := formatName(slug)
-	if isOverview {
+	if isVsTanstack {
+		name = "hyperstackhtmx vs TanStack Capabilities"
+	} else if isOverview {
 		name = "Components Overview & Benchmark"
 	}
 	sidebar := buildSidebar(slug)
 	assetPath := "views/components/" + slug + ".html"
-	if isOverview {
+	if isVsTanstack {
+		assetPath = "views/vs-tanstack.html"
+	} else if isOverview {
 		assetPath = "views/components-overview.html"
 	} else if slug == "metatext" {
 		assetPath = "views/components/text.html"
@@ -194,7 +207,7 @@ func buildComponentPage(slug string) string {
 	}
 
 	bodyHTML := ""
-	if isOverview {
+	if isWide {
 		bodyHTML = fmt.Sprintf(`<div class="flex-1 p-6 sm:p-8 max-w-7xl mx-auto w-full">%s</div>`, sourceHTML)
 	} else {
 		bodyHTML = fmt.Sprintf(`<div class="flex-1 p-8 max-w-5xl mx-auto w-full space-y-8">
@@ -579,7 +592,12 @@ func main() {
 			return
 		}
 
-		// Component docs overview & individual slugs
+		// Component docs overview, TanStack comparison & individual slugs
+		if p == "/docs/vs-tanstack" {
+			w.Header().Set("Content-Type", "text/html; charset=utf-8")
+			fmt.Fprint(w, buildComponentPage("__vs_tanstack__"))
+			return
+		}
 		if p == "/docs/components" {
 			w.Header().Set("Content-Type", "text/html; charset=utf-8")
 			fmt.Fprint(w, buildComponentPage("__overview__"))

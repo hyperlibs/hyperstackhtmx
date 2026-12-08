@@ -41,7 +41,9 @@ function formatName(slug: string): string {
 
 function buildSidebar(active: string): string {
   const isOverview = active === "__overview__";
-  let html = `<div class="mb-4"><a href="/docs/components" class="block rounded-md px-3 py-1.5 text-sm ${isOverview ? 'bg-accent font-semibold text-accent-foreground' : 'text-foreground font-medium hover:bg-accent/50'} transition-colors">Overview &amp; Benchmark</a></div>`;
+  const isVsTanstack = active === "__vs_tanstack__";
+  let html = `<div class="mb-4 space-y-1"><a href="/docs/components" class="block rounded-md px-3 py-1.5 text-sm ${isOverview ? 'bg-accent font-semibold text-accent-foreground' : 'text-foreground font-medium hover:bg-accent/50'} transition-colors">Overview &amp; Benchmark (vs Shadcn)</a>`;
+  html += `<a href="/docs/vs-tanstack" class="block rounded-md px-3 py-1.5 text-sm ${isVsTanstack ? 'bg-accent font-semibold text-accent-foreground' : 'text-foreground font-medium hover:bg-accent/50'} transition-colors">Capabilities: vs TanStack</a></div>`;
   html += `<div class="mb-6"><h4 class="mb-2 px-3 text-sm font-semibold tracking-tight">Getting Started</h4><div class="space-y-1">`;
   html += GETTING_STARTED.map(c => {
     const isActive = c === active;
@@ -76,10 +78,18 @@ const NO_SCALE_UI = [
 
 async function buildComponentPage(slug: string): Promise<string> {
   const isOverview = slug === "__overview__";
-  const name = isOverview ? "Components Overview & Benchmark" : formatName(slug);
+  const isVsTanstack = slug === "__vs_tanstack__";
+  const isWide = isOverview || isVsTanstack;
+  const name = isVsTanstack
+    ? "hyperstackhtmx vs TanStack Capabilities"
+    : isOverview
+    ? "Components Overview & Benchmark"
+    : formatName(slug);
   const sidebar = buildSidebar(slug);
   const isGettingStarted = GETTING_STARTED.includes(slug);
-  const sourceFile = isOverview
+  const sourceFile = isVsTanstack
+    ? Bun.file("views/vs-tanstack.html")
+    : isOverview
     ? Bun.file("views/components-overview.html")
     : slug === "metatext" ? Bun.file("views/components/text.html") : Bun.file(`views/components/${slug}.html`);
   const sourceHtml = await sourceFile.exists() ? await sourceFile.text() : "<!-- Component source not found -->";
@@ -143,8 +153,8 @@ async function buildComponentPage(slug: string): Promise<string> {
         </nav>
       </header>
 
-      <main class="flex-1 p-6 lg:p-10 ${isOverview ? 'max-w-7xl' : 'max-w-4xl'}">
-        ${isOverview || isGettingStarted || slug === "text" || slug === "metatext" || slug === "metagrid" || slug === "hx-component" ? `
+      <main class="flex-1 p-6 lg:p-10 ${isWide ? 'max-w-7xl' : 'max-w-4xl'}">
+        ${isWide || isGettingStarted || slug === "text" || slug === "metatext" || slug === "metagrid" || slug === "hx-component" ? `
           ${sourceHtml}
         ` : `
         <!-- Title -->
@@ -754,7 +764,10 @@ const server = Bun.serve({
       return new Response(publicFile, { headers });
     }
 
-    // Component doc pages
+    // Component & TanStack comparison doc pages
+    if (url.pathname === "/docs/vs-tanstack") {
+      return new Response(await buildComponentPage("__vs_tanstack__"), { headers: { "Content-Type": "text/html; charset=utf-8" } });
+    }
     if (url.pathname === "/docs/components") {
       return new Response(await buildComponentPage("__overview__"), { headers: { "Content-Type": "text/html; charset=utf-8" } });
     }

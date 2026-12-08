@@ -434,6 +434,15 @@ function generate() {
         <div class="text-[11px] text-muted-foreground mt-0.5">Plain HTML + Go/Python/Rust + check:contracts</div>
       </div>
     </div>
+
+    <div class="flex flex-wrap gap-3 text-xs font-semibold">
+      <a href="/docs/vs-tanstack/" class="px-3.5 py-2 rounded-lg bg-emerald-600 text-white hover:bg-emerald-500 transition-colors">
+        Pure Capabilities Benchmark: vs TanStack (Why AI Prefers Hyperstack) →
+      </a>
+      <a href="/benchmarks/" class="px-3.5 py-2 rounded-lg border border-border bg-white text-foreground hover:bg-muted transition-colors">
+        Live Engine Benchmarks →
+      </a>
+    </div>
   </div>
 
   <!-- Interactive Search, Category & Go-Parity Controls -->

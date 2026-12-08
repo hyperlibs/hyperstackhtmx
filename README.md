@@ -150,6 +150,8 @@ Hyperstack includes an automated, reproducible benchmark suite (`bun run benchma
 
 ## ⚔️ Architecture & Capability Comparison: Hyperstack vs TanStack Start vs Next.js (React) vs SolidStart
 
+> 📊 **Dedicated Live Comparisons**: [**Capabilities Deep Dive: hyperstackhtmx vs TanStack** (`/docs/vs-tanstack/`)](https://www.hyperstackhtmx.org/docs/vs-tanstack/) • [**All 167 Components: hyperstackhtmx vs Shadcn UI** (`/docs/components/`)](https://www.hyperstackhtmx.org/docs/components/)
+
 | Capability / Criterion | **Hyperstack (`hyperstackhtmx`)** | **TanStack Start** | **Next.js (React)** | **SolidStart** |
 |---|---|---|---|---|
 | **Client Build Pipeline** | **None for app users** — drop in vendored `<script>` tags | Vite / Rolldown + 5-phase RSC pipeline + route tree gen | Webpack / Turbopack + RSC bundler | Vinxi / Vite + Nitro |

@@ -1,0 +1,459 @@
+<div class="space-y-10">
+  <!-- Hero Banner: Capabilities First (Ecosystem Excluded) -->
+  <div class="rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50/70 via-white to-sky-50/60 p-6 sm:p-8 shadow-sm space-y-5">
+    <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+      <span class="px-2.5 py-1 rounded-full bg-emerald-600 text-white font-bold">hyperstackhtmx v1.2.0</span>
+      <span class="px-2.5 py-1 rounded-full border border-emerald-300 bg-white text-emerald-800 font-semibold">Capabilities Comparison (Ecosystem Parameters Excluded)</span>
+      <span class="px-2.5 py-1 rounded-full border border-sky-200 bg-sky-50 text-sky-800 font-semibold">Zero Node / Zero JSX / IndexedDB SWR + Offline</span>
+    </div>
+
+    <div class="space-y-2">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
+        <span class="text-emerald-700">hyperstackhtmx</span> vs. TanStack: Pure Technical Capabilities
+      </h1>
+      <p class="text-sm sm:text-base text-muted-foreground max-w-4xl leading-relaxed">
+        Stripping away GitHub stars, NPM download volume, and React hiring trends—this page compares <strong>actual built-in engineering capabilities</strong> side by side:
+        inbuilt components, atomic primitives, offline IndexedDB queuing &amp; SWR caching, 1,000,000-record columnar search &amp; virtualization, query mechanics, security, and why autonomous AI models generate cleaner software with Hyperstack by default.
+      </p>
+    </div>
+
+    <!-- Measured Proof Strip -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+      <div class="rounded-xl border border-border bg-white p-3.5 shadow-sm">
+        <div class="text-muted-foreground font-medium">Built-In UI &amp; Go DSL</div>
+        <div class="text-xl font-extrabold text-emerald-700 font-mono mt-0.5">173 HTML / 99 Go</div>
+        <div class="text-[11px] text-muted-foreground mt-0.5">TanStack ships 0 UI components natively</div>
+      </div>
+      <div class="rounded-xl border border-border bg-white p-3.5 shadow-sm">
+        <div class="text-muted-foreground font-medium">1M Record Columnar Scan</div>
+        <div class="text-xl font-extrabold text-foreground font-mono mt-0.5">28.46 ms</div>
+        <div class="text-[11px] text-muted-foreground mt-0.5">TypedArray ColumnStore + &lt;50 DOM nodes</div>
+      </div>
+      <div class="rounded-xl border border-border bg-white p-3.5 shadow-sm">
+        <div class="text-muted-foreground font-medium">Native Offline + SWR</div>
+        <div class="text-xl font-extrabold text-indigo-700 font-mono mt-0.5">IndexedDB v2</div>
+        <div class="text-[11px] text-muted-foreground mt-0.5">mutations + htmlCache + navigator.locks</div>
+      </div>
+      <div class="rounded-xl border border-border bg-white p-3.5 shadow-sm">
+        <div class="text-muted-foreground font-medium">Full 13-Engine Suite</div>
+        <div class="text-xl font-extrabold text-foreground font-mono mt-0.5">76.48 KiB gzip</div>
+        <div class="text-[11px] text-muted-foreground mt-0.5">Starter (HTMX 4 + Bolt): 34.51 KiB gzip</div>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap gap-3 text-xs font-semibold">
+      <a href="/docs/components/" class="px-3.5 py-2 rounded-lg bg-primary text-primary-foreground hover:opacity-90 transition-opacity">
+        Browse All 167 Components (vs Shadcn) →
+      </a>
+      <a href="/benchmarks/" class="px-3.5 py-2 rounded-lg border border-border bg-white text-foreground hover:bg-muted transition-colors">
+        Open Live In-Browser Benchmarks →
+      </a>
+    </div>
+  </div>
+
+  <!-- Interactive Capability Filter Bar -->
+  <div class="sticky top-14 z-20 rounded-xl border border-border bg-card/95 backdrop-blur p-4 shadow-sm space-y-3">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2 flex-1 min-w-[240px] max-w-md">
+        <input id="hs-ts-search" type="search" placeholder="Filter capabilities (e.g. offline, 1M, query, csp, grid, go)..."
+               class="w-full rounded-lg border border-input bg-background px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
+      </div>
+      <span class="text-xs font-mono text-muted-foreground">Showing <strong id="hs-ts-count" class="text-foreground">14</strong> / 14 capabilities</span>
+    </div>
+
+    <div id="hs-ts-catbar" class="flex flex-wrap gap-1.5 text-xs font-medium">
+      <button type="button" data-ts-cat="all" class="hs-ts-btn px-3 py-1.5 rounded-lg bg-primary text-primary-foreground cursor-pointer">All Capabilities (14)</button>
+      <button type="button" data-ts-cat="components" class="hs-ts-btn px-3 py-1.5 rounded-lg bg-muted text-muted-foreground hover:text-foreground cursor-pointer">Components &amp; Primitives</button>
+      <button type="button" data-ts-cat="query-offline" class="hs-ts-btn px-3 py-1.5 rounded-lg bg-muted text-muted-foreground hover:text-foreground cursor-pointer">Query, Cache &amp; Offline</button>
+      <button type="button" data-ts-cat="scale" class="hs-ts-btn px-3 py-1.5 rounded-lg bg-muted text-muted-foreground hover:text-foreground cursor-pointer">1M Records &amp; Formulas</button>
+      <button type="button" data-ts-cat="runtime" class="hs-ts-btn px-3 py-1.5 rounded-lg bg-muted text-muted-foreground hover:text-foreground cursor-pointer">Security, Streaming &amp; Go</button>
+    </div>
+  </div>
+
+  <!-- Master Side-by-Side Capabilities Table -->
+  <div class="overflow-x-auto rounded-xl border border-border bg-card shadow-sm">
+    <table class="w-full text-left border-collapse">
+      <thead class="bg-muted/70 border-b border-border text-xs uppercase tracking-wider text-foreground font-bold">
+        <tr>
+          <th class="py-3.5 px-4 w-56">Capability</th>
+          <th class="py-3.5 px-4 text-emerald-800">hyperstackhtmx (Native Mechanism &amp; Explanation)</th>
+          <th class="py-3.5 px-4">TanStack (Required Packages &amp; Workarounds)</th>
+          <th class="py-3.5 px-4 w-56">Verdict</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-border text-xs leading-relaxed">
+
+        <!-- 1. Inbuilt Components -->
+        <tr class="hs-ts-row align-top hover:bg-muted/30" data-cat="components" data-search="inbuilt components 173 html partials go dsl shadcn external packages">
+          <td class="py-4 px-4">
+            <div class="font-bold text-sm text-foreground">1. Inbuilt Components</div>
+            <span class="inline-block mt-1 px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-mono">173 Partials + 99 Go DSL</span>
+          </td>
+          <td class="py-4 px-4 space-y-2">
+            <p>Ships <strong>173 HTML component partials</strong> (<code class="font-mono">views/components/*.html</code>), 21 Smart telemetry widgets, 5 Appz OS controls, and 10 Science/Industrial blocks out of the box—plus 99 typed Go constructors in <code class="font-mono">go/components/</code>.</p>
+            <code class="block rounded-lg border border-emerald-200/80 bg-emerald-50/40 px-2.5 py-2 text-[11px] font-mono text-emerald-950">&lt;button hx-post="/api/save" hx-action="$toast('Saved')"&gt;Save&lt;/button&gt;</code>
+          </td>
+          <td class="py-4 px-4 space-y-2 text-muted-foreground">
+            <div class="rounded-lg border border-rose-200 bg-rose-50/50 px-2.5 py-2 text-rose-900 font-medium">❌ <strong>Zero built-in UI components.</strong> TanStack is strictly headless JS hooks.</div>
+            <p>You must install Shadcn UI, Radix UI (<code class="font-mono">@radix-ui/react-*</code>), MUI, or Chakra, plus Lucide icons, <code class="font-mono">cva</code>, <code class="font-mono">tailwind-merge</code>, and maintain TSX wrapper boilerplate per control.</p>
+          </td>
+          <td class="py-4 px-4">
+            <span class="inline-block px-2 py-0.5 rounded-full border bg-emerald-50 text-emerald-700 border-emerald-200 text-[10px] font-bold mb-1">Built-In Sovereign Suite</span>
+            <p class="text-muted-foreground">Hyperstack eliminates external UI kit installs and cross-package version drift completely.</p>
+          </td>
+        </tr>
+
+        <!-- 2. Atomic Primitives in Components -->
+        <tr class="hs-ts-row align-top hover:bg-muted/30" data-cat="components" data-search="atomic primitives hx-component metatext hx-layer objid docid compid undo">
+          <td class="py-4 px-4">
+            <div class="font-bold text-sm text-foreground">2. Atomic Primitives Inside Components</div>
+            <span class="inline-block mt-1 px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-mono">objid / hx-layer / MetaText</span>
+          </td>
+          <td class="py-4 px-4 space-y-2">
+            <p>Every widget natively understands shared atomic primitives: 6-part <code class="font-mono">hx-component</code> contracts, 4-quadrant high-density <code class="font-mono">MetaText</code> (<code class="font-mono">Main/TopL/TopR/Bot</code>), Photoshop-style 0..9 <code class="font-mono">hx-layer</code> pointer pass-through, universal <code class="font-mono">objid/docid/compid</code> addressing, and two-phase edit leases + scoped undo.</p>
+            <code class="block rounded-lg border border-emerald-200/80 bg-emerald-50/40 px-2.5 py-2 text-[11px] font-mono text-emerald-950">&lt;div objid="cell_9" hx-component hx-fn="bytes" hx-layer="1" hx-undoable&gt;2048&lt;/div&gt;</code>
+          </td>
+          <td class="py-4 px-4 space-y-2 text-muted-foreground">
+            <p>Because Shadcn/Radix, TanStack Table, React Hook Form, and React Flow are built by separate authors, <strong>none share a unified addressing, elevation, lease, or undo primitive</strong>.</p>
+            <p>Developers must hand-code React Context trees, <code class="font-mono">forwardRef</code> bridges, custom z-index portal managers, and global undo reducers to glue mismatched packages together.</p>
+          </td>
+          <td class="py-4 px-4">
+            <span class="inline-block px-2 py-0.5 rounded-full border bg-indigo-50 text-indigo-700 border-indigo-200 text-[10px] font-bold mb-1">Unified Atomic Contract</span>
+            <p class="text-muted-foreground">Zero glue contexts: every component speaks one declarative attribute grammar.</p>
+          </td>
+        </tr>
+
+        <!-- 3. Query Model (hx-get + hx-cache vs TanStack React Query) -->
+        <tr class="hs-ts-row align-top hover:bg-muted/30" data-cat="query-offline" data-search="query hx-query hx-get hx-cache swr hx-prefetch hx-invalidate react query useQuery queryKey">
+          <td class="py-4 px-4">
+            <div class="font-bold text-sm text-foreground">3. Declarative Queries &amp; Cache Invalidation</div>
+            <span class="inline-block mt-1 px-2 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200 text-[10px] font-mono">hx-get + hx-cache + HX-Invalidate</span>
+          </td>
+          <td class="py-4 px-4 space-y-2">
+            <p>Instead of inventing a separate client <code class="font-mono">hx-query</code> hook around JSON endpoints, Hyperstack makes querying an attribute on HTML elements via <code class="font-mono">hx-get</code> + <code class="font-mono">hx-cache="swr:60s"</code> + <code class="font-mono">hx-prefetch="hover"</code>. Concurrent GETs deduplicate via <code class="font-mono">inFlightGets</code> in <code class="font-mono">htmx-offline.js</code>, stale hits swap immediately while revalidating silently, and mutations evict tagged HTML entries using server header <code class="font-mono">HX-Invalidate</code>.</p>
+            <code class="block rounded-lg border border-emerald-200/80 bg-emerald-50/40 px-2.5 py-2 text-[11px] font-mono text-emerald-950">&lt;button hx-get="/api/chart" hx-cache="swr:60s" hx-prefetch="hover" hx-target="#slot"&gt;Load&lt;/button&gt;</code>
+          </td>
+          <td class="py-4 px-4 space-y-2 text-muted-foreground">
+            <p><strong>How TanStack (React Query) works:</strong> Wraps the app in <code class="font-mono">&lt;QueryClientProvider&gt;</code>, declares client <code class="font-mono">useQuery({ queryKey: ['chart', id], queryFn })</code> hooks fetching JSON, renders manual loading/error TSX branches, and forces developers/AI to manually match <code class="font-mono">queryClient.invalidateQueries({ queryKey: [...] })</code> across every <code class="font-mono">useMutation</code>—plus hydration boundaries (<code class="font-mono">dehydrate</code>) for SSR.</p>
+          </td>
+          <td class="py-4 px-4">
+            <span class="inline-block px-2 py-0.5 rounded-full border bg-emerald-50 text-emerald-700 border-emerald-200 text-[10px] font-bold mb-1">Server Owns Invalidation</span>
+            <p class="text-muted-foreground">Zero <code class="font-mono">queryKey</code> mismatch bugs and zero JSON-to-VDOM serialization duplication.</p>
+          </td>
+        </tr>
+
+        <!-- 4. Offline Capabilities (IndexedDB Native vs Manual Persister) -->
+        <tr class="hs-ts-row align-top hover:bg-muted/30" data-cat="query-offline" data-search="offline indexeddb swr mutations htmlcache navigator.locks broadcastchannel sw.js queue">
+          <td class="py-4 px-4">
+            <div class="font-bold text-sm text-foreground">4. Offline Capabilities (Native IndexedDB Engine)</div>
+            <span class="inline-block mt-1 px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-mono">HyperstackOfflineDB (4.39 KiB)</span>
+          </td>
+          <td class="py-4 px-4 space-y-2">
+            <p>Natively enabled via browser <strong>IndexedDB</strong> (<code class="font-mono">HyperstackOfflineDB</code> v2 in <code class="font-mono">htmx-offline.js</code>) paired with <code class="font-mono">/sw.js</code> app-shell precaching. Maintains two stores: <code class="font-mono">htmlCache</code> (offline/SWR HTML responses) and <code class="font-mono">mutations</code> (intercepts non-GET HTMX 4 <code class="font-mono">htmx:before:request</code> calls offline, attaches <code class="font-mono">data-sync-state="pending"</code>, deduplicates replays via <code class="font-mono">Idempotency-Key</code> + <code class="font-mono">navigator.locks</code>, syncs across tabs via <code class="font-mono">BroadcastChannel</code>, handles HTTP 409 conflicts + exponential backoff).</p>
+            <code class="block rounded-lg border border-emerald-200/80 bg-emerald-50/40 px-2.5 py-2 text-[11px] font-mono text-emerald-950">&lt;form hx-post="/api/orders" hx-offline&gt;...&lt;span hx-offline-queue-count&gt;0&lt;/span&gt;&lt;/form&gt;</code>
+          </td>
+          <td class="py-4 px-4 space-y-2 text-muted-foreground">
+            <div class="rounded-lg border border-rose-200 bg-rose-50/50 px-2.5 py-2 text-rose-900 font-medium">❌ <strong>Requires 4–5 manual workarounds.</strong> Not turnkey in TanStack Start.</div>
+            <p>Must install <code class="font-mono">@tanstack/react-query-persist-client</code> + <code class="font-mono">idb-keyval</code>, wire <code class="font-mono">networkMode: 'offlineFirst'</code>, register static <code class="font-mono">queryClient.setMutationDefaults</code> because closures do not serialize across reloads, write your own multi-tab Web Locks / <code class="font-mono">BroadcastChannel</code> sync to prevent duplicate POSTs, and maintain a separate Service Worker.</p>
+          </td>
+          <td class="py-4 px-4">
+            <span class="inline-block px-2 py-0.5 rounded-full border bg-indigo-50 text-indigo-700 border-indigo-200 text-[10px] font-bold mb-1">100% Native Offline</span>
+            <p class="text-muted-foreground">Survives disconnects, page reloads &amp; multi-tab races natively out of the box.</p>
+          </td>
+        </tr>
+
+        <!-- 5. 1 Million Record Search & Filtering -->
+        <tr class="hs-ts-row align-top hover:bg-muted/30" data-cat="scale" data-search="1 million 1mn 1m record search filter typedarray columnstore hx-flash fuzzy">
+          <td class="py-4 px-4">
+            <div class="font-bold text-sm text-foreground">5. 1,000,000 (1M) Record Search &amp; Filtering</div>
+            <span class="inline-block mt-1 px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-mono">TypedArray ColumnStore + HxFlash</span>
+          </td>
+          <td class="py-4 px-4 space-y-2">
+            <p><strong>Contiguous TypedArray storage:</strong> <code class="font-mono">HxFlash.ColumnStore</code> stores numerical/boolean columns in zero-GC <code class="font-mono">Float64Array</code> / <code class="font-mono">Int32Array</code> / <code class="font-mono">Uint32Array</code> buffers—measured scanning <strong>1,000,000 records in 28.46 ms</strong> (returning 100,100 matches) and 10,000 rows in <strong>0.165 ms</strong>. Paired with declarative <code class="font-mono">hx-flash-search</code> &amp; <code class="font-mono">hx-grid-threshold</code> automatic server handoff.</p>
+            <code class="block rounded-lg border border-emerald-200/80 bg-emerald-50/40 px-2.5 py-2 text-[11px] font-mono text-emerald-950">&lt;input hx-flash-search hx-flash-db="claims" hx-flash-limit="50" hx-target="#rows"&gt;</code>
+          </td>
+          <td class="py-4 px-4 space-y-2 text-muted-foreground">
+            <p>TanStack Table filters over arrays of heap-allocated JS row objects (<code class="font-mono">row.getValue()</code> accessors + column filter functions per render pass). At 1,000,000 records, V8 object arrays consume hundreds of MB of GC-traced heap and stall the UI thread on keystrokes unless you build a manual Web Worker + <code class="font-mono">Comlink</code> / server RPC workaround.</p>
+          </td>
+          <td class="py-4 px-4">
+            <span class="inline-block px-2 py-0.5 rounded-full border bg-indigo-50 text-indigo-700 border-indigo-200 text-[10px] font-bold mb-1">28.46 ms / 1M Scan</span>
+            <p class="text-muted-foreground">TypedArray columnar scans avoid JS object bloat &amp; manual Worker pipelines.</p>
+          </td>
+        </tr>
+
+        <!-- 6. 1D/2D Viewport Virtualization & Pinned Columns -->
+        <tr class="hs-ts-row align-top hover:bg-muted/30" data-cat="scale" data-search="virtualization 1d 2d hx-virtual hx-virtual-2d pinned columns meta-grid hx-grid">
+          <td class="py-4 px-4">
+            <div class="font-bold text-sm text-foreground">6. 1D &amp; 2D Matrix Virtualization (&lt;50 DOM Nodes)</div>
+            <span class="inline-block mt-1 px-2 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200 text-[10px] font-mono">HxVirtual (2.61 KiB) + HxGrid</span>
+          </td>
+          <td class="py-4 px-4 space-y-2">
+            <p>Declarative <code class="font-mono">hx-virtual</code> and <code class="font-mono">hx-virtual-2d</code> recycle only visible viewport DOM nodes with top/bottom spacers plus left/right sticky pinned columns (<code class="font-mono">hx-pinned-left</code>) and headless <code class="font-mono">&lt;template hx-grid-row&gt;</code> slots—verified in Chromium rendering 1,000+ grid rows into &lt;50 live DOM elements.</p>
+            <code class="block rounded-lg border border-emerald-200/80 bg-emerald-50/40 px-2.5 py-2 text-[11px] font-mono text-emerald-950">&lt;div hx-grid hx-grid-src="/api/rows" hx-grid-threshold="5000" hx-pinned-left="1"&gt;&lt;/div&gt;</code>
+          </td>
+          <td class="py-4 px-4 space-y-2 text-muted-foreground">
+            <p>Must install <code class="font-mono">@tanstack/react-virtual</code> separately, bind <code class="font-mono">useVirtualizer()</code> ref callbacks inside JSX, compute manual <code class="font-mono">translateY(${start}px)</code> wrappers, wire a second column virtualizer for 2D horizontal matrices, and hand-stitch sticky column offsets alongside <code class="font-mono">@tanstack/react-table</code>.</p>
+          </td>
+          <td class="py-4 px-4">
+            <span class="inline-block px-2 py-0.5 rounded-full border bg-emerald-50 text-emerald-700 border-emerald-200 text-[10px] font-bold mb-1">Declarative 2D Grid</span>
+            <p class="text-muted-foreground">Built-in virtualizer, resize, reorder, CSV export, and client/server threshold handoff.</p>
+          </td>
+        </tr>
+
+        <!-- 7. O(1) Sparse Matrix & Micro-Deltas -->
+        <tr class="hs-ts-row align-top hover:bg-muted/30" data-cat="scale" data-search="sparse matrix delta o1 362k hx-cell hx-matrix market">
+          <td class="py-4 px-4">
+            <div class="font-bold text-sm text-foreground">7. O(1) Sparse Matrix &amp; Streaming Micro-Deltas</div>
+            <span class="inline-block mt-1 px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-mono">362,579 writes/sec</span>
+          </td>
+          <td class="py-4 px-4 space-y-2">
+            <p><code class="font-mono">HxBolt.SparseMatrix</code> indexes cells by coordinate string (<code class="font-mono">"row:col"</code>). Server SSE ticks like <code class="font-mono">Δ0:1:$94250:bg-emerald-50</code> mutate the exact target cell DOM node directly without touching sibling rows or serializing JSON tables—consuming ~270 B/cell for 20k sparse cells.</p>
+            <code class="block rounded-lg border border-emerald-200/80 bg-emerald-50/40 px-2.5 py-2 text-[11px] font-mono text-emerald-950">&lt;td hx-cell="0,1"&gt;$94,120.50&lt;/td&gt;</code>
+          </td>
+          <td class="py-4 px-4 space-y-2 text-muted-foreground">
+            <div class="rounded-lg border border-rose-200 bg-rose-50/50 px-2.5 py-2 text-rose-900 font-medium">❌ <strong>Not in TanStack.</strong></div>
+            <p>High-frequency tick updates trigger immutable state cloning + VDOM row/cell diffing unless you bypass React altogether using imperative DOM <code class="font-mono">ref</code> maps and custom store subscribers.</p>
+          </td>
+          <td class="py-4 px-4">
+            <span class="inline-block px-2 py-0.5 rounded-full border bg-indigo-50 text-indigo-700 border-indigo-200 text-[10px] font-bold mb-1">Zero-Diff Updates</span>
+            <p class="text-muted-foreground">Surgical coordinate DOM patches without React reconciliation sweeps.</p>
+          </td>
+        </tr>
+
+        <!-- 8. Topological Spreadsheet DAG Engine -->
+        <tr class="hs-ts-row align-top hover:bg-muted/30" data-cat="scale" data-search="formula dag kahn calc excel spreadsheet cycle detection">
+          <td class="py-4 px-4">
+            <div class="font-bold text-sm text-foreground">8. Topological Formula DAG &amp; Cycle Detection</div>
+            <span class="inline-block mt-1 px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-mono">HxCalc (2.29 KiB gzip)</span>
+          </td>
+          <td class="py-4 px-4 space-y-2">
+            <p><code class="font-mono">htmx-calc.js</code> resolves Excel coordinate formulas (<code class="font-mono">=SUM(A1:B5)</code>) using Kahn's topological sort—benchmarked at <strong>0.10 ms for a 500-level dependency cascade</strong>—with <code class="font-mono">O(V+E)</code> cycle detection emitting <code class="font-mono">#CYCLE!</code>.</p>
+            <code class="block rounded-lg border border-emerald-200/80 bg-emerald-50/40 px-2.5 py-2 text-[11px] font-mono text-emerald-950">&lt;td hx-cell="0,2" hx-calc="=SUM(A1:B5)"&gt;&lt;/td&gt;</code>
+          </td>
+          <td class="py-4 px-4 space-y-2 text-muted-foreground">
+            <div class="rounded-lg border border-rose-200 bg-rose-50/50 px-2.5 py-2 text-rose-900 font-medium">❌ <strong>Not included in TanStack.</strong></div>
+            <p>Requires adding heavy external engines (e.g., HyperFormula / HotFormulaParser) and writing manual glue code to map formula results back into TanStack Table cell memos.</p>
+          </td>
+          <td class="py-4 px-4">
+            <span class="inline-block px-2 py-0.5 rounded-full border bg-indigo-50 text-indigo-700 border-indigo-200 text-[10px] font-bold mb-1">0.10 ms 500-Cascade</span>
+            <p class="text-muted-foreground">Full Excel dependency DAG inside 2.29 KiB gzipped.</p>
+          </td>
+        </tr>
+
+        <!-- 9. Forms, Validation FSM & Server 422 Mapping -->
+        <tr class="hs-ts-row align-top hover:bg-muted/30" data-cat="query-offline" data-search="form wizard validation 422 hx-validate hx-error-for optimistic rollback">
+          <td class="py-4 px-4">
+            <div class="font-bold text-sm text-foreground">9. Forms, Step Wizards &amp; HTTP 422 Mapping</div>
+            <span class="inline-block mt-1 px-2 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200 text-[10px] font-mono">HxForm (3.88 KiB gzip)</span>
+          </td>
+          <td class="py-4 px-4 space-y-2">
+            <p>Pipe validation (<code class="font-mono">hx-validate="required|email"</code>), multi-step <code class="font-mono">hx-wizard</code> FSM gates, <code class="font-mono">hx-depends</code> cascading field resets, optimistic swap rollback, and automatic HTTP <code class="font-mono">422</code> HTML/JSON error slot population into <code class="font-mono">[hx-error-for]</code> + <code class="font-mono">aria-invalid</code>.</p>
+            <code class="block rounded-lg border border-emerald-200/80 bg-emerald-50/40 px-2.5 py-2 text-[11px] font-mono text-emerald-950">&lt;input name="email" hx-validate="required|email"&gt;&lt;span hx-error-for="email"&gt;&lt;/span&gt;</code>
+          </td>
+          <td class="py-4 px-4 space-y-2 text-muted-foreground">
+            <p>TanStack Form requires installing <code class="font-mono">@tanstack/react-form</code> + <code class="font-mono">zod</code> adapter, wrapping every input in render-prop <code class="font-mono">&lt;form.Field&gt;</code> TSX blocks, manually parsing HTTP 422 JSON into <code class="font-mono">errorMap</code>, and building step-wizard visibility logic separately.</p>
+          </td>
+          <td class="py-4 px-4">
+            <span class="inline-block px-2 py-0.5 rounded-full border bg-emerald-50 text-emerald-700 border-emerald-200 text-[10px] font-bold mb-1">Server 422 Direct</span>
+            <p class="text-muted-foreground">HTML form attributes + server validation HTML remove schema duplication.</p>
+          </td>
+        </tr>
+
+        <!-- 10. URL Search Params Sync -->
+        <tr class="hs-ts-row align-top hover:bg-muted/30" data-cat="query-offline" data-search="url sync search params query string hx-url-sync router">
+          <td class="py-4 px-4">
+            <div class="font-bold text-sm text-foreground">10. URL Search Parameter Synchronization</div>
+            <span class="inline-block mt-1 px-2 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200 text-[10px] font-mono">hx-url-sync="q,tab,page"</span>
+          </td>
+          <td class="py-4 px-4 space-y-2">
+            <p>Single declarative attribute <code class="font-mono">hx-url-sync="q,tab"</code> hydrates initial reactive state from <code class="font-mono">URLSearchParams</code> on boot and keeps <code class="font-mono">history.replaceState</code> + <code class="font-mono">popstate</code> bi-directionally synchronized—zero router config required.</p>
+            <code class="block rounded-lg border border-emerald-200/80 bg-emerald-50/40 px-2.5 py-2 text-[11px] font-mono text-emerald-950">&lt;div hx-state='{ "q": "", "tab": "all" }' hx-url-sync="q,tab"&gt;...&lt;/div&gt;</code>
+          </td>
+          <td class="py-4 px-4 space-y-2 text-muted-foreground">
+            <p>TanStack Router provides strong TypeScript search param schemas (<code class="font-mono">validateSearch</code> + <code class="font-mono">Route.useSearch()</code> — genuine TS strength), but requires defining file-based client route trees, Vinxi/Vite route-gen plugins, and <code class="font-mono">navigate({ search })</code> hooks.</p>
+          </td>
+          <td class="py-4 px-4">
+            <span class="inline-block px-2 py-0.5 rounded-full border bg-sky-50 text-sky-700 border-sky-200 text-[10px] font-bold mb-1">1-Attribute Sync</span>
+            <p class="text-muted-foreground">No client router bundler plugin needed; instant deep-linked HTML state.</p>
+          </td>
+        </tr>
+
+        <!-- 11. Zero-Eval Strict CSP Security & .mx Contracts -->
+        <tr class="hs-ts-row align-top hover:bg-muted/30" data-cat="runtime" data-search="csp zero eval ast parser mx script state schema contract">
+          <td class="py-4 px-4">
+            <div class="font-bold text-sm text-foreground">11. Strict CSP (Zero-Eval AST) &amp; <code class="font-mono">.mx</code> State Hydration</div>
+            <span class="inline-block mt-1 px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-mono">safeEvaluate() + schema.mx</span>
+          </td>
+          <td class="py-4 px-4 space-y-2">
+            <p>Zero calls to <code class="font-mono">eval()</code> or <code class="font-mono">new Function()</code> anywhere across all 13 engines. Expressions evaluate in an internal recursive-descent AST engine (<code class="font-mono">safeEvaluate</code>), and inline <code class="font-mono">&lt;script type="text/mx" hx-state&gt;</code> supports token-dense <code class="font-mono">.mx</code> tables cleanly.</p>
+            <code class="block rounded-lg border border-emerald-200/80 bg-emerald-50/40 px-2.5 py-2 text-[11px] font-mono text-emerald-950">&lt;script type="text/mx" hx-state&gt;\ncount: 0\n| Filter | required \| trim |\n&lt;/script&gt;</code>
+          </td>
+          <td class="py-4 px-4 space-y-2 text-muted-foreground">
+            <p>Relies on compiled JS bundles and serializes SSR hydration payloads inside inline <code class="font-mono">&lt;script&gt;</code> state scripts requiring nonces/strict build hashes, while any dynamic third-party React library inside <code class="font-mono">node_modules</code> can break strict banking/hospital CSP headers.</p>
+          </td>
+          <td class="py-4 px-4">
+            <span class="inline-block px-2 py-0.5 rounded-full border bg-emerald-50 text-emerald-700 border-emerald-200 text-[10px] font-bold mb-1">Bank &amp; Clinical CSP</span>
+            <p class="text-muted-foreground">Runtime AST safety + compact <code class="font-mono">.mx</code> contracts out of the box.</p>
+          </td>
+        </tr>
+
+        <!-- 12. Real-Time SSE & Multi-Tab Mesh -->
+        <tr class="hs-ts-row align-top hover:bg-muted/30" data-cat="runtime" data-search="realtime sse broadcastchannel mesh hy-hook streaming">
+          <td class="py-4 px-4">
+            <div class="font-bold text-sm text-foreground">12. Real-Time Streaming &amp; Multi-Tab Broadcast Mesh</div>
+            <span class="inline-block mt-1 px-2 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200 text-[10px] font-mono">hy-hook + hyperstack.Channel</span>
+          </td>
+          <td class="py-4 px-4 space-y-2">
+            <p><code class="font-mono">hy-hook</code> streams SSE HTML fragments &amp; sparse deltas directly into targets and synchronizes state across tabs using <code class="font-mono">BroadcastChannel</code>, backed by zero-boilerplate Go channels (<code class="font-mono">app.GetChannel().Broadcast()</code>).</p>
+            <code class="block rounded-lg border border-emerald-200/80 bg-emerald-50/40 px-2.5 py-2 text-[11px] font-mono text-emerald-950">&lt;div hy-hook="/api/live" hy-action="merge" hy-channel="ward"&gt;&lt;/div&gt;</code>
+          </td>
+          <td class="py-4 px-4 space-y-2 text-muted-foreground">
+            <div class="rounded-lg border border-rose-200 bg-rose-50/50 px-2.5 py-2 text-rose-900 font-medium">❌ <strong>Manual <code class="font-mono">useEffect</code> + Query patching workaround.</strong></div>
+            <p>Must manage <code class="font-mono">EventSource</code> lifecycle inside hooks, deserialize JSON events into <code class="font-mono">queryClient.setQueryData()</code>, and write custom cross-tab sync listeners.</p>
+          </td>
+          <td class="py-4 px-4">
+            <span class="inline-block px-2 py-0.5 rounded-full border bg-emerald-50 text-emerald-700 border-emerald-200 text-[10px] font-bold mb-1">Zero Subscription Leaks</span>
+            <p class="text-muted-foreground">Declarative DOM attribute manages connection lifecycle automatically.</p>
+          </td>
+        </tr>
+
+        <!-- 13. Predefined Go Hybrid Stack + Polyglot Freedom -->
+        <tr class="hs-ts-row align-top hover:bg-muted/30" data-cat="runtime" data-search="golang go embed single binary python php rust dotnet csrf rbac middleware">
+          <td class="py-4 px-4">
+            <div class="font-bold text-sm text-foreground">13. Polyglot Backend + Single-Binary Go <code class="font-mono">//go:embed</code></div>
+            <span class="inline-block mt-1 px-2 py-0.5 rounded bg-cyan-50 text-cyan-800 border border-cyan-200 text-[10px] font-mono">p50 = 0.73 ms / 0 Disk Files</span>
+          </td>
+          <td class="py-4 px-4 space-y-2">
+            <p>Integrated <code class="font-mono">go/hyperstack</code> backend ships router, CSRF cookie validation, RBAC <code class="font-mono">HX-User-Roles</code> sync, <code class="font-mono">Idempotency-Key</code> replay deduplication, <code class="font-mono">&lt;hx-partial&gt;</code> helpers, and <code class="font-mono">//go:embed</code> static compilation into one standalone executable (verified <strong>p50 = 0.73 ms</strong> in an empty temp folder)—while remaining 100% bypassable by Python, PHP, Rust, or .NET.</p>
+          </td>
+          <td class="py-4 px-4 space-y-2 text-muted-foreground">
+            <p>TanStack Start binds tightly to JavaScript SSR toolchains (Vinxi / Nitro / Node / Vite) and <code class="font-mono">createServerFn</code> RPC serialization. Non-JS backends (Go, Python, .NET, Rust) must run separately behind a Node SSR reverse-proxy layer.</p>
+          </td>
+          <td class="py-4 px-4">
+            <span class="inline-block px-2 py-0.5 rounded-full border bg-emerald-50 text-emerald-700 border-emerald-200 text-[10px] font-bold mb-1">Single Binary / Any Language</span>
+            <p class="text-muted-foreground">Eliminates Node SSR servers altogether; works natively with any HTTP backend.</p>
+          </td>
+        </tr>
+
+        <!-- 14. RBAC & Spring Motion / 2D Accessibility -->
+        <tr class="hs-ts-row align-top hover:bg-muted/30" data-cat="components" data-search="rbac roles permissions a11y accessibility focus trap roving spring animation flip">
+          <td class="py-4 px-4">
+            <div class="font-bold text-sm text-foreground">14. Declarative RBAC Gates, FLIP Physics &amp; 2D A11y</div>
+            <span class="inline-block mt-1 px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-mono">HxBolt + HxVibe + HxA11y</span>
+          </td>
+          <td class="py-4 px-4 space-y-2">
+            <p>Response headers (<code class="font-mono">HX-Auth-Roles</code> / <code class="font-mono">HX-Auth-Permissions</code>) automatically drive <code class="font-mono">hx-role</code> &amp; <code class="font-mono">hx-can</code> directives; <code class="font-mono">hx-vibe-flip</code> drives damped-spring animations (<code class="font-mono">5.87 KiB gzip</code>); <code class="font-mono">hx-trap-focus</code> &amp; <code class="font-mono">hx-matrix-nav</code> add WAI-ARIA dialog traps &amp; Shift+Arrow grid navigation (<code class="font-mono">2.35 KiB gzip</code>).</p>
+          </td>
+          <td class="py-4 px-4 space-y-2 text-muted-foreground">
+            <p>Requires separate RBAC context providers, CASL/custom permission wrappers per JSX node, <code class="font-mono">framer-motion</code> for layout physics, Radix focus-scope packages, and custom keyboard navigation hooks across table cells.</p>
+          </td>
+          <td class="py-4 px-4">
+            <span class="inline-block px-2 py-0.5 rounded-full border bg-emerald-50 text-emerald-700 border-emerald-200 text-[10px] font-bold mb-1">Complete Native DX</span>
+            <p class="text-muted-foreground">Security gating, accessibility &amp; motion ship cohesively under 10 KiB.</p>
+          </td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Why hyperstackhtmx is Preferred by AI -->
+  <section class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 sm:p-8 space-y-6">
+    <div class="space-y-2">
+      <div class="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-mono font-bold text-indigo-700">
+        AI-FIRST ENGINEERING CONCLUSION
+      </div>
+      <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
+        Why <span class="text-emerald-700">hyperstackhtmx</span> is Preferred by AI Over TanStack
+      </h2>
+      <p class="text-sm text-muted-foreground max-w-4xl leading-relaxed">
+        An autonomous coding agent is only as reliable as the architecture it edits. TanStack splits one screen across client routers, query caches, VDOM hooks, third-party UI kits, and build pipelines. Hyperstack collapses that surface into deterministic HTML, <code class="font-mono">.mx</code> schemas, and direct backend partials.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <!-- 1. Straightforward vs Always Needs a Workaround -->
+      <div class="rounded-xl border border-border bg-white p-6 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-mono font-bold">01 · Straightforward</span>
+          <span class="text-xs font-mono text-rose-700">vs Workarounds</span>
+        </div>
+        <h3 class="text-lg font-bold text-foreground">Direct Mental Model — Zero Workaround Chains</h3>
+        <p class="text-xs text-muted-foreground leading-relaxed">
+          In TanStack, real-world features immediately force workarounds: chaining <code class="font-mono">QueryClientProvider</code> + <code class="font-mono">dehydrate()</code> for SSR, wiring custom <code class="font-mono">idb-keyval</code> persisters for offline reloads, pairing <code class="font-mono">@tanstack/react-virtual</code> with <code class="font-mono">@tanstack/react-table</code>, and bolting on external Shadcn/Zod/Framer packages.
+        </p>
+        <p class="text-xs text-foreground font-medium leading-relaxed">
+          In <strong>hyperstackhtmx</strong>, an AI writes <code class="font-mono">hx-get</code> + <code class="font-mono">hx-cache</code> + <code class="font-mono">hx-offline</code> + <code class="font-mono">hx-grid</code> straight onto standard HTML and returns fragments from Go, Python, or Rust—zero bundler config or impedance mismatch.
+        </p>
+      </div>
+
+      <!-- 2. Built for AI vs Built to Fix a Gap -->
+      <div class="rounded-xl border border-border bg-white p-6 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-800 border border-indigo-200 text-xs font-mono font-bold">02 · Built for AI</span>
+          <span class="text-xs font-mono text-rose-700">vs Patchwork Stack</span>
+        </div>
+        <h3 class="text-lg font-bold text-foreground">Designed for Agents — Not Retrofitted on React</h3>
+        <p class="text-xs text-muted-foreground leading-relaxed">
+          TanStack grew organically as separate React helper packages patching client routing, JSON fetching, tables, and SSR compilation gaps. AI models frequently hallucinate stale hooks, client/server serialization splits, queryKey mismatches, and external package version skew.
+        </p>
+        <p class="text-xs text-foreground font-medium leading-relaxed">
+          <strong>hyperstackhtmx</strong> was engineered from day one around compact machine contracts (<code class="font-mono">schema/hyperstack.mx</code> + <code class="font-mono">llms.txt</code>): zero client <code class="font-mono">.ts/.tsx</code> files, strict prohibition of external UI kits (173 built-in components), and concise declarative HTML that fits cleanly inside small context windows.
+        </p>
+      </div>
+
+      <!-- 3. Easy Diagnostics vs Escaping Hallucinations -->
+      <div class="rounded-xl border border-border bg-white p-6 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="px-2.5 py-1 rounded-md bg-sky-50 text-sky-800 border border-sky-200 text-xs font-mono font-bold">03 · Easy Diagnostics</span>
+          <span class="text-xs font-mono text-rose-700">Can't Hide Bugs</span>
+        </div>
+        <h3 class="text-lg font-bold text-foreground">Can't Escape Hallucinations by Design</h3>
+        <p class="text-xs text-muted-foreground leading-relaxed">
+          When an AI hallucinates in a React/TanStack codebase, subtle stale closures, missing query invalidations, or hydration mismatches hide until users click specific UI states behind opaque compiled JS traces.
+        </p>
+        <p class="text-xs text-foreground font-medium leading-relaxed">
+          <strong>hyperstackhtmx</strong> traps AI mistakes immediately: <code class="font-mono">bun run check:contracts</code> rejects undeclared <code class="font-mono">hx-*</code>/<code class="font-mono">hy-*</code> attributes and <code class="font-mono">.mx</code> rows statically before build, while runtime Levenshtein typo guards (<code class="font-mono">HYPERSTACK-BOLT-005</code>: <em>"Did you mean...?"</em>) and <code class="font-mono">@diag</code> SARIF telemetry pinpoint exact DOM culprits (<code class="font-mono">Ctrl+Shift+H</code>).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      var activeCat = "all";
+      var searchEl = document.getElementById("hs-ts-search");
+      var countEl = document.getElementById("hs-ts-count");
+      var btns = Array.prototype.slice.call(document.querySelectorAll(".hs-ts-btn"));
+      var rows = Array.prototype.slice.call(document.querySelectorAll(".hs-ts-row"));
+
+      function applyFilter() {
+        var q = (searchEl && searchEl.value ? searchEl.value : "").toLowerCase().trim();
+        var shown = 0;
+        for (var i = 0; i < rows.length; i++) {
+          var r = rows[i];
+          var catOk = activeCat === "all" || r.getAttribute("data-cat") === activeCat;
+          var txtOk = !q || (r.getAttribute("data-search") || "").indexOf(q) !== -1;
+          var show = catOk && txtOk;
+          r.style.display = show ? "" : "none";
+          if (show) shown++;
+        }
+        if (countEl) countEl.textContent = String(shown);
+      }
+
+      btns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeCat = btn.getAttribute("data-ts-cat") || "all";
+          btns.forEach(function (b) {
+            var isAct = b === btn;
+            b.className = "hs-ts-btn px-3 py-1.5 rounded-lg cursor-pointer " +
+              (isAct ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:text-foreground");
+          });
+          applyFilter();
+        });
+      });
+
+      if (searchEl) searchEl.addEventListener("input", applyFilter);
+    })();
+  </script>
+</div>

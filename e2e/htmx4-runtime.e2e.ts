@@ -256,6 +256,12 @@ tab: overview
           });
         }
 
+        if (url.pathname === "/docs/vs-tanstack" || url.pathname === "/docs/vs-tanstack/") {
+          const vsTs = path.join(process.cwd(), "dist", "docs", "vs-tanstack", "index.html");
+          if (existsSync(vsTs)) {
+            return new Response(Bun.file(vsTs), { headers: { "Content-Type": "text/html; charset=utf-8" } });
+          }
+        }
         if (url.pathname === "/docs/components" || url.pathname === "/docs/components/") {
           const overview = path.join(process.cwd(), "dist", "docs", "components", "index.html");
           if (existsSync(overview)) {
@@ -521,6 +527,39 @@ tab: overview
       expect(summary.blockCount).toBe(10);
       expect(summary.goCount).toBe(57);
       expect(summary.dicomCount).toBeGreaterThanOrEqual(1);
+    } finally {
+      cdp.close();
+    }
+  });
+
+  test("10. /docs/vs-tanstack/ renders 14 capabilities comparison rows, filters, and AI verdict", async () => {
+    const cdp = await newSession();
+    try {
+      await cdp.goto(`${baseUrl}/docs/vs-tanstack/`);
+      await cdp.waitFor(() => document.querySelectorAll(".hs-ts-row").length === 14);
+      const summary = await cdp.eval(() => {
+        const headers = Array.from(document.querySelectorAll("thead th")).map(th => th.textContent?.trim());
+        const total = document.querySelectorAll(".hs-ts-row").length;
+        (document.querySelector('[data-ts-cat="scale"]') as HTMLElement).click();
+        const scaleCount = Array.from(document.querySelectorAll(".hs-ts-row")).filter(r => (r as HTMLElement).style.display !== "none").length;
+        (document.querySelector('[data-ts-cat="all"]') as HTMLElement).click();
+        const search = document.getElementById("hs-ts-search") as HTMLInputElement;
+        search.value = "indexeddb";
+        search.dispatchEvent(new Event("input"));
+        const idbCount = Array.from(document.querySelectorAll(".hs-ts-row")).filter(r => (r as HTMLElement).style.display !== "none").length;
+        const hasAiSection = document.body.textContent?.includes("Preferred by AI Over TanStack") || false;
+        return { headers, total, scaleCount, idbCount, hasAiSection };
+      });
+      expect(summary.headers).toEqual([
+        "Capability",
+        "hyperstackhtmx (Native Mechanism & Explanation)",
+        "TanStack (Required Packages & Workarounds)",
+        "Verdict",
+      ]);
+      expect(summary.total).toBe(14);
+      expect(summary.scaleCount).toBe(4);
+      expect(summary.idbCount).toBe(1);
+      expect(summary.hasAiSection).toBe(true);
     } finally {
       cdp.close();
     }

@@ -50,7 +50,9 @@ function formatName(slug: string): string {
 
 function buildSidebar(active: string): string {
   const isOverview = active === "__overview__";
-  let html = `<div class="mb-4"><a href="/docs/components/" class="block rounded-md px-3 py-1.5 text-sm ${isOverview ? 'bg-accent font-semibold text-accent-foreground' : 'text-foreground font-medium hover:bg-accent/50'} transition-colors">Overview &amp; Benchmark</a></div>`;
+  const isVsTanstack = active === "__vs_tanstack__";
+  let html = `<div class="mb-4 space-y-1"><a href="/docs/components/" class="block rounded-md px-3 py-1.5 text-sm ${isOverview ? 'bg-accent font-semibold text-accent-foreground' : 'text-foreground font-medium hover:bg-accent/50'} transition-colors">Overview &amp; Benchmark (vs Shadcn)</a>`;
+  html += `<a href="/docs/vs-tanstack/" class="block rounded-md px-3 py-1.5 text-sm ${isVsTanstack ? 'bg-accent font-semibold text-accent-foreground' : 'text-foreground font-medium hover:bg-accent/50'} transition-colors">Capabilities: vs TanStack</a></div>`;
   html += `<div class="mb-6"><h4 class="mb-2 px-3 text-sm font-semibold tracking-tight">Getting Started</h4><div class="space-y-1">`;
   html += GETTING_STARTED.map(c => {
     const isActive = c === active;
@@ -76,9 +78,17 @@ function escapeHtml(str: string): string {
 
 function buildComponentPage(slug: string): string {
   const isOverview = slug === "__overview__";
-  const name = isOverview ? "Components Overview & Benchmark" : formatName(slug);
+  const isVsTanstack = slug === "__vs_tanstack__";
+  const isWide = isOverview || isVsTanstack;
+  const name = isVsTanstack
+    ? "hyperstackhtmx vs TanStack Capabilities"
+    : isOverview
+    ? "Components Overview & Benchmark"
+    : formatName(slug);
   const sidebar = buildSidebar(slug);
-  const filePath = isOverview
+  const filePath = isVsTanstack
+    ? path.join(__dirname, "..", "views", "vs-tanstack.html")
+    : isOverview
     ? path.join(__dirname, "..", "views", "components-overview.html")
     : slug === "metatext"
     ? path.join(__dirname, "..", "views", "components", "text.html")
@@ -130,8 +140,8 @@ function buildComponentPage(slug: string): string {
         </div>
         <a href="https://github.com/hyperlibs/hyperstack" target="_blank" class="text-xs text-muted-foreground hover:text-foreground">GitHub ↗</a>
       </header>
-      <div class="flex-1 p-6 sm:p-8 ${isOverview ? 'max-w-7xl' : 'max-w-5xl'} mx-auto w-full space-y-8">
-        ${isOverview || GETTING_STARTED.includes(slug) || slug === "text" || slug === "metatext" || slug === "metagrid" || slug === "hx-component" ? `
+      <div class="flex-1 p-6 sm:p-8 ${isWide ? 'max-w-7xl' : 'max-w-5xl'} mx-auto w-full space-y-8">
+        ${isWide || GETTING_STARTED.includes(slug) || slug === "text" || slug === "metatext" || slug === "metagrid" || slug === "hx-component" ? `
           ${sourceHtml}
         ` : `
         <div class="space-y-2">
@@ -205,7 +215,8 @@ const benchmarksHtml = fs.readFileSync(path.join(__dirname, "..", "views", "benc
 writePage("benchmarks/index.html", benchmarksHtml);
 writePage("docs/benchmarks/index.html", benchmarksHtml);
 
-// 4. Docs Component Pages
+// 4. Docs Component & Comparison Pages
+writePage("docs/vs-tanstack/index.html", buildComponentPage("__vs_tanstack__"));
 writePage("docs/components/index.html", buildComponentPage("__overview__"));
 [...GETTING_STARTED, ...COMPONENTS, ...META_COMPONENTS].forEach(slug => {
   const pageHtml = buildComponentPage(slug);
