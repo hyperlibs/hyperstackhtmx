@@ -50,7 +50,7 @@ func (s *Session) HasPermission(perms ...string) bool {
 	return false
 }
 
-// WithSession attaches s to the request context and writes HX-User-Roles / HX-User-Permissions headers.
+// WithSession attaches s to the request context and writes HX-User-* and HX-Auth-* sync headers.
 func (c *Context) WithSession(s *Session) {
 	if s == nil {
 		return
@@ -58,10 +58,14 @@ func (c *Context) WithSession(s *Session) {
 	ctx := context.WithValue(c.Request.Context(), sessionCtxKey{}, s)
 	c.Request = c.Request.WithContext(ctx)
 	if len(s.Roles) > 0 {
-		c.Response.Header().Set("HX-User-Roles", strings.Join(s.Roles, ","))
+		joined := strings.Join(s.Roles, ",")
+		c.Response.Header().Set("HX-User-Roles", joined)
+		c.Response.Header().Set("HX-Auth-Roles", joined)
 	}
 	if len(s.Permissions) > 0 {
-		c.Response.Header().Set("HX-User-Permissions", strings.Join(s.Permissions, ","))
+		joined := strings.Join(s.Permissions, ",")
+		c.Response.Header().Set("HX-User-Permissions", joined)
+		c.Response.Header().Set("HX-Auth-Permissions", joined)
 	}
 }
 

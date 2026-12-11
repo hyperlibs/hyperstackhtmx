@@ -26,3 +26,5 @@ export { splitMxTableRow, escapeMxCell, formatMxTableRow, isMxSeparatorRow, pars
 export type { MxPinCoords, MxTableData } from './mx-table';
 export { HyHook, HyperHookEngine, HyperPlane, HyperFlag, HyperFrameCodec } from './hy-hook';
 export type { HyperFrame, HySwapStrategy, HyHookEvent, HySubscription, HyHookDiagnostics } from './hy-hook';
+export { HxUsers, UsersEngine, parseUsersFx, classifyClientBrowser, redactEventProps } from './hx-users';
+export type { UsersFxConfig, UserRuntimeContext, TrackedUserEvent } from './hx-users';

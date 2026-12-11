@@ -1009,6 +1009,24 @@
           "description": "Streaming token receiver binding for LLM/SSE output",
           "type": "string",
           "example": "hy-ai-stream=\"#ai-out\""
+        },
+        "hx-users": {
+          "engine": "users",
+          "description": "Declares inline .fx policy or enables hx-users identity/telemetry runtime",
+          "type": "string",
+          "example": "hx-users=\"track: views, clicks\""
+        },
+        "hx-users-src": {
+          "engine": "users",
+          "description": "External .fx policy URL loaded by hx-users runtime",
+          "type": "string",
+          "example": "hx-users-src=\"/hx-users.fx\""
+        },
+        "hx-track": {
+          "engine": "users",
+          "description": "Declarative analytics event name recorded on element interaction",
+          "type": "string",
+          "example": "hx-track=\"cta_signup\""
         }
       }
     },
@@ -1034,6 +1052,7 @@
       "hx-marquee",
       "hx-number-ticker",
       "hx-partial",
+      "hx-users",
       "meta-grid"
     ],
     "scopeVariables": {},

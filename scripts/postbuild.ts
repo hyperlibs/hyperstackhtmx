@@ -1,4 +1,8 @@
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+
+if (existsSync('src/hx-users.fx')) {
+  copyFileSync('src/hx-users.fx', 'public/hx-users.fx');
+}
 
 for (const dir of ['public', 'dist']) {
   try {

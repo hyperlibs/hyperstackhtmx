@@ -7,7 +7,7 @@
   json_interop: schema/hyperstack.json (generated projection only)
 
 @type AttrKind = boolean* | string | integer | expression | json_or_mx
-@type EngineOwner = htmx4* | bolt | flash | form | vibe | a11y | virtual | grid | offline | calc | sim | canvas | devtools | appz | hy-hook | mfx
+@type EngineOwner = htmx4* | bolt | flash | form | vibe | a11y | virtual | grid | offline | calc | sim | canvas | devtools | appz | hy-hook | mfx | users
 
 @model DirectiveSpec
   name: string
@@ -208,6 +208,9 @@
 | hy-channel | hy-hook | string | Cross-tab BroadcastChannel mesh room identifier | hy-channel="room-1" |
 | hy-trigger | hy-hook | string | Event filter triggering outbound/inbound hy-hook | hy-trigger="hx-stream:patch" |
 | hy-ai-stream | hy-hook | string | Streaming token receiver binding for LLM/SSE output | hy-ai-stream="#ai-out" |
+| hx-users | users | string | Declares inline .fx policy or enables hx-users identity/telemetry runtime | hx-users="track: views, clicks" |
+| hx-users-src | users | string | External .fx policy URL loaded by hx-users runtime | hx-users-src="/hx-users.fx" |
+| hx-track | users | string | Declarative analytics event name recorded on element interaction | hx-track="cta_signup" |
 
 ## Standard Hyperstack & Appz Custom Elements | @model ElementSpec
 | tag | engine | description |
@@ -233,6 +236,7 @@
 | hx-marquee | vibe | Continuous smooth marquee scroller container |
 | hx-number-ticker | vibe | Rolling animated numeric telemetry counter |
 | meta-grid | grid | High-density ERP/spreadsheet declarative MetaGrid custom element |
+| hx-users | users | Declarative user-context, visitor badge, and consent control container |
 
 ## Scope Variables & Error Catalog | @model ErrorSpec
 | code | severity | message |

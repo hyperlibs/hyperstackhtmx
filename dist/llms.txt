@@ -30,6 +30,7 @@
 | **Appz** | `appz.js` | 7.53KB | Mobile & spatial OS shell: `<app-shellui>`, `<app-bar>`, `<app-seg>`, `<app-layer level="0..9">`, `<app-navbar>`, bottom sheets, joystick HUD, haptics, coroutine channels (`AppzChan`). |
 
 > **Streaming Extension:** `hy-hook.js` (`src/hy-hook.ts`) adds declarative hypermedia webhooks over SSE + `BroadcastChannel` mesh with zero-copy binary framing (`hy-hook`, `hy-action`, `hy-filter`, `hy-target`).
+> **User Identity, Telemetry & Go Fullstack Primitives:** `hx-users.js` (`src/hx-users.ts` + declarative `src/hx-users.fx` policy) bridges Go's built-in `/auth/*` signed sessions (`app.MountAuth`), scoped route groups (`app.Group`, `RequireAuth`, `c.Page`), UA/Client-Hint classification, HMAC sticky-node cookies (`__hs_node`), and offline-queued `sendBeacon` analytics (`hx-users`, `hx-users-src`, `hx-track`) into `HxBolt.authState`.
 
 ---
 

@@ -21,10 +21,17 @@ type HandlerFunc func(c *Context) error
 // Middleware wraps a HandlerFunc cleanly.
 type Middleware func(next HandlerFunc) HandlerFunc
 
+// RouteSpec describes a registered route entry for manifest inspection and prefetching.
+type RouteSpec struct {
+	Method  string `json:"method"`
+	Pattern string `json:"pattern"`
+}
+
 // App represents the lightweight Hyperstack Go web application.
 type App struct {
 	mux         *http.ServeMux
 	routes      map[string]map[string]HandlerFunc
+	routeList   []RouteSpec
 	channels    map[string]*Channel
 	middlewares []Middleware
 	mu          sync.RWMutex
@@ -102,6 +109,9 @@ func (a *App) register(method, pattern string, handler HandlerFunc) {
 			}
 			http.Error(w, "Method Not Allowed", http.StatusMethodNotAllowed)
 		})
+	}
+	if _, existed := a.routes[norm][method]; !existed {
+		a.routeList = append(a.routeList, RouteSpec{Method: method, Pattern: norm})
 	}
 	a.routes[norm][method] = handler
 }
