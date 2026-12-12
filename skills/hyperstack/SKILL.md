@@ -1,7 +1,7 @@
 ---
 name: hyperstack
 description: "Author, inspect, validate, and debug high-performance reactive web applications using Hyperstack — the hyperreactive lean framework for human and AI agentic developers."
-version: 1.0.0
+version: 1.2.0
 author: "Hyperlibs Engineering"
 license: "MIT"
 tags:
@@ -25,8 +25,8 @@ Hyperstack is a hyperreactive, hypermedia-first web application framework engine
 1. **Hypermedia Source of Truth**: The server handles data persistence, routing, and major mutations via standard HTTP (GET, POST, PUT, DELETE, PATCH) on modern htmx 4.
 2. **Deterministic Declarative Grammar**: Local client state and reactivity are declared directly on DOM nodes via `hx-*` attributes.
 3. **Zero Virtual DOM & Zero Build**: HTML is parsed natively by the browser engine. No JSX compilation or bundlers required.
-4. **Out-of-the-Box Zero-`eval` Strict CSP**: 18-stage AST recursive descent parser runs by default as primary engine (handling ternaries, array closures `.reduce()`, balanced template literals, and `|>` pipeline chaining) without dynamic `new Function()`.
-5. **Universal Diagnostic Protocol (`@diag`)**: Standardized error taxonomy (`HYPERSTACK-BOLT-xxx` ... `HYPERSTACK-SPATIAL-xxx`) with Levenshtein autocorrect and `htmx:diag` DOM events.
+4. **Out-of-the-Box Zero-`eval` Strict CSP**: Internal recursive-descent AST evaluators (`htmx-bolt.js` + `htmx-calc.js`) handle expressions, ternaries, `.reduce()`, and Excel formulas with zero dynamic `eval()` or `new Function()` across every shipped runtime file.
+5. **Universal Diagnostic Protocol (`@diag`) & Schema Contracts**: Standardized error taxonomy (`HYPERSTACK-BOLT-xxx` ... `HYPERSTACK-SPATIAL-xxx`) with Levenshtein autocorrect, `htmx:diag` DOM events, and build-time `bun run check:contracts` validation against `schema/hyperstack.mx`.
 
 ---
 
@@ -71,14 +71,16 @@ Available inside all `hx-action` and `hx-effect` scopes:
 | `hx-flash-sort="field:asc\|desc"` | Fast in-memory columnar sorting. |
 | `hx-flash-limit="50"` | Limits rendered results for optimal DOM performance. |
 
-### 2.4 Sparse Matrix & Realtime Streaming (`htmx-calc.js`)
+### 2.4 Sparse Matrix & Realtime Streaming (`htmx-bolt.js` / `htmx-calc.js` / `hy-hook.js`)
 
 | Directive | Purpose |
 | :--- | :--- |
-| `hx-matrix="name"` | Instantiates $O(1)$ coordinate-keyed sparse matrix. |
-| `hx-cell="row,col"` | Subscribes cell directly to matrix updates. |
-| `hx-stream-batch="60"` | Batches high-frequency WebSocket/SSE micro-deltas at 60 FPS via `requestAnimationFrame`. |
-| `hx-calc="formula"` | Reactive spreadsheet calculation graph with topological DAG sort. |
+| `hx-matrix="name"` | Instantiates $O(1)$ coordinate-keyed sparse matrix (`htmx-bolt.js`). |
+| `hx-cell="row,col"` | Subscribes cell directly to matrix updates (`htmx-bolt.js`). |
+| `hx-stream-batch="60"` | Batches high-frequency SSE micro-deltas at 60 FPS via `requestAnimationFrame` (`htmx-bolt.js`). |
+| `hx-calc="formula"` | Reactive spreadsheet calculation graph with topological DAG sort (`htmx-calc.js`). |
+| `hy-hook`, `hy-topic`, `hy-swap` | Declarative SSE + `BroadcastChannel` cross-tab DOM updates (`hy-hook.js`). |
+| `hx-users`, `hx-users-src`, `hx-track` | User identity state sync, UA classification, & beacon tracking (`hx-users.js` + `hx-users.fx`). |
 
 ### 2.5 Physics, FLIP & Motion (`htmx-vibe.js`)
 
@@ -213,8 +215,9 @@ When generating code for Hyperstack:
 
 ## 6. Official Resources & Specifications
 
-- **Live Documentation & Demo Hub**: [https://hyperstack.cgb.workers.dev/](https://hyperstack.cgb.workers.dev/)
-- **Interactive Component Gallery**: [https://hyperstack.cgb.workers.dev/demo/](https://hyperstack.cgb.workers.dev/demo/)
+- **Live Documentation & Demo Hub**: [https://www.hyperstackhtmx.org/](https://www.hyperstackhtmx.org/)
+- **Interactive Component Gallery**: [https://www.hyperstackhtmx.org/demo/](https://www.hyperstackhtmx.org/demo/)
 - **GitHub Repository**: [https://github.com/hyperlibs/hyperstack](https://github.com/hyperlibs/hyperstack)
-- **Attribute Schema**: `/schema/hyperstack.json`
+- **Attribute Schema**: `/schema/hyperstack.mx` (synced JSON: `/schema/hyperstack.json`)
+- **Benchmarks & Parity Status**: `/docs/BENCHMARKS.md` & `/docs/IMPLEMENTATION_STATUS.md`
 - **Security Policy**: `/docs/SECURITY.md`

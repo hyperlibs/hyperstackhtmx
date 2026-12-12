@@ -202,12 +202,14 @@
 | hx-trap-focus | a11y | boolean | WAI-ARIA modal keyboard Tab focus trapping | hx-trap-focus |
 | hx-roving | a11y | boolean | Roving tabindex keyboard arrow navigation | hx-roving |
 | scaleui | a11y | string | Enables fluid preview viewport scale factor | scaleui="1" |
-| hy-hook | hy-hook | string | SSE + BroadcastChannel real-time hyperhook stream URL | hy-hook="/api/doc/stream" |
-| hy-target | hy-hook | string | Swap target for incoming hy-hook SSE messages | hy-target="#live-feed" |
-| hy-action | hy-hook | string | Mutation action (innerHTML, append, merge, patch) for hy-hook | hy-action="merge" |
-| hy-channel | hy-hook | string | Cross-tab BroadcastChannel mesh room identifier | hy-channel="room-1" |
-| hy-trigger | hy-hook | string | Event filter triggering outbound/inbound hy-hook | hy-trigger="hx-stream:patch" |
-| hy-ai-stream | hy-hook | string | Streaming token receiver binding for LLM/SSE output | hy-ai-stream="#ai-out" |
+| hy-hook | hy-hook | string | SSE + BroadcastChannel hyperhook channel/event binding (`channel:event`) | hy-hook="feed:patch" |
+| hy-topic | hy-hook | string | Topic name or pattern subscribed by hy-hook SSE/BroadcastChannel node | hy-topic="orders" |
+| hy-target | hy-hook | string | CSS selector swap target for incoming hy-hook SSE/BroadcastChannel messages | hy-target="#live-feed" |
+| hy-swap | hy-hook | string | Swap strategy (innerHTML, outerHTML, beforeend, afterbegin) for hy-hook | hy-swap="beforeend" |
+| hy-hook-listen | hy-hook | string | Emits/listens for named HyperHook events on target element | hy-hook-listen="orders:updated" |
+| hy-hook-emit | hy-hook | string | Emits a HyperHook event payload on element interaction | hy-hook-emit="orders:refresh" |
+| hy-speculate-key | hy-hook | string | Key identifier for Plane 3 speculative pre-materialization cache | hy-speculate-key="tab_analytics" |
+| hy-ai-stream | hy-hook | string | Target channel id for Plane 0 streaming token output | hy-ai-stream="101" |
 | hx-users | users | string | Declares inline .fx policy or enables hx-users identity/telemetry runtime | hx-users="track: views, clicks" |
 | hx-users-src | users | string | External .fx policy URL loaded by hx-users runtime | hx-users-src="/hx-users.fx" |
 | hx-track | users | string | Declarative analytics event name recorded on element interaction | hx-track="cta_signup" |

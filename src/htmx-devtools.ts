@@ -355,7 +355,7 @@ export class DiagnosticService {
         tool: {
           driver: {
             name: 'Hyperstack Diagnostics Service ($diag)',
-            version: '1.0.0',
+            version: '1.2.0',
             rules: this.events.map(e => ({
               id: e.code,
               shortDescription: { text: e.message },

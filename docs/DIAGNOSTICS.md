@@ -49,4 +49,4 @@
 The runtime supports exporting diagnostics in standard formats:
 1. **SARIF 2.1.0** (Static Analysis Results Interchange Format): Natively consumed by VS Code, GitHub Actions, and CI security scanners.
 2. **JSON Lines (JSONL)**: High-speed streaming format for autonomous AI agent repair loops.
-3. **ANSI Colored Terminal Output**: Instant developer ergonomics in CLI tools (`hx-diag`).
+3. **Contract & HUD Output**: Pre-runtime HTML/schema checks via `bun run check:contracts` plus live browser/server telemetry via `@diag` / `Hyperstack.devtools`.

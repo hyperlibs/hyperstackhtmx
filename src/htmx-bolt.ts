@@ -44,7 +44,7 @@ export const ERROR_CATALOG: Record<string, { title: string; fix: string }> = {
   },
   'HYPERSTACK-BOLT-006': {
     title: 'CSP EvalError blocked dynamic evaluation. Automatic fallback engaged.',
-    fix: 'Set Hyperstack.config.strictCSP = true to bypass new Function completely, or ensure expression matches safe parser grammar.'
+    fix: 'Ensure expression conforms to the deterministic zero-eval AST grammar in /schema/hyperstack.mx.'
   },
   'HYPERSTACK-AUTH-001': {
     title: 'Unauthorized role access attempt (RBAC enforcement blocked element).',
@@ -1667,42 +1667,16 @@ export function evaluateExpression(expr: string, context: any, extraScope: Recor
     ...extraScope
   };
 
-  // 1. Zero-eval Safe Parser is the PRIMARY execution engine out-of-the-box
+  // Zero-eval AST recursive-descent parser is the sole execution path (strict CSP Level 3 & Kitesurf safe)
   try {
-    const res = safeEvaluate(expr, ctx, fxScope);
-    if (res !== undefined || config.strictCSP) {
-      return res;
-    }
+    return safeEvaluate(expr, ctx, fxScope);
   } catch (safeErr: any) {
     if (config.strictCSP) {
       reportError('HYPERSTACK-BOLT-006', `Zero-eval evaluation error: ${safeErr.message}`, extraScope.$el);
-      return undefined;
+    } else if (config.debug) {
+      console.warn(`[htmx-bolt] Evaluation error in "${expr}":`, safeErr.message);
     }
-  }
-
-  // 2. Under strictCSP, new Function is strictly forbidden
-  if (config.strictCSP) {
-    return safeEvaluate(expr, ctx, fxScope);
-  }
-
-  // 3. Fallback to new Function only for unhandled dynamic edge cases
-  const scopeKeys = Object.keys(fxScope);
-  const scopeValues = Object.values(fxScope);
-  const trimmed = expr.trim();
-
-  try {
-    const fn = new Function(...scopeKeys, `with(this) { return (${trimmed}); }`);
-    return fn.apply(ctx, scopeValues);
-  } catch (e: any) {
-    try {
-      const fn = new Function(...scopeKeys, `with(this) { ${expr}; }`);
-      return fn.apply(ctx, scopeValues);
-    } catch (err: any) {
-      if (config.debug) {
-        console.warn(`[htmx-bolt] Evaluation fallback error in "${expr}":`, err.message);
-      }
-      return undefined;
-    }
+    return undefined;
   }
 }
 
@@ -1733,30 +1707,12 @@ export function executeAction(expr: string, context: any, extraScope: Record<str
     ...extraScope
   };
 
-  // 1. Zero-eval Action Runner is the PRIMARY execution engine out-of-the-box
   try {
     return safeExecuteAction(expr, ctx, fxScope);
   } catch (safeErr: any) {
-    if (config.strictCSP) {
-      reportError('HYPERSTACK-BOLT-006', `Zero-eval action error: ${safeErr.message}`, extraScope.$el);
-      return undefined;
-    }
-  }
-
-  // 2. Under strictCSP, new Function is strictly forbidden
-  if (config.strictCSP) {
-    return safeExecuteAction(expr, ctx, fxScope);
-  }
-
-  // 3. Fallback for unhandled dynamic script blocks
-  const scopeKeys = Object.keys(fxScope);
-  const scopeValues = Object.values(fxScope);
-
-  try {
-    const fn = new Function(...scopeKeys, `with(this) { ${expr}; }`);
-    return fn.apply(ctx, scopeValues);
-  } catch (err: any) {
-    reportError('HYPERSTACK-BOLT-004', `Action execution error in "${expr}": ${err.message}`, extraScope.$el);
+    const code = config.strictCSP ? 'HYPERSTACK-BOLT-006' : 'HYPERSTACK-BOLT-004';
+    reportError(code, `Zero-eval action error in "${expr}": ${safeErr.message}`, extraScope.$el);
+    return undefined;
   }
 }
 
@@ -3288,6 +3244,12 @@ export const HxBolt: HxBoltAPI = {
     }
     return authState;
   },
+  setRole(roleOrRoles: string | string[], perms?: string[]): void {
+    authState.roles = Array.isArray(roleOrRoles) ? Array.from(roleOrRoles) : [roleOrRoles];
+    if (perms !== undefined) {
+      authState.permissions = Array.from(perms);
+    }
+  },
   setRoles(roles: string[]): void {
     authState.roles = Array.from(roles);
   },
@@ -3405,7 +3367,7 @@ export const HxBolt: HxBoltAPI = {
 if (typeof window !== 'undefined') {
   (window as any).HxBolt = HxBolt;
   (window as any).__HYPERSTACK__ = {
-    version: '1.0.0',
+    version: '1.2.0',
     getStream(objid: string) { return streams.get(objid); },
     getHistory(objid: string) { return streams.get(objid)?.past || []; },
     undo(objid?: string, authorId?: string) { return executeGlobalUndo(objid, authorId); },

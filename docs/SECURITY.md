@@ -26,10 +26,10 @@ When running in high-security enterprise environments, activate strict CSP mode:
 Hyperstack.config.strictCSP = true;
 ```
 
-When `strictCSP` is active:
-1. `new Function()` and `eval()` are **completely bypassed**.
-2. All `hx-text`, `hx-show`, `hx-class`, `hx-style`, `hx-model`, and `hx-action` expressions are parsed deterministically by the built-in AST recursive-descent parser (`safeEvaluate` and `safeExecuteAction`).
-3. If `strictCSP` is not explicitly set, `HxBolt` attempts JIT evaluation and automatically catches CSP `EvalError` violations, falling back seamlessly to `safeEvaluate` with zero runtime crash.
+In Hyperstack's runtime:
+1. `new Function()` and `eval()` are **never used** anywhere across `htmx-bolt.js`, `htmx-calc.js`, `hy-hook.js`, `hx-users.js`, or any other compiled engine in `public/`.
+2. All `hx-text`, `hx-show`, `hx-class`, `hx-style`, `hx-model`, `hx-action`, and `hx-calc` formulas/expressions are parsed deterministically by internal recursive-descent AST evaluators (`evaluateExpression` / `executeAction` in `src/htmx-bolt.ts` and `evaluateFormulaAst` in `src/htmx-calc.ts`).
+3. This guarantees strict CSP compliance (`script-src 'self'`) out of the box without runtime JIT `EvalError` fallbacks.
 
 ### Recommended Production CSP Header
 

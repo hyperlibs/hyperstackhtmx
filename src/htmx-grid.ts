@@ -853,6 +853,10 @@ export class MetaGridController {
     this.applyPagination();
 
     const f = this.config.features || {};
+    if (f.formulaBar === false) {
+      const fmlWrap = this.q('[data-meta-formula]')?.closest('div');
+      if (fmlWrap) (fmlWrap as HTMLElement).style.display = 'none';
+    }
     if (!f.keyboard && !f.editable && !f.formulaBar) return;
 
     if (f.keyboard !== false) {
@@ -874,7 +878,7 @@ export class MetaGridController {
       if (td) {
         const pn = td.closest('[data-meta-pane]')?.getAttribute('data-meta-pane');
         this.activePane = pn === '2' ? 'detail' : (pn === '3' ? 'right' : 'master');
-        this.selectCell(td, pn === '2' || pn === '3');
+        this.selectCell(td, pn === '3' ? '3' : (pn === '2' ? '2' : '1'));
       }
     });
 
@@ -902,18 +906,24 @@ export class MetaGridController {
     return this.qa('tbody tr', this.q(sel) || this.root).filter((tr: any) => tr.style?.display !== 'none');
   }
 
-  private paneSel(dtl: boolean): string { return dtl ? '[data-meta-pane="2"]' : '[data-meta-pane="1"]'; }
+  private paneSel(pane: boolean | '1' | '2' | '3' = false): string {
+    if (pane === '3') return '[data-meta-pane="3"]';
+    if (pane === '2' || pane === true) return '[data-meta-pane="2"]';
+    return '[data-meta-pane="1"]';
+  }
   private cellVal(td: HTMLElement): string { return td.getAttribute('data-val') ?? td.textContent?.trim() ?? ''; }
 
-  private selectCell(td: HTMLElement, isDtl = false): void {
-    const sel = this.paneSel(isDtl), rows = this.getRows(sel), tr = td.closest('tr') as HTMLElement;
+  private selectCell(td: HTMLElement, target: boolean | '1' | '2' | '3' = false): void {
+    const isDtl = target === true || target === '2';
+    const paneArg: '1' | '2' | '3' = target === '3' ? '3' : (isDtl ? '2' : '1');
+    const sel = this.paneSel(paneArg), rows = this.getRows(sel), tr = td.closest('tr') as HTMLElement;
     const r = rows.indexOf(tr), c = tr ? this.qa('td[data-cell]', tr).indexOf(td) : -1;
     if (r < 0 || c < 0) return;
-    if (isDtl) this.detailCursor = { r, c }; else this.cursor = { r, c };
+    if (paneArg !== '1') this.detailCursor = { r, c }; else this.cursor = { r, c };
     this.syncFocus(sel, r, c);
     this.root.dispatchEvent(new CustomEvent('hx-grid:select', {
       bubbles: true,
-      detail: { pane: isDtl ? 'detail' : 'master', rowIdx: r, colIdx: c, rowId: tr.getAttribute('data-row-id'), field: td.getAttribute('data-field'), value: this.cellVal(td) }
+      detail: { pane: paneArg === '3' ? 'right' : (isDtl ? 'detail' : 'master'), rowIdx: r, colIdx: c, rowId: tr.getAttribute('data-row-id'), field: td.getAttribute('data-field'), value: this.cellVal(td) }
     }));
   }
 
@@ -928,8 +938,9 @@ export class MetaGridController {
   }
 
   private commitFormula(val: string): void {
-    const isDtl = this.activePane === 'detail', cur = isDtl ? this.detailCursor : this.cursor;
-    const tr = this.getRows(this.paneSel(isDtl))[cur.r], td = tr ? this.qa('td[data-cell]', tr)[cur.c] : null;
+    const paneArg: '1' | '2' | '3' = this.activePane === 'right' ? '3' : (this.activePane === 'detail' ? '2' : '1');
+    const cur = paneArg !== '1' ? this.detailCursor : this.cursor;
+    const tr = this.getRows(this.paneSel(paneArg))[cur.r], td = tr ? this.qa('td[data-cell]', tr)[cur.c] : null;
     if (!td || this.config.features?.editable === false) return;
     td.setAttribute('data-val', val);
     td.textContent = val;

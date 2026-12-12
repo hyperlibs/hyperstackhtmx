@@ -40,7 +40,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 `Hyperstack` v0.1.0 provides a complete, hyperreactive, node-free hypermedia platform designed for backend developers.
 
-### 🚀 10 Modular Core Micro-Engines (~48KB total)
+### 🚀 10 Modular Core Micro-Engines *(historical v0.1.0 baseline; expanded to 13 engines in `v1.1+`, tracked in `docs/BENCHMARKS.md`)*
 - **`HxBolt` (`htmx-bolt.js`)**: Signal-based reactive state proxy, microtask batching scheduler, typo guard, and 120 FPS high-frequency ticker.
 - **`HxBolt.matrix`**: Atomic 2D Sparse Matrix Signals with $O(1)$ cell indexing and subscriber callbacks.
 - **`HxFlash` (`htmx-flash.js`)**: In-memory zero-latency fuzzy search, multi-column filtering, and TypedArray columnar store (`createColumnStore`).

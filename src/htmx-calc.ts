@@ -12,6 +12,178 @@
 
 import type { ISparseMatrix, ICalcEngine } from './types';
 
+function evaluateFormulaAst(
+  expr: string,
+  cells: Record<string, any>,
+  fns: Record<string, Function>
+): any {
+  type Tok =
+    | { k: 'num'; v: number }
+    | { k: 'str'; v: string }
+    | { k: 'id'; v: string }
+    | { k: 'op'; v: string };
+
+  const toks: Tok[] = [];
+  let i = 0;
+  while (i < expr.length) {
+    const ch = expr[i];
+    if (/\s/.test(ch)) { i++; continue; }
+    if (ch === '"' || ch === "'") {
+      const q = ch;
+      let s = '';
+      i++;
+      while (i < expr.length && expr[i] !== q) {
+        if (expr[i] === '\\' && i + 1 < expr.length) { i++; }
+        s += expr[i++];
+      }
+      if (expr[i] === q) i++;
+      toks.push({ k: 'str', v: s });
+      continue;
+    }
+    if (/\d/.test(ch) || (ch === '.' && /\d/.test(expr[i + 1] || ''))) {
+      let n = '';
+      while (i < expr.length && /[\d.]/.test(expr[i])) n += expr[i++];
+      toks.push({ k: 'num', v: Number(n) });
+      continue;
+    }
+    if (/[A-Za-z_$]/.test(ch)) {
+      let id = '';
+      while (i < expr.length && /[A-Za-z0-9_$]/.test(expr[i])) id += expr[i++];
+      toks.push({ k: 'id', v: id });
+      continue;
+    }
+    const three = expr.slice(i, i + 3);
+    if (three === '===' || three === '!==') {
+      toks.push({ k: 'op', v: three });
+      i += 3;
+      continue;
+    }
+    const two = expr.slice(i, i + 2);
+    if (['**', '<=', '>=', '==', '!=', '&&', '||', '<>'].includes(two)) {
+      toks.push({ k: 'op', v: two === '<>' ? '!=' : two });
+      i += 2;
+      continue;
+    }
+    toks.push({ k: 'op', v: ch });
+    i++;
+  }
+
+  let pos = 0;
+  const peek = () => toks[pos];
+  const next = () => toks[pos++];
+  const matchOp = (v: string) => {
+    const t = peek();
+    if (t && t.k === 'op' && t.v === v) { pos++; return true; }
+    return false;
+  };
+
+  const parseTernary = (): any => {
+    const cond = parseOr();
+    if (matchOp('?')) {
+      const tVal = parseTernary();
+      if (!matchOp(':')) throw new Error('Expected :');
+      const fVal = parseTernary();
+      return cond ? tVal : fVal;
+    }
+    return cond;
+  };
+  const parseOr = (): any => {
+    let left = parseAnd();
+    while (matchOp('||')) { const r = parseAnd(); left = left || r; }
+    return left;
+  };
+  const parseAnd = (): any => {
+    let left = parseEq();
+    while (matchOp('&&')) { const r = parseEq(); left = left && r; }
+    return left;
+  };
+  const parseEq = (): any => {
+    let left = parseCmp();
+    while (true) {
+      if (matchOp('===')) left = left === parseCmp();
+      else if (matchOp('!==')) left = left !== parseCmp();
+      else if (matchOp('==')) left = left == parseCmp();
+      else if (matchOp('!=')) left = left != parseCmp();
+      else break;
+    }
+    return left;
+  };
+  const parseCmp = (): any => {
+    let left = parseAdd();
+    while (true) {
+      if (matchOp('<=')) left = left <= parseAdd();
+      else if (matchOp('>=')) left = left >= parseAdd();
+      else if (matchOp('<')) left = left < parseAdd();
+      else if (matchOp('>')) left = left > parseAdd();
+      else break;
+    }
+    return left;
+  };
+  const parseAdd = (): any => {
+    let left = parseMul();
+    while (true) {
+      if (matchOp('+')) left = left + parseMul();
+      else if (matchOp('-')) left = Number(left) - Number(parseMul());
+      else break;
+    }
+    return left;
+  };
+  const parseMul = (): any => {
+    let left = parsePow();
+    while (true) {
+      if (matchOp('*')) left = Number(left) * Number(parsePow());
+      else if (matchOp('/')) left = Number(left) / Number(parsePow());
+      else if (matchOp('%')) left = Number(left) % Number(parsePow());
+      else break;
+    }
+    return left;
+  };
+  const parsePow = (): any => {
+    const base = parseUnary();
+    if (matchOp('**')) return Math.pow(Number(base), Number(parsePow()));
+    return base;
+  };
+  const parseUnary = (): any => {
+    if (matchOp('-')) return -Number(parseUnary());
+    if (matchOp('+')) return +Number(parseUnary());
+    if (matchOp('!')) return !parseUnary();
+    return parsePrimary();
+  };
+  const parsePrimary = (): any => {
+    const t = next();
+    if (!t) throw new Error('Unexpected end');
+    if (t.k === 'num' || t.k === 'str') return t.v;
+    if (t.k === 'op' && t.v === '(') {
+      const v = parseTernary();
+      if (!matchOp(')')) throw new Error('Expected )');
+      return v;
+    }
+    if (t.k === 'id') {
+      if (matchOp('(')) {
+        const args: any[] = [];
+        if (!matchOp(')')) {
+          do {
+            args.push(parseTernary());
+          } while (matchOp(','));
+          if (!matchOp(')')) throw new Error('Expected )');
+        }
+        const fn = fns[t.v.toUpperCase()] || fns[t.v];
+        if (!fn) throw new Error(`Unknown fn ${t.v}`);
+        return fn(...args);
+      }
+      const upper = t.v.toUpperCase();
+      if (upper === 'TRUE') return true;
+      if (upper === 'FALSE') return false;
+      return upper in cells ? cells[upper] : (t.v in cells ? cells[t.v] : 0);
+    }
+    throw new Error('Unexpected token');
+  };
+
+  const out = parseTernary();
+  if (pos < toks.length) throw new Error('Trailing tokens');
+  return out;
+}
+
 export function cellToCoords(cell: string): [number, number] {
   const match = cell.trim().toUpperCase().match(/^([A-Z]+)(\d+)$/);
   if (!match) return [0, 0];
@@ -174,11 +346,8 @@ export class CalcEngine implements ICalcEngine {
     }
 
     try {
-      const scopeKeys = [...Object.keys(fnScope), ...Object.keys(resolvedValues)];
-      const scopeVals = [...Object.values(fnScope), ...Object.values(resolvedValues)];
-      const fn = new Function(...scopeKeys, `return (${expr})`);
-      return fn(...scopeVals);
-    } catch (e: any) {
+      return evaluateFormulaAst(expr, resolvedValues, fnScope);
+    } catch {
       return '#ERROR!';
     }
   }

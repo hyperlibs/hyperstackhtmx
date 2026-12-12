@@ -15,7 +15,7 @@
       <p class="text-sm sm:text-base text-muted-foreground max-w-4xl leading-relaxed">
         For developers and AI coding agents: Shadcn UI couples every widget to Node/NPM, TSX compilation, Radix peer-dependency trees, and client hydration.
         <strong>Hyperstack</strong> ships direct HTML partials (<code class="bg-white px-1.5 py-0.5 rounded border border-border text-xs font-mono">views/components/*.html</code>),
-        a <strong>34.51 KiB gzip starter</strong> (<code class="bg-white px-1.5 py-0.5 rounded border border-border text-xs font-mono">htmx.min.js</code> + <code class="bg-white px-1.5 py-0.5 rounded border border-border text-xs font-mono">htmx-bolt.js</code>) or <strong>76.48 KiB gzip for all 13 engines</strong>,
+        a <strong>34.36 KiB gzip starter</strong> (<code class="bg-white px-1.5 py-0.5 rounded border border-border text-xs font-mono">htmx.min.js</code> + <code class="bg-white px-1.5 py-0.5 rounded border border-border text-xs font-mono">htmx-bolt.js</code>) or <strong>77.34 KiB gzip for all 13 core engines</strong>,
         zero-<code class="font-mono">eval()</code> CSP safety, deterministic <code class="font-mono">schema/hyperstack.mx</code> validation, and turnkey grids, offline IndexedDB SWR sync, telemetry widgets, and industrial blocks Shadcn does not have at all.
       </p>
     </div>
@@ -24,7 +24,7 @@
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
       <div class="rounded-xl border border-border bg-white p-3.5 shadow-sm">
         <div class="text-muted-foreground font-medium">Starter Runtime (Gzip)</div>
-        <div class="text-xl font-extrabold text-emerald-700 font-mono mt-0.5">34.51 KiB</div>
+        <div class="text-xl font-extrabold text-emerald-700 font-mono mt-0.5">34.36 KiB</div>
         <div class="text-[11px] text-muted-foreground mt-0.5">vs ~42 KiB react-dom before Radix/Router</div>
       </div>
       <div class="rounded-xl border border-border bg-white p-3.5 shadow-sm">
@@ -34,8 +34,8 @@
       </div>
       <div class="rounded-xl border border-border bg-white p-3.5 shadow-sm">
         <div class="text-muted-foreground font-medium">Measured Core Engines</div>
-        <div class="text-xl font-extrabold text-foreground font-mono mt-0.5">362k ops/s</div>
-        <div class="text-[11px] text-muted-foreground mt-0.5">O(1) matrix writes; 0.10 ms 500-DAG calc</div>
+        <div class="text-xl font-extrabold text-foreground font-mono mt-0.5">427k ops/s</div>
+        <div class="text-[11px] text-muted-foreground mt-0.5">O(1) matrix writes; 0.15 ms 500-DAG calc</div>
       </div>
       <div class="rounded-xl border border-border bg-white p-3.5 shadow-sm">
         <div class="text-muted-foreground font-medium">AI Agent &amp; Build Surface</div>
@@ -2928,7 +2928,7 @@
             </div>
             <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
               <span class="px-1.5 py-0.5 rounded bg-muted text-muted-foreground border border-border text-[10px] font-medium">Engine / Grid</span>
-              <span class="px-1.5 py-0.5 rounded bg-slate-50 text-slate-700 border border-slate-200 text-[10px] font-mono">23.2 KB</span>
+              <span class="px-1.5 py-0.5 rounded bg-slate-50 text-slate-700 border border-slate-200 text-[10px] font-mono">23.3 KB</span>
               <span class="px-1.5 py-0.5 rounded bg-cyan-50 text-cyan-800 border border-cyan-200 text-[10px] font-mono">components.HxGrid</span>
             </div>
           </td>
@@ -3971,19 +3971,19 @@
         <tr class="hs-comp-row hover:bg-muted/30 transition-colors align-top"
             data-cat="meta-grid"
             data-go="1"
-            data-search="hy-hook hy hook engine / grid components.hyhook &lt;div hy-hook=&quot;/api/stream&quot; hy-action=&quot;merge&quot; hy-target=&quot;#feed&quot; hy-channel=&quot;room-1&quot;&gt;&lt;/div&gt; ❌ not in shadcn ui — requires manual eventsource / broadcastchannel useeffect hooks real-time sse + multi-tab broadcastchannel html/delta streaming built in + go dsl.">
+            data-search="hy-hook hy hook engine / grid components.hyhook &lt;div hy-hook=&quot;feed:patch&quot; hy-topic=&quot;feed&quot; hy-swap=&quot;beforeend&quot; hy-target=&quot;#feed&quot;&gt;&lt;/div&gt; ❌ not in shadcn ui — requires manual eventsource / broadcastchannel useeffect hooks real-time sse + multi-tab broadcastchannel html/delta streaming built in + go dsl.">
           <td class="py-3 px-4 w-56">
             <div class="font-bold text-foreground text-sm">
               <a href="/docs/components/hy-hook/" class="hover:text-primary hover:underline">156. Hy Hook</a>
             </div>
             <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
               <span class="px-1.5 py-0.5 rounded bg-muted text-muted-foreground border border-border text-[10px] font-medium">Engine / Grid</span>
-              <span class="px-1.5 py-0.5 rounded bg-slate-50 text-slate-700 border border-slate-200 text-[10px] font-mono">19.1 KB</span>
+              <span class="px-1.5 py-0.5 rounded bg-slate-50 text-slate-700 border border-slate-200 text-[10px] font-mono">19.2 KB</span>
               <span class="px-1.5 py-0.5 rounded bg-cyan-50 text-cyan-800 border border-cyan-200 text-[10px] font-mono">components.HyHook</span>
             </div>
           </td>
           <td class="py-3 px-4 min-w-[260px]">
-            <code class="block rounded-lg border border-emerald-200/80 bg-emerald-50/40 px-2.5 py-2 text-[11px] font-mono text-emerald-950 whitespace-pre-wrap break-all leading-relaxed">&lt;div hy-hook=&quot;/api/stream&quot; hy-action=&quot;merge&quot; hy-target=&quot;#feed&quot; hy-channel=&quot;room-1&quot;&gt;&lt;/div&gt;</code>
+            <code class="block rounded-lg border border-emerald-200/80 bg-emerald-50/40 px-2.5 py-2 text-[11px] font-mono text-emerald-950 whitespace-pre-wrap break-all leading-relaxed">&lt;div hy-hook=&quot;feed:patch&quot; hy-topic=&quot;feed&quot; hy-swap=&quot;beforeend&quot; hy-target=&quot;#feed&quot;&gt;&lt;/div&gt;</code>
           </td>
           <td class="py-3 px-4 min-w-[250px] text-xs leading-relaxed">
             <div class="rounded-lg border border-rose-200 bg-rose-50/50 px-2.5 py-2 text-rose-900 font-medium">❌ Not in Shadcn UI — requires manual EventSource / BroadcastChannel useEffect hooks</div>

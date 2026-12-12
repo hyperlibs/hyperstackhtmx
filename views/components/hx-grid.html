@@ -4,18 +4,18 @@
   <div class="space-y-2 border-b border-slate-200 pb-6">
     <div class="flex items-center gap-2">
       <span class="px-2.5 py-0.5 rounded text-[11px] font-mono font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
-        v1.1.0 RELEASE
+        v1.2.0 RELEASE
       </span>
       <span class="px-2.5 py-0.5 rounded text-[11px] font-mono font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-        FLYWEIGHT REGISTRY
+        CELL COMPONENT REGISTRY
       </span>
       <span class="px-2.5 py-0.5 rounded text-[11px] font-mono font-bold bg-purple-50 text-purple-700 border border-purple-200">
-        SERVER DIRECTIVES (.fx)
+        DATA-FX CONFIGURABLE
       </span>
     </div>
     <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">Enterprise Data Grid (&lt;hx-grid&gt;)</h1>
     <p class="text-sm text-slate-600 leading-relaxed max-w-3xl">
-      High-density, zero-allocation virtualized data grid for complex ERPs and hospital systems. Built on the <strong>Flyweight Component Registry</strong> (<code class="font-mono text-indigo-600 font-semibold">coltyp: "compid"</code>) and <strong>Server-Pushed Directives</strong> (<code class="font-mono text-indigo-600 font-semibold">.fx</code>). Scales smoothly to 1,000,000 records at 120 FPS with constant <code class="font-mono font-semibold">O(1)</code> memory.
+      High-density virtualized data grid for complex ERPs and hospital systems. Built on the <strong>Cell Component Registry</strong> (<code class="font-mono text-indigo-600 font-semibold">coltyp: "compid"</code>) and JSON/FX feature toggles. Windows large datasets to active viewport rows instead of rendering all rows into the DOM.
     </p>
   </div>
 
@@ -42,12 +42,12 @@
     <!-- Live KPI Summary Bar -->
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono text-xs">
       <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-        <div class="text-[10px] text-slate-500 uppercase font-bold">Total Dataset</div>
-        <div class="text-base font-extrabold text-slate-900">1,000,000 <span class="text-[10px] text-indigo-600 font-normal">Rows</span></div>
+        <div class="text-[10px] text-slate-500 uppercase font-bold">Sample Dataset</div>
+        <div class="text-base font-extrabold text-slate-900">Virtualized <span class="text-[10px] text-indigo-600 font-normal">Window</span></div>
       </div>
       <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-        <div class="text-[10px] text-slate-500 uppercase font-bold">Viewport Pool</div>
-        <div class="text-base font-extrabold text-indigo-600">30 <span class="text-[10px] text-slate-500 font-normal">DOM Nodes (O(1))</span></div>
+        <div class="text-[10px] text-slate-500 uppercase font-bold">Active Viewport</div>
+        <div class="text-base font-extrabold text-indigo-600">&lt; 50 <span class="text-[10px] text-slate-500 font-normal">Visible DOM Rows</span></div>
       </div>
       <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
         <div class="text-[10px] text-slate-500 uppercase font-bold">Live Status Count</div>
@@ -333,13 +333,13 @@
     </div>
   </div>
 
-  <!-- Section 3: 1:1 Go DSL Parity -->
+  <!-- Section 3: Go DSL Example -->
   <div class="space-y-4 pt-6 border-t border-slate-200">
     <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
-      <span>🐹</span> 3. 1:1 Go DSL Parity (<code class="text-indigo-600 font-mono">go/components/components.go</code>)
+      <span>🐹</span> 3. Go Component DSL (<code class="text-indigo-600 font-mono">go/components/components.go</code>)
     </h2>
     <p class="text-sm text-slate-600 leading-relaxed">
-      In accordance with repository directives, every HTML component has a matching pure Go DSL constructor with zero runtime allocations:
+      Instantiate the grid directly from Go using the shared Hyperstack component DSL (zero client build pipeline required):
     </p>
 
     <div class="bg-[#1e293b] text-[#e2e8f0] rounded-xl p-4 font-mono text-xs overflow-x-auto leading-relaxed shadow-sm">
@@ -348,7 +348,7 @@
 import (
     "fmt"
     "net/http"
-    "hyperstack/components"
+    "github.com/hyperlibs/hyperstack/go/components"
 )
 
 func Handler(w http.ResponseWriter, r *http.Request) {
@@ -376,12 +376,12 @@ func Handler(w http.ResponseWriter, r *http.Request) {
     </div>
   </div>
 
-  <!-- Section 4: Million Record Architecture Guide -->
+  <!-- Section 4: Virtualized Viewport Architecture Guide -->
   <div class="space-y-4 pt-6 border-t border-slate-200">
-    <h3 class="text-base font-bold text-slate-900">How 1,000,000-Row Zero-Lag Virtualization Works</h3>
+    <h3 class="text-base font-bold text-slate-900">How Large-Dataset Viewport Virtualization Works</h3>
     <ul class="list-disc pl-5 text-xs text-slate-600 space-y-2 leading-relaxed">
       <li><strong class="text-slate-900">The Component IS the Cell:</strong> Zero cell padding or margin (<code class="bg-slate-100 px-1 py-0.5 rounded text-xs font-mono">p-0 m-0 h-10</code>). The element touches the gridlines flush.</li>
-      <li><strong class="text-slate-900">Flyweight DOM Recycling:</strong> The grid creates a fixed pool of only ~30 visible row elements. Scrolling at 120fps triggers zero DOM node allocations.</li>
+      <li><strong class="text-slate-900">Flyweight DOM Recycling (Viewport Windowing):</strong> <code class="bg-slate-100 px-1 py-0.5 rounded text-xs font-mono">EnterpriseDataGrid</code> slices visible rows + a small buffer (&lt;50 DOM nodes rendered for 1,000+ rows in E2E) and hands off above <code class="bg-slate-100 px-1 py-0.5 rounded text-xs font-mono">hx-grid-threshold</code> to server sorting/filtering.</li>
       <li><strong class="text-slate-900">Server-Pushed Directives:</strong> The server pushes behavioral constraints (<code class="bg-slate-100 px-1 py-0.5 rounded text-xs font-mono">mode: "single"</code>) down via the schema. The client executes them in 0.0ms with zero HTTP round-trips.</li>
       <li><strong class="text-slate-900">Zero-Markup Wire Payload:</strong> The server sends raw primitive tuples instead of 500MB of repetitive HTML tags.</li>
       <li><strong class="text-slate-900">Multi-Tab & Multi-Grid Scoping:</strong> Independent grid ID namespaces prevent key collisions; global updates broadcast over the shared signal bus without forcing non-visible tabs to re-render.</li>

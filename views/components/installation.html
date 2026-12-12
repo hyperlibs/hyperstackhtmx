@@ -169,14 +169,14 @@
     <div class="bg-[#1e293b] text-[#e2e8f0] rounded-xl p-4 font-mono text-xs overflow-x-auto leading-relaxed shadow-sm">
       <pre>&lt;!-- Reactive Shopping Cart with Signals, Computed Total, and hx-for list --&gt;
 &lt;div hx-state='{
-  newItem: "",
-  items: [
-    { id: 1, name: "Mechanical Keyboard", price: 120, qty: 1 },
-    { id: 2, name: "Wireless Mouse", price: 60, qty: 2 }
+  "newItem": "",
+  "items": [
+    { "id": 1, "name": "Mechanical Keyboard", "price": 120, "qty": 1 },
+    { "id": 2, "name": "Wireless Mouse", "price": 60, "qty": 2 }
   ]
 }'
 hx-computed='{
-  totalPrice: items.reduce((sum, i) => sum + (i.price * i.qty), 0)
+  "totalPrice": "items.reduce((sum, i) =&gt; sum + (i.price * i.qty), 0)"
 }' class="p-6 border border-border rounded-xl bg-card space-y-4"&gt;
 
   &lt;h3 class="text-lg font-bold"&gt;Hyperreactive Shopping Cart&lt;/h3&gt;

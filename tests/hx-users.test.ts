@@ -155,4 +155,29 @@ describe("hx-users Runtime & .fx Declarative Policy Suite", () => {
       Object.defineProperty(globalThis, "navigator", { configurable: true, value: prevNav });
     }
   });
+
+  test("8. all compiled Hyperstack micro-engines enforce zero eval() / new Function()", () => {
+    const bundles = [
+      "public/htmx-bolt.js",
+      "public/htmx-flash.js",
+      "public/htmx-form.js",
+      "public/htmx-vibe.js",
+      "public/htmx-a11y.js",
+      "public/htmx-virtual.js",
+      "public/htmx-grid.js",
+      "public/htmx-calc.js",
+      "public/htmx-offline.js",
+      "public/htmx-devtools.js",
+      "public/htmx-canvas.js",
+      "public/htmx-sim.js",
+      "public/appz.js",
+      "public/hy-hook.js",
+      "public/hx-users.js",
+    ];
+    for (const file of bundles) {
+      const code = readFileSync(file, "utf-8");
+      expect(code).not.toMatch(/\beval\s*\(/);
+      expect(code).not.toMatch(/new\s+Function\s*\(/);
+    }
+  });
 });

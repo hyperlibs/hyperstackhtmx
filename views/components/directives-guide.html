@@ -14,7 +14,7 @@
   <section class="space-y-3">
     <h2 class="text-xl font-bold tracking-tight">Why the Directive Model?</h2>
     <p class="text-sm text-muted-foreground leading-relaxed">
-      Hyperstack is strictly a foundational application runtime (~40KB). Rather than bundling heavy 3rd-party dependencies (like a 600KB Three.js bundle or 150KB Leaflet map engine), Hyperstack provides <code>Hyperstack.directive()</code> and <code>HxBolt.ticker</code>. This gives community developers full reactive signal bindings, lifecycle cleanup, and game-loop synchronization without bloating the core.
+      Hyperstack is strictly a foundational application runtime (34.36 KiB gzip starter / 77.34 KiB gzip all 13 core engines). Rather than bundling heavy 3rd-party dependencies (like a 600KB Three.js bundle or 150KB Leaflet map engine), Hyperstack provides <code>Hyperstack.directive()</code> and <code>HxBolt.ticker</code>. This gives community developers full reactive signal bindings, lifecycle cleanup, and game-loop synchronization without bloating the core.
     </p>
   </section>
 
@@ -25,7 +25,7 @@
 
     <div class="bg-[#1e293b] text-[#e2e8f0] rounded-xl p-5 font-mono text-xs overflow-x-auto space-y-2 border border-slate-700">
       <span class="text-slate-400">// Register custom 3D directive</span>
-      <div><span class="text-purple-400">Hyperstack</span>.<span class="text-sky-400">directive</span>(<span class="text-emerald-400">'hx-three-mesh'</span>, (canvasEl, options, { state, onCleanup }) =&gt; {</div>
+      <div><span class="text-purple-400">Hyperstack</span>.<span class="text-sky-400">directive</span>(<span class="text-emerald-400">'hx-three-mesh'</span>, (canvasEl, value, { state, execute, onCleanup }) =&gt; {</div>
       <div class="pl-4"><span class="text-slate-400">// Initialize Three.js WebGL scene</span></div>
       <div class="pl-4"><span class="text-blue-400">const</span> renderer = <span class="text-blue-400">new</span> THREE.<span class="text-sky-400">WebGLRenderer</span>({ canvas: canvasEl, antialias: <span class="text-amber-400">true</span> });</div>
       <div class="pl-4"><span class="text-blue-400">const</span> scene = <span class="text-blue-400">new</span> THREE.<span class="text-sky-400">Scene</span>();</div>

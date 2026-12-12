@@ -36,7 +36,7 @@ func Page(p PageProps) Component {
   <script src="/vendor/htmx.min.js"></script>
   <script src="/htmx-bolt.js"></script>
   <script src="/htmx-flash.js"></script>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body class="h-full flex flex-col antialiased">
   <div class="flex-1 flex overflow-hidden">
@@ -243,7 +243,7 @@ func NavMenu(items []NavItem) Component {
 
 	sb.WriteString(`</nav></div>
   <div class="px-2 py-3 border-t border-slate-800 text-xs text-slate-500">
-    Hyperstack Go Runtime v1.0
+    Hyperstack Go Runtime v1.2.0
   </div>
 </aside>`)
 	return Component{html: sb.String()}

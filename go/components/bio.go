@@ -311,7 +311,7 @@ func BioFeed(p BioFeedProps) Component {
 				ID:       "post-1",
 				TimeAgo:  "2h ago",
 				Tag:      "Right now",
-				Content:  "Shipped Hyperstack v1.1 release! Zero-eval signals are 2x faster now 🚀⚡️ Benchmarks looking super clean 📈✨",
+				Content:  "Shipped Hyperstack v1.2.0 release! Zero-eval signals & Go fullstack runtime Benchmarks looking super clean 📈✨",
 				Location: "San Francisco, CA",
 				Likes:    24,
 			},
@@ -885,7 +885,7 @@ func BioTalk(p BioTalkProps) Component {
               <div class="flex items-center gap-1 text-xs"><span class="text-emerald-600 font-bold">✓✓</span></div>
             </div>
             <p class="text-sm text-slate-800 leading-relaxed font-sans mt-1">
-              Shipping Hyperstack v1.1 zero-dependency hypermedia framework and AppzOS mobile engine ⚡️
+              Shipping Hyperstack v1.2.0 zero-dependency hypermedia framework and AppzOS mobile engine ⚡️
             </p>
             <div class="flex items-center justify-between text-xs text-slate-500 pt-1.5 select-none border-t border-slate-100 mt-2">
               <div class="flex items-center gap-3 text-[11px]">
@@ -1528,7 +1528,7 @@ func BioPage(p BioPageProps) Component {
 				Description: "HTMX on Steroids • Zero Virtual DOM",
 				URL:         "https://github.com/hyperlibs/hyperstack",
 				Icon:        "⚡",
-				Badge:       "v1.0",
+				Badge:       "v1.2.0",
 			},
 			{
 				ID:          "hypersheet",
@@ -1570,7 +1570,6 @@ func BioPage(p BioPageProps) Component {
   <script src="/htmx-vibe.js"></script>
   <script src="/appz.js"></script>
   <script src="/tiny-llm.js"></script>
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="/styles.css">
   <style>
     /* =====================================================================

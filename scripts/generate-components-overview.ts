@@ -229,7 +229,7 @@ function extractUsageSnippet(slug: string, html: string): string {
     return `<form hx-wizard hx-post="/api/submit"><fieldset hx-step="1"><input name="x" hx-validate="required"></fieldset></form>`;
   }
   if (slug === "hy-hook") {
-    return `<div hy-hook="/api/stream" hy-action="merge" hy-target="#feed" hy-channel="room-1"></div>`;
+    return `<div hy-hook="feed:patch" hy-topic="feed" hy-swap="beforeend" hy-target="#feed"></div>`;
   }
   if (slug === "hx-component") {
     return `<div hx-component="metric" hx-state="1" hx-fn="bytes" hx-actions="copy">2048</div>`;
@@ -406,7 +406,7 @@ function generate() {
       <p class="text-sm sm:text-base text-muted-foreground max-w-4xl leading-relaxed">
         For developers and AI coding agents: Shadcn UI couples every widget to Node/NPM, TSX compilation, Radix peer-dependency trees, and client hydration.
         <strong>Hyperstack</strong> ships direct HTML partials (<code class="bg-white px-1.5 py-0.5 rounded border border-border text-xs font-mono">views/components/*.html</code>),
-        a <strong>34.51 KiB gzip starter</strong> (<code class="bg-white px-1.5 py-0.5 rounded border border-border text-xs font-mono">htmx.min.js</code> + <code class="bg-white px-1.5 py-0.5 rounded border border-border text-xs font-mono">htmx-bolt.js</code>) or <strong>76.48 KiB gzip for all 13 engines</strong>,
+        a <strong>34.36 KiB gzip starter</strong> (<code class="bg-white px-1.5 py-0.5 rounded border border-border text-xs font-mono">htmx.min.js</code> + <code class="bg-white px-1.5 py-0.5 rounded border border-border text-xs font-mono">htmx-bolt.js</code>) or <strong>77.34 KiB gzip for all 13 core engines</strong>,
         zero-<code class="font-mono">eval()</code> CSP safety, deterministic <code class="font-mono">schema/hyperstack.mx</code> validation, and turnkey grids, offline IndexedDB SWR sync, telemetry widgets, and industrial blocks Shadcn does not have at all.
       </p>
     </div>
@@ -415,7 +415,7 @@ function generate() {
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
       <div class="rounded-xl border border-border bg-white p-3.5 shadow-sm">
         <div class="text-muted-foreground font-medium">Starter Runtime (Gzip)</div>
-        <div class="text-xl font-extrabold text-emerald-700 font-mono mt-0.5">34.51 KiB</div>
+        <div class="text-xl font-extrabold text-emerald-700 font-mono mt-0.5">34.36 KiB</div>
         <div class="text-[11px] text-muted-foreground mt-0.5">vs ~42 KiB react-dom before Radix/Router</div>
       </div>
       <div class="rounded-xl border border-border bg-white p-3.5 shadow-sm">
@@ -425,8 +425,8 @@ function generate() {
       </div>
       <div class="rounded-xl border border-border bg-white p-3.5 shadow-sm">
         <div class="text-muted-foreground font-medium">Measured Core Engines</div>
-        <div class="text-xl font-extrabold text-foreground font-mono mt-0.5">362k ops/s</div>
-        <div class="text-[11px] text-muted-foreground mt-0.5">O(1) matrix writes; 0.10 ms 500-DAG calc</div>
+        <div class="text-xl font-extrabold text-foreground font-mono mt-0.5">427k ops/s</div>
+        <div class="text-[11px] text-muted-foreground mt-0.5">O(1) matrix writes; 0.15 ms 500-DAG calc</div>
       </div>
       <div class="rounded-xl border border-border bg-white p-3.5 shadow-sm">
         <div class="text-muted-foreground font-medium">AI Agent &amp; Build Surface</div>

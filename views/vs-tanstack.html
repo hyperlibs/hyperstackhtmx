@@ -21,8 +21,8 @@
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
       <div class="rounded-xl border border-border bg-white p-3.5 shadow-sm">
         <div class="text-muted-foreground font-medium">Built-In UI &amp; Go DSL</div>
-        <div class="text-xl font-extrabold text-emerald-700 font-mono mt-0.5">173 HTML / 99 Go</div>
-        <div class="text-[11px] text-muted-foreground mt-0.5">TanStack ships 0 UI components natively</div>
+        <div class="text-xl font-extrabold text-emerald-700 font-mono mt-0.5">167 UI / 57 Go</div>
+        <div class="text-[11px] text-muted-foreground mt-0.5">+ Go Fullstack SDK; TanStack ships 0 UI natively</div>
       </div>
       <div class="rounded-xl border border-border bg-white p-3.5 shadow-sm">
         <div class="text-muted-foreground font-medium">1M Record Columnar Scan</div>
@@ -36,8 +36,8 @@
       </div>
       <div class="rounded-xl border border-border bg-white p-3.5 shadow-sm">
         <div class="text-muted-foreground font-medium">Full 13-Engine Suite</div>
-        <div class="text-xl font-extrabold text-foreground font-mono mt-0.5">76.48 KiB gzip</div>
-        <div class="text-[11px] text-muted-foreground mt-0.5">Starter (HTMX 4 + Bolt): 34.51 KiB gzip</div>
+        <div class="text-xl font-extrabold text-foreground font-mono mt-0.5">77.34 KiB gzip</div>
+        <div class="text-[11px] text-muted-foreground mt-0.5">Starter (HTMX 4 + Bolt): 34.36 KiB gzip</div>
       </div>
     </div>
 
@@ -87,10 +87,10 @@
         <tr class="hs-ts-row align-top hover:bg-muted/30" data-cat="components" data-search="inbuilt components 173 html partials go dsl shadcn external packages">
           <td class="py-4 px-4">
             <div class="font-bold text-sm text-foreground">1. Inbuilt Components</div>
-            <span class="inline-block mt-1 px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-mono">173 Partials + 99 Go DSL</span>
+            <span class="inline-block mt-1 px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-mono">167 UI + 57 Go DSL</span>
           </td>
           <td class="py-4 px-4 space-y-2">
-            <p>Ships <strong>173 HTML component partials</strong> (<code class="font-mono">views/components/*.html</code>), 21 Smart telemetry widgets, 5 Appz OS controls, and 10 Science/Industrial blocks out of the box—plus 99 typed Go constructors in <code class="font-mono">go/components/</code>.</p>
+            <p>Ships <strong>167 UI components</strong> (<code class="font-mono">views/components/*.html</code>, + 6 docs guides), 21 Smart telemetry widgets, 5 Appz OS controls, and 10 Science/Industrial blocks—plus <strong>57 mapped Go DSL constructors</strong> (<code class="font-mono">go/components/</code>) and the <code class="font-mono">go/hyperstack</code> backend SDK.</p>
             <code class="block rounded-lg border border-emerald-200/80 bg-emerald-50/40 px-2.5 py-2 text-[11px] font-mono text-emerald-950">&lt;button hx-post="/api/save" hx-action="$toast('Saved')"&gt;Save&lt;/button&gt;</code>
           </td>
           <td class="py-4 px-4 space-y-2 text-muted-foreground">
@@ -169,7 +169,7 @@
             <span class="inline-block mt-1 px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-mono">TypedArray ColumnStore + HxFlash</span>
           </td>
           <td class="py-4 px-4 space-y-2">
-            <p><strong>Contiguous TypedArray storage:</strong> <code class="font-mono">HxFlash.ColumnStore</code> stores numerical/boolean columns in zero-GC <code class="font-mono">Float64Array</code> / <code class="font-mono">Int32Array</code> / <code class="font-mono">Uint32Array</code> buffers—measured scanning <strong>1,000,000 records in 28.46 ms</strong> (returning 100,100 matches) and 10,000 rows in <strong>0.165 ms</strong>. Paired with declarative <code class="font-mono">hx-flash-search</code> &amp; <code class="font-mono">hx-grid-threshold</code> automatic server handoff.</p>
+            <p><strong>Contiguous TypedArray storage:</strong> <code class="font-mono">HxFlash.ColumnStore</code> stores numerical/boolean columns in zero-GC <code class="font-mono">Float64Array</code> / <code class="font-mono">Int32Array</code> / <code class="font-mono">Uint32Array</code> buffers—measured scanning <strong>1,000,000 records in 28.46 ms</strong> (returning 100,100 matches) and 10,000 rows in <strong>0.1461 ms</strong>. Paired with declarative <code class="font-mono">hx-flash-search</code> &amp; <code class="font-mono">hx-grid-threshold</code> automatic server handoff.</p>
             <code class="block rounded-lg border border-emerald-200/80 bg-emerald-50/40 px-2.5 py-2 text-[11px] font-mono text-emerald-950">&lt;input hx-flash-search hx-flash-db="claims" hx-flash-limit="50" hx-target="#rows"&gt;</code>
           </td>
           <td class="py-4 px-4 space-y-2 text-muted-foreground">
@@ -204,7 +204,7 @@
         <tr class="hs-ts-row align-top hover:bg-muted/30" data-cat="scale" data-search="sparse matrix delta o1 362k hx-cell hx-matrix market">
           <td class="py-4 px-4">
             <div class="font-bold text-sm text-foreground">7. O(1) Sparse Matrix &amp; Streaming Micro-Deltas</div>
-            <span class="inline-block mt-1 px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-mono">362,579 writes/sec</span>
+            <span class="inline-block mt-1 px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-mono">427,000+ writes/sec</span>
           </td>
           <td class="py-4 px-4 space-y-2">
             <p><code class="font-mono">HxBolt.SparseMatrix</code> indexes cells by coordinate string (<code class="font-mono">"row:col"</code>). Server SSE ticks like <code class="font-mono">Δ0:1:$94250:bg-emerald-50</code> mutate the exact target cell DOM node directly without touching sibling rows or serializing JSON tables—consuming ~270 B/cell for 20k sparse cells.</p>
@@ -224,10 +224,10 @@
         <tr class="hs-ts-row align-top hover:bg-muted/30" data-cat="scale" data-search="formula dag kahn calc excel spreadsheet cycle detection">
           <td class="py-4 px-4">
             <div class="font-bold text-sm text-foreground">8. Topological Formula DAG &amp; Cycle Detection</div>
-            <span class="inline-block mt-1 px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-mono">HxCalc (2.29 KiB gzip)</span>
+            <span class="inline-block mt-1 px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-mono">HxCalc (3.12 KiB gzip)</span>
           </td>
           <td class="py-4 px-4 space-y-2">
-            <p><code class="font-mono">htmx-calc.js</code> resolves Excel coordinate formulas (<code class="font-mono">=SUM(A1:B5)</code>) using Kahn's topological sort—benchmarked at <strong>0.10 ms for a 500-level dependency cascade</strong>—with <code class="font-mono">O(V+E)</code> cycle detection emitting <code class="font-mono">#CYCLE!</code>.</p>
+            <p><code class="font-mono">htmx-calc.js</code> resolves Excel coordinate formulas (<code class="font-mono">=SUM(A1:B5)</code>) using Kahn's topological sort and a zero-eval recursive-descent AST—benchmarked at <strong>0.15 ms for a 500-level dependency cascade</strong>—with <code class="font-mono">O(V+E)</code> cycle detection emitting <code class="font-mono">#CYCLE!</code>.</p>
             <code class="block rounded-lg border border-emerald-200/80 bg-emerald-50/40 px-2.5 py-2 text-[11px] font-mono text-emerald-950">&lt;td hx-cell="0,2" hx-calc="=SUM(A1:B5)"&gt;&lt;/td&gt;</code>
           </td>
           <td class="py-4 px-4 space-y-2 text-muted-foreground">
@@ -235,8 +235,8 @@
             <p>Requires adding heavy external engines (e.g., HyperFormula / HotFormulaParser) and writing manual glue code to map formula results back into TanStack Table cell memos.</p>
           </td>
           <td class="py-4 px-4">
-            <span class="inline-block px-2 py-0.5 rounded-full border bg-indigo-50 text-indigo-700 border-indigo-200 text-[10px] font-bold mb-1">0.10 ms 500-Cascade</span>
-            <p class="text-muted-foreground">Full Excel dependency DAG inside 2.29 KiB gzipped.</p>
+            <span class="inline-block px-2 py-0.5 rounded-full border bg-indigo-50 text-indigo-700 border-indigo-200 text-[10px] font-bold mb-1">0.15 ms 500-Cascade</span>
+            <p class="text-muted-foreground">Full zero-eval Excel dependency DAG inside 3.12 KiB gzipped.</p>
           </td>
         </tr>
 
@@ -305,7 +305,7 @@
           </td>
           <td class="py-4 px-4 space-y-2">
             <p><code class="font-mono">hy-hook</code> streams SSE HTML fragments &amp; sparse deltas directly into targets and synchronizes state across tabs using <code class="font-mono">BroadcastChannel</code>, backed by zero-boilerplate Go channels (<code class="font-mono">app.GetChannel().Broadcast()</code>).</p>
-            <code class="block rounded-lg border border-emerald-200/80 bg-emerald-50/40 px-2.5 py-2 text-[11px] font-mono text-emerald-950">&lt;div hy-hook="/api/live" hy-action="merge" hy-channel="ward"&gt;&lt;/div&gt;</code>
+            <code class="block rounded-lg border border-emerald-200/80 bg-emerald-50/40 px-2.5 py-2 text-[11px] font-mono text-emerald-950">&lt;div hy-hook="ward:update" hy-topic="ward" hy-swap="innerHTML"&gt;&lt;/div&gt;</code>
           </td>
           <td class="py-4 px-4 space-y-2 text-muted-foreground">
             <div class="rounded-lg border border-rose-200 bg-rose-50/50 px-2.5 py-2 text-rose-900 font-medium">❌ <strong>Manual <code class="font-mono">useEffect</code> + Query patching workaround.</strong></div>
@@ -321,10 +321,10 @@
         <tr class="hs-ts-row align-top hover:bg-muted/30" data-cat="runtime" data-search="golang go embed single binary python php rust dotnet csrf rbac middleware">
           <td class="py-4 px-4">
             <div class="font-bold text-sm text-foreground">13. Polyglot Backend + Single-Binary Go <code class="font-mono">//go:embed</code></div>
-            <span class="inline-block mt-1 px-2 py-0.5 rounded bg-cyan-50 text-cyan-800 border border-cyan-200 text-[10px] font-mono">p50 = 0.73 ms / 0 Disk Files</span>
+            <span class="inline-block mt-1 px-2 py-0.5 rounded bg-cyan-50 text-cyan-800 border border-cyan-200 text-[10px] font-mono">p50 = 1.88 ms / p95 = 6.75 ms</span>
           </td>
           <td class="py-4 px-4 space-y-2">
-            <p>Integrated <code class="font-mono">go/hyperstack</code> backend ships router, CSRF cookie validation, RBAC <code class="font-mono">HX-User-Roles</code> sync, <code class="font-mono">Idempotency-Key</code> replay deduplication, <code class="font-mono">&lt;hx-partial&gt;</code> helpers, and <code class="font-mono">//go:embed</code> static compilation into one standalone executable (verified <strong>p50 = 0.73 ms</strong> in an empty temp folder)—while remaining 100% bypassable by Python, PHP, Rust, or .NET.</p>
+            <p>Integrated <code class="font-mono">go/hyperstack</code> backend ships router, CSRF cookie validation, <code class="font-mono">/auth/*</code> signed HMAC sessions, RBAC <code class="font-mono">HX-User-Roles</code> &amp; <code class="font-mono">HX-Auth-Roles</code> sync, <code class="font-mono">Idempotency-Key</code> replay deduplication, <code class="font-mono">&lt;hx-partial&gt;</code> helpers, and <code class="font-mono">//go:embed</code> static compilation into one standalone executable (measured <strong>p50 = 1.88 ms / p95 = 6.75 ms</strong> in an empty temp folder)—while remaining 100% bypassable by Python, PHP, Rust, or .NET.</p>
           </td>
           <td class="py-4 px-4 space-y-2 text-muted-foreground">
             <p>TanStack Start binds tightly to JavaScript SSR toolchains (Vinxi / Nitro / Node / Vite) and <code class="font-mono">createServerFn</code> RPC serialization. Non-JS backends (Go, Python, .NET, Rust) must run separately behind a Node SSR reverse-proxy layer.</p>

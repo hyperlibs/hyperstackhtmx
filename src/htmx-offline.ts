@@ -464,6 +464,21 @@ class OfflineManager {
     return { ...headers };
   }
 
+  async queueRequest(mutation: Partial<QueuedMutation> & { url: string }): Promise<void> {
+    const normalized: QueuedMutation = {
+      id: mutation.id || `mut_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+      url: mutation.url,
+      method: (mutation.method || 'POST').toUpperCase(),
+      headers: mutation.headers || {},
+      body: mutation.body ?? null,
+      targetSelector: mutation.targetSelector || '#main',
+      triggerSelector: mutation.triggerSelector,
+      retries: mutation.retries ?? 0,
+      timestamp: mutation.timestamp ?? Date.now(),
+    };
+    return this.enqueue(normalized);
+  }
+
   async enqueue(mutation: QueuedMutation): Promise<void> {
     if (!this.db) await this.initDB();
     return new Promise((resolve, reject) => {

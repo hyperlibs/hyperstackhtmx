@@ -42,7 +42,7 @@
       <p class="text-base text-muted-foreground max-w-3xl leading-relaxed">
         How Hyperstack (<code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">hyperstackhtmx</code>) stacks up against
         <strong>TanStack Start</strong>, <strong>Next.js (React)</strong>, <strong>SolidStart</strong>, <strong>SvelteKit</strong>, and <strong>Phoenix LiveView</strong>
-        across out-of-the-box capabilities, runtime footprint (<code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono whitespace-nowrap">78,312 B</code> gzipped for all 13 engines), and live browser throughput.
+        across out-of-the-box capabilities, runtime footprint (<code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono whitespace-nowrap">79,196 B</code> gzipped for all 13 core engines), and live browser throughput.
       </p>
       <div class="flex flex-wrap gap-3 pt-1">
         <a href="/docs/vs-tanstack/" class="inline-flex items-center px-3.5 py-2 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-500 transition-colors shadow-xs">
@@ -234,28 +234,28 @@
       </div>
     </section>
 
-    <!-- 5. Road to v2.0 -->
+    <!-- 5. Platform Delivery Ledger (Shipped vs v2.0 Roadmap) -->
     <section class="space-y-4">
       <div class="space-y-1">
-        <h2 class="text-2xl font-bold tracking-tight">5. Road to v2.0 — Full-Stack Offline-First Platform</h2>
-        <p class="text-sm text-muted-foreground">Four architectural pillars turning Hyperstack into a zero-dependency, offline-first full-stack runtime.</p>
+        <h2 class="text-2xl font-bold tracking-tight">5. Platform Delivery Ledger &amp; Road to v2.0</h2>
+        <p class="text-sm text-muted-foreground">Clear distinction between shipped full-stack infrastructure and pending v2.0 items (full list in <code class="font-mono">docs/IMPLEMENTATION_STATUS.md</code>).</p>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-        <div class="p-5 rounded-xl border border-border bg-card space-y-1.5">
-          <div class="font-bold text-sm text-foreground">1. Service Worker + manifest.webmanifest</div>
-          <p class="text-muted-foreground leading-relaxed">App-shell precaching, offline navigation fallback, and versioned cache invalidation paired with <code class="font-mono">htmx-offline.js</code> IndexedDB mutation replay.</p>
+        <div class="p-5 rounded-xl border border-emerald-200 bg-card space-y-1.5">
+          <div class="font-bold text-sm text-foreground">✅ Shipped: Service Worker (<code class="font-mono">sw.js</code>) &amp; IDB Sync</div>
+          <p class="text-muted-foreground leading-relaxed">App-shell precaching, offline navigation fallback, and versioned SWR + mutation replay paired with <code class="font-mono">htmx-offline.js</code>.</p>
+        </div>
+        <div class="p-5 rounded-xl border border-emerald-200 bg-card space-y-1.5">
+          <div class="font-bold text-sm text-foreground">✅ Shipped: Static Contract Linter (<code class="font-mono">bun run check:contracts</code>)</div>
+          <p class="text-muted-foreground leading-relaxed">Validates all <code class="font-mono">hx-*</code> / <code class="font-mono">hy-*</code> attributes and <code class="font-mono">.mx</code> tables across views against <code class="font-mono">schema/hyperstack.mx</code> before runtime.</p>
         </div>
         <div class="p-5 rounded-xl border border-border bg-card space-y-1.5">
-          <div class="font-bold text-sm text-foreground">2. Schema-Enforced HTML Linter (<code class="font-mono">bun run check:contracts</code>)</div>
-          <p class="text-muted-foreground leading-relaxed">Compile-time validation of <code class="font-mono">hx-*</code> and <code class="font-mono">hy-*</code> attributes and <code class="font-mono">.mx</code> tables against <code class="font-mono">schema/hyperstack.mx</code> for TSX-grade error feedback before runtime.</p>
+          <div class="font-bold text-sm text-foreground">🟡 Pending v2.0: <code class="font-mono">hy-hook</code> WebTransport / WS &amp; CRDTs</div>
+          <p class="text-muted-foreground leading-relaxed">SSE + <code class="font-mono">BroadcastChannel</code> works today; live WebTransport/WS transport adapters, <code class="font-mono">Last-Event-ID</code> resume, and CRDT merges are next.</p>
         </div>
-        <div class="p-5 rounded-xl border border-border bg-card space-y-1.5">
-          <div class="font-bold text-sm text-foreground">3. <code class="font-mono">hy-hook</code> v2.0 Transports</div>
-          <p class="text-muted-foreground leading-relaxed">WebTransport and WebSocket transport adapters layered onto the existing SSE + <code class="font-mono">BroadcastChannel</code> mesh, with <code class="font-mono">Last-Event-ID</code> sequence resume.</p>
-        </div>
-        <div class="p-5 rounded-xl border border-border bg-card space-y-1.5">
-          <div class="font-bold text-sm text-foreground">4. Single-Binary Go <code class="font-mono">//go:embed</code></div>
-          <p class="text-muted-foreground leading-relaxed">Embed vendored scripts, CSS, and HTML templates directly into the Go binary for zero-dependency edge and air-gapped deployment.</p>
+        <div class="p-5 rounded-xl border border-emerald-200 bg-card space-y-1.5">
+          <div class="font-bold text-sm text-foreground">✅ Shipped: Go SDK, Auth, Routes &amp; <code class="font-mono">//go:embed</code></div>
+          <p class="text-muted-foreground leading-relaxed"><code class="font-mono">go/hyperstack</code> ships router groups, HMAC <code class="font-mono">/auth/*</code> sessions, <code class="font-mono">hx-users</code> telemetry/sticky cookies, and single-binary static embedding.</p>
         </div>
       </div>
       <div class="flex flex-wrap gap-3 pt-1">
@@ -293,7 +293,7 @@
       },
       {
         cat: 'runtime', name: 'Sub-80 KiB Full Runtime',
-        hyperstack: { text: '76.5 KiB gzip (13 engines)', builtin: true },
+        hyperstack: { text: '77.34 KiB gzip (13 engines)', builtin: true },
         phoenix:    { text: '~35 KB gzip LiveView JS', builtin: true },
         solid:      { text: '~15–25 KB core (grows w/ kits)', builtin: true },
         svelte:     { text: '~15–30 KB core (grows w/ libs)', builtin: true },
@@ -347,7 +347,7 @@
       },
       {
         cat: 'offline', name: 'Offline IDB Queue + 409 Hook',
-        hyperstack: { text: 'htmx-offline.js (4.39 KiB)', builtin: true },
+        hyperstack: { text: 'htmx-offline.js (4.49 KiB)', builtin: true },
         phoenix:    { text: 'Server-connected required', builtin: false },
         solid:      { text: 'Manual SW + IDB', builtin: false },
         svelte:     { text: 'Manual SW + IDB', builtin: false },
@@ -384,8 +384,8 @@
     ];
 
     const FOOTPRINT_BARS = [
-      { label: 'Hyperstack Core (Bolt+Flash+Offline)', leftPct: 25.1, rightPct: 74.9, leftText: '29.1 KiB', rightText: '86.9 KiB saved vs 116 KiB' },
-      { label: 'Hyperstack Full (All 13 Engines)',     leftPct: 65.9, rightPct: 34.1, leftText: '76.5 KiB', rightText: '39.5 KiB headroom' },
+      { label: 'Hyperstack Starter (HTMX 4 + Bolt)', leftPct: 29.6, rightPct: 70.4, leftText: '34.36 KiB', rightText: '81.6 KiB saved vs 116 KiB' },
+      { label: 'Hyperstack Full (All 13 Engines)',     leftPct: 66.7, rightPct: 33.3, leftText: '77.34 KiB', rightText: '38.7 KiB headroom' },
       { label: 'Next.js (Minimal React + RSC)',        leftPct: 77.6, rightPct: 22.4, leftText: '~90 KB',  rightText: '+ Grid/Offline' },
       { label: 'TanStack Start (Minimal Start)',       leftPct: 90.0, rightPct: 10.0, leftText: '~108 KB', rightText: '+ BYO' },
     ];

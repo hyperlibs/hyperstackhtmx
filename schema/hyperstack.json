@@ -976,39 +976,51 @@
         },
         "hy-hook": {
           "engine": "hy-hook",
-          "description": "SSE + BroadcastChannel real-time hyperhook stream URL",
+          "description": "SSE + BroadcastChannel hyperhook channel/event binding (`channel:event`)",
           "type": "string",
-          "example": "hy-hook=\"/api/doc/stream\""
+          "example": "hy-hook=\"feed:patch\""
+        },
+        "hy-topic": {
+          "engine": "hy-hook",
+          "description": "Topic name or pattern subscribed by hy-hook SSE/BroadcastChannel node",
+          "type": "string",
+          "example": "hy-topic=\"orders\""
         },
         "hy-target": {
           "engine": "hy-hook",
-          "description": "Swap target for incoming hy-hook SSE messages",
+          "description": "CSS selector swap target for incoming hy-hook SSE/BroadcastChannel messages",
           "type": "string",
           "example": "hy-target=\"#live-feed\""
         },
-        "hy-action": {
+        "hy-swap": {
           "engine": "hy-hook",
-          "description": "Mutation action (innerHTML, append, merge, patch) for hy-hook",
+          "description": "Swap strategy (innerHTML, outerHTML, beforeend, afterbegin) for hy-hook",
           "type": "string",
-          "example": "hy-action=\"merge\""
+          "example": "hy-swap=\"beforeend\""
         },
-        "hy-channel": {
+        "hy-hook-listen": {
           "engine": "hy-hook",
-          "description": "Cross-tab BroadcastChannel mesh room identifier",
+          "description": "Emits/listens for named HyperHook events on target element",
           "type": "string",
-          "example": "hy-channel=\"room-1\""
+          "example": "hy-hook-listen=\"orders:updated\""
         },
-        "hy-trigger": {
+        "hy-hook-emit": {
           "engine": "hy-hook",
-          "description": "Event filter triggering outbound/inbound hy-hook",
+          "description": "Emits a HyperHook event payload on element interaction",
           "type": "string",
-          "example": "hy-trigger=\"hx-stream:patch\""
+          "example": "hy-hook-emit=\"orders:refresh\""
+        },
+        "hy-speculate-key": {
+          "engine": "hy-hook",
+          "description": "Key identifier for Plane 3 speculative pre-materialization cache",
+          "type": "string",
+          "example": "hy-speculate-key=\"tab_analytics\""
         },
         "hy-ai-stream": {
           "engine": "hy-hook",
-          "description": "Streaming token receiver binding for LLM/SSE output",
+          "description": "Target channel id for Plane 0 streaming token output",
           "type": "string",
-          "example": "hy-ai-stream=\"#ai-out\""
+          "example": "hy-ai-stream=\"101\""
         },
         "hx-users": {
           "engine": "users",

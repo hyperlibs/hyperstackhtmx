@@ -26,8 +26,13 @@ const COMPONENTS = [
   "hy-hook",
   "hx-component",
   "pgx-hud",
+  "bio-details",
+  "bio-feed",
+  "bio-invite",
+  "bio-links",
+  "bio-navbar",
   "bio-profile",
-  "bio-links"
+  "bio-talk"
 ];
 
 const META_COMPONENTS = [
@@ -362,7 +367,7 @@ const server = Bun.serve({
           HTMX + Shadcn + <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-600">Reactive Engine</span>
         </h1>
         <p class="text-lg md:text-xl text-muted-foreground max-w-3xl mb-6 leading-relaxed">
-          Hyperstack completes HTML as a hypermedia-first, hyperreactive lean framework on htmx 4. 100+ Shadcn-quality components. Modular zero-eval micro-engines. Zero NPM bloat.
+          Hyperstack completes HTML as a hypermedia-first, hyperreactive lean framework on htmx 4. 167 copy-paste UI components. Modular zero-eval micro-engines. Zero NPM bloat.
         </p>
         <p class="text-base text-muted-foreground max-w-2xl mb-10 leading-relaxed">
           Built for human developers <em>and</em> agentic AI coders who need predictable, composable, server-driven UIs.
@@ -392,7 +397,7 @@ const server = Bun.serve({
           <div class="bg-background p-6 rounded-2xl shadow-sm border border-border hover:shadow-md transition-shadow">
             <div class="h-10 w-10 bg-primary/10 text-primary rounded-lg flex items-center justify-center mb-4 text-lg font-bold">⚡</div>
             <h3 class="text-lg font-bold mb-2">htmx-bolt.js</h3>
-            <p class="text-sm text-muted-foreground leading-relaxed">~2KB reactive engine. Proxy-based local state, declarative bindings, server-driven state sync via HX-Trigger. The missing middle ground.</p>
+            <p class="text-sm text-muted-foreground leading-relaxed">21.13 KiB gzip reactive engine. Proxy-based local state, declarative bindings, server-driven state sync via HX-Trigger. The missing middle ground.</p>
           </div>
           <div class="bg-background p-6 rounded-2xl shadow-sm border border-border hover:shadow-md transition-shadow">
             <div class="h-10 w-10 bg-primary/10 text-primary rounded-lg flex items-center justify-center mb-4 text-lg font-bold">🔍</div>
@@ -406,8 +411,8 @@ const server = Bun.serve({
           </div>
           <div class="bg-background p-6 rounded-2xl shadow-sm border border-border hover:shadow-md transition-shadow">
             <div class="h-10 w-10 bg-primary/10 text-primary rounded-lg flex items-center justify-center mb-4 text-lg font-bold">📦</div>
-            <h3 class="text-lg font-bold mb-2">100+ Components</h3>
-            <p class="text-sm text-muted-foreground leading-relaxed">Shadcn/ui-quality HTML components. Copy-paste directly. No NPM, no Virtual DOM, no build step for logic. Full ownership.</p>
+            <h3 class="text-lg font-bold mb-2">167 Components</h3>
+            <p class="text-sm text-muted-foreground leading-relaxed">167 HTML components + 6 getting-started guides + 57 Go DSL constructors. Copy-paste directly. No NPM, no Virtual DOM, no build step for logic. Full ownership.</p>
           </div>
         </div>
       </div>
@@ -426,7 +431,7 @@ const server = Bun.serve({
             <li class="flex gap-3"><span class="font-bold text-primary shrink-0">04.</span><span>Instant local reactivity via Bolt — dropdowns, tabs, toggles without round-trips</span></li>
             <li class="flex gap-3"><span class="font-bold text-primary shrink-0">05.</span><span>Backend agnostic — Python, Go, PHP, Rust, Bun, any language that returns HTML</span></li>
             <li class="flex gap-3"><span class="font-bold text-primary shrink-0">06.</span><span>Tailwind-native theming — CSS variable system for dark mode and custom brands</span></li>
-            <li class="flex gap-3"><span class="font-bold text-primary shrink-0">07.</span><span>~71 KB gzipped for all 13 engines — no hydration pass, no virtual DOM</span></li>
+            <li class="flex gap-3"><span class="font-bold text-primary shrink-0">07.</span><span>77.34 KiB gzipped for all 13 core engines (79,196 B) — zero hydration pass, no virtual DOM</span></li>
             <li class="flex gap-3"><span class="font-bold text-primary shrink-0">08.</span><span>Progressive enhancement — start pure htmx, add Bolt/Flash only where needed</span></li>
             <li class="flex gap-3"><span class="font-bold text-primary shrink-0">09.</span><span>7 layout primitives — dashboards, marketing, print, canvases, mobile-first</span></li>
             <li class="flex gap-3"><span class="font-bold text-primary shrink-0">10.</span><span>No build step for logic — HTML is the component, the server is the framework</span></li>
@@ -440,7 +445,7 @@ const server = Bun.serve({
             <li class="flex gap-3"><span class="font-bold text-primary shrink-0">02.</span><span>Declarative attribute-based behavior — no imperative JS to reason about</span></li>
             <li class="flex gap-3"><span class="font-bold text-primary shrink-0">03.</span><span>Predictable composition — contracts that agents can reliably assemble</span></li>
             <li class="flex gap-3"><span class="font-bold text-primary shrink-0">04.</span><span>Minimal hidden side effects — what you see in the HTML is what happens</span></li>
-            <li class="flex gap-3"><span class="font-bold text-primary shrink-0">05.</span><span>Machine-readable component patterns — consistent naming across 100+ components</span></li>
+            <li class="flex gap-3"><span class="font-bold text-primary shrink-0">05.</span><span>Machine-readable component patterns — consistent naming across 167 components</span></li>
             <li class="flex gap-3"><span class="font-bold text-primary shrink-0">06.</span><span>No complex build toolchain — agents don't manage webpack/vite/turbopack configs</span></li>
             <li class="flex gap-3"><span class="font-bold text-primary shrink-0">07.</span><span>Server-driven mutations — modify UI by returning HTML fragments, not client state graphs</span></li>
             <li class="flex gap-3"><span class="font-bold text-primary shrink-0">08.</span><span>Copy-paste atomic components — compose UIs by concatenating well-defined HTML blocks</span></li>
@@ -623,6 +628,12 @@ const server = Bun.serve({
     }
 
     if (url.pathname === "/api/pgx/status") {
+      if (req.headers.get("HX-Request") === "true") {
+        return new Response(
+          `<div id="pgx-status-pill" class="inline-flex items-center gap-2 text-xs font-mono text-emerald-400">PGX Preview Mock • 136 MB RSS • 1,003 DBs • Mint P50: 6.2ms</div>`,
+          { headers: { "Content-Type": "text/html; charset=utf-8" } }
+        );
+      }
       const status = {
         memory: {
           rss_bytes: 142606336,
@@ -740,6 +751,9 @@ const server = Bun.serve({
     if (url.pathname === "/schema/hyperstack.json") {
       return new Response(Bun.file("schema/hyperstack.json"), { headers: { "Content-Type": "application/json" } });
     }
+    if (url.pathname === "/schema/hyperstack.mx") {
+      return new Response(Bun.file("schema/hyperstack.mx"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+    }
 
     // Universal public file serving
     const publicFile = Bun.file(`public${url.pathname}`);
@@ -748,7 +762,7 @@ const server = Bun.serve({
       if (url.pathname.endsWith(".js")) contentType = "application/javascript";
       else if (url.pathname.endsWith(".css")) contentType = "text/css";
       else if (url.pathname.endsWith(".json")) contentType = "application/json";
-      else if (url.pathname.endsWith(".txt")) contentType = "text/plain; charset=utf-8";
+      else if (url.pathname.endsWith(".fx") || url.pathname.endsWith(".mx") || url.pathname.endsWith(".txt")) contentType = "text/plain; charset=utf-8";
       else if (url.pathname.endsWith(".html")) contentType = "text/html; charset=utf-8";
       else if (url.pathname.endsWith(".png")) contentType = "image/png";
       else if (url.pathname.endsWith(".svg")) contentType = "image/svg+xml";
@@ -779,7 +793,7 @@ const server = Bun.serve({
       }
     }
 
-    // Hyperstack 1.0 Architecture & Multi-Language Release Guide
+    // Hyperstack v1.2.0 Architecture & Full-Stack Reference Guide
     if (url.pathname === "/docs" || url.pathname === "/docs/" || url.pathname === "/docs/1.0" || url.pathname === "/docs/release-1.0") {
       return new Response(Bun.file("public/docs/index.html"), { headers: { "Content-Type": "text/html; charset=utf-8" } });
     }

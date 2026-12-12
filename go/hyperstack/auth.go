@@ -299,9 +299,10 @@ type AuthConfig struct {
 	Authenticate   func(ctx context.Context, username, password string) (*Session, error)
 }
 
-func defaultLoginCardHTML(prefix, nextURL string) string {
+func defaultLoginCardHTML(prefix, nextURL, csrfToken string) string {
 	safePrefix := html.EscapeString(prefix)
 	safeNext := html.EscapeString(nextURL)
+	safeCSRF := html.EscapeString(csrfToken)
 	return fmt.Sprintf(`<div id="auth-card" class="max-w-md mx-auto my-12 p-6 rounded-xl border border-slate-200 bg-white shadow-sm space-y-4">
   <div class="space-y-1">
     <h1 class="text-xl font-bold text-slate-900">Sign in to Hyperstack</h1>
@@ -309,6 +310,7 @@ func defaultLoginCardHTML(prefix, nextURL string) string {
   </div>
   <form hx-post="%s/login" hx-target="#auth-card" hx-swap="outerHTML" class="space-y-3">
     <input type="hidden" name="next" value="%s">
+    <input type="hidden" name="_csrf" value="%s">
     <div id="auth-feedback" data-error-for="credentials" class="text-xs text-red-600"></div>
     <div class="space-y-1">
       <label class="text-xs font-medium text-slate-700" for="hs-login-user">Username or Email</label>
@@ -326,7 +328,7 @@ func defaultLoginCardHTML(prefix, nextURL string) string {
       Sign In
     </button>
   </form>
-</div>`, safePrefix, safeNext)
+</div>`, safePrefix, safeNext, safeCSRF)
 }
 
 // MountAuth installs session resolution middleware and registers /auth/login, /auth/logout, and /auth/session.
@@ -357,7 +359,20 @@ func (a *App) MountAuth(cfg AuthConfig) *SessionManager {
 	g := a.Group(prefix)
 	g.GET("/login", func(c *Context) error {
 		nextURL := SafeRedirectTarget(c.Query("next"), afterLogin)
-		return c.Page("auth-card", "Sign In", defaultLoginCardHTML(prefix, nextURL), cfg.PageShell)
+		csrfVal := ""
+		if ck, err := c.Request.Cookie(csrfCookie); err == nil && ck.Value != "" {
+			csrfVal = ck.Value
+		} else {
+			csrfVal = randomHex(16)
+			http.SetCookie(c.Response, &http.Cookie{
+				Name:     csrfCookie,
+				Value:    csrfVal,
+				Path:     "/",
+				SameSite: http.SameSiteLaxMode,
+				Secure:   mgr.cfg.Secure,
+			})
+		}
+		return c.Page("auth-card", "Sign In", defaultLoginCardHTML(prefix, nextURL, csrfVal), cfg.PageShell)
 	})
 
 	g.POST("/login", func(c *Context) error {

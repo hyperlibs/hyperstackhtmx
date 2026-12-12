@@ -28,7 +28,7 @@
           <tr class="hover:bg-muted/30">
             <td class="py-3 px-4 text-sky-500">const total = useMemo(() =&gt; price * qty, [price, qty])</td>
             <td class="py-3 px-4 text-emerald-500">const total = computed(() =&gt; price.value * qty.value)</td>
-            <td class="py-3 px-4 text-primary font-bold">hx-computed='{ "total": price * qty }'</td>
+            <td class="py-3 px-4 text-primary font-bold">hx-computed='{ "total": "price * qty" }'</td>
           </tr>
           <tr class="hover:bg-muted/30">
             <td class="py-3 px-4 text-sky-500">useEffect(() =&gt; { log(count) }, [count])</td>

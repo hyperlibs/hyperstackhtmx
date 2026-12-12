@@ -121,8 +121,9 @@ A real-time document editor where each block is addressed by `objid`, protected 
 
   <main docid="doc_q4_plan" 
         class="max-w-3xl mx-auto bg-white shadow-sm border rounded-xl p-8 space-y-4"
-        hy-hook="/api/doc/stream" 
-        hy-action="merge" 
+        hy-hook="doc:patch"
+        hy-topic="doc_q4_plan"
+        hy-swap="innerHTML"
         hy-target="this">
 
     <header class="border-b pb-4">
@@ -620,7 +621,7 @@ async fn get_canvas_fragment() -> axum::response::Html<&'static str> {
 
 - **Z-Index Spaghetti Eliminated**: Photoshop-style 0–9 elevation layered over 4 semantic planes (`surface`, `content`, `manipulator`, `hud`) guarantees elements stack deterministically.
 - **Zero Click Interception**: Manipulator layers automatically set `pointer-events: none` while promoting `.handle` elements to `pointer-events: auto`. Drag handles are clickable without blocking card selections underneath.
-- **60–80% Fewer Tokens for AI**: AI coding agents describe complex canvas overlays in concise semantic HTML tags rather than hundreds of lines of Canvas API or React Konva wiring code.
+- **Concise HTML Notation**: AI coding agents describe complex canvas overlays in declarative semantic HTML tags rather than imperative Canvas or React Konva wiring code.
 </details>
 
 ---
@@ -630,20 +631,20 @@ async fn get_canvas_fragment() -> axum::response::Html<&'static str> {
 | Metric / Dimension | React / Next.js SPA | Hyperstack 1.0 |
 | :--- | :--- | :--- |
 | **Core Architecture** | Client-side Virtual DOM diffing & reconciliation | Server-authoritative Hypermedia + Direct DOM Signals |
-| **Complete Runtime Payload** | ~130 KB (`react` + `react-dom`) *before* router, store, or UI primitives | **~74 KB gzipped for all 13 micro-engines combined** |
-| **First Contentful Paint (FCP)** | Client execution waterfall (HTML $\to$ JS download $\to$ JS parse $\to$ Hydration) | **Sub-millisecond** (native semantic HTML rendered immediately on stream arrival) |
+| **Complete Runtime Payload** | ~130 KB (`react` + `react-dom`) *before* router, store, or UI primitives | **77.34 KiB gzipped (79,196 B) for all 13 micro-engines combined** (see [docs/BENCHMARKS.md](BENCHMARKS.md)) |
+| **First Contentful Paint (FCP)** | Client execution waterfall (HTML $\to$ JS download $\to$ JS parse $\to$ Hydration) | **Immediate HTML paint** (native semantic HTML rendered directly without VDOM hydration) |
 | **State Drift Risk** | High (Client Redux/Zustand store drifts from backend database) | **Zero** (Server is single source of truth; client updates via atomic invertible patches) |
 | **Data Grid Write Complexity** | $O(N)$ re-render sweep across component tree | **$O(1)$ coordinate-keyed sparse matrix write** |
-| **Collaborative Undo** | Requires complex custom CRDT/Operational Transformation layers | **Native element-scoped invertible delta rollback ($\le 0.02\text{ms}$)** |
+| **Collaborative Undo** | Requires complex custom CRDT/Operational Transformation layers | **Native element-scoped invertible delta rollback (`Ctrl+Z` local memory)** |
 | **Toolchain & Runtime** | Node.js, npm/yarn, Webpack/Vite, Babel/SWC | **Zero Node.js runtime**; 100% native Go, Python, C#, or Rust execution |
 | **AI Agent Comprehension** | Complex JSX abstractions, hook dependency arrays, closure captures | **Standard HTML AST** with explicit `objid` selectors |
-| **LLM Token Consumption** | High (Verbose TypeScript interfaces, component wrapping boilerplate) | **60–80% lower** (concise declarative HTML attributes) |
+| **LLM Syntax Overhead** | High (Verbose TypeScript interfaces, component wrapping boilerplate) | **Concise declarative HTML attributes & `schema/hyperstack.mx`** |
 
 ---
 
 ## 6. Automated Verification & Reproducibility Suite
 
-Every benchmark and architectural claim in Hyperstack is enforced by automated test suites in CI:
+Every current benchmark and contract claim in Hyperstack is verified by automated test suites (`bun run typecheck`, `bun test`, `bun run check:contracts`, `go test ./...` — historical v1.0 baseline counts preserved below, live figures in [docs/BENCHMARKS.md](BENCHMARKS.md) & [docs/IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md)):
 
 | Test Suite | File Location | Coverage Scope | Result |
 | :--- | :--- | :--- | :---: |

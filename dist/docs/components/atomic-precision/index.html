@@ -382,8 +382,8 @@
     <!-- CODE SAMPLE -->
     <div class="p-5 rounded-2xl border border-slate-200 bg-[#f8fafc] space-y-2 font-mono text-xs">
       <div class="flex items-center justify-between text-[11px] text-slate-500 font-sans font-semibold border-b border-slate-200 pb-2">
-        <span>💻 Declarative CMS Block Definition (HTML &amp; Hot Patch Delta)</span>
-        <span class="text-indigo-600 font-mono">views/components/block-builder.html</span>
+        <span>💻 Example CMS Block Pattern (HTML &amp; Stream Patch Delta)</span>
+        <span class="text-indigo-600 font-mono">Pattern: blockid + hx-stream</span>
       </div>
       <pre class="overflow-x-auto text-slate-800 leading-relaxed"><code>&lt;!-- 1. Atomically Addressed Canvas Block --&gt;
 &lt;div blockid="hw-block-buybox" layer="3"
@@ -402,7 +402,7 @@
   "op": "set_style",
   "prop": "transform",
   "val": "translate3d(140px, 60px, 0)",
-  "inverse": "translate3d(120px, 45px, 0)" // Instant 0.02ms Ctrl+Z rollback
+  "inverse": "translate3d(120px, 45px, 0)" // Scoped Ctrl+Z rollback delta
 }</code></pre>
     </div>
   </section>
@@ -478,8 +478,8 @@
     <!-- CODE SAMPLE -->
     <div class="p-5 rounded-2xl border border-slate-200 bg-[#f8fafc] space-y-2 font-mono text-xs">
       <div class="flex items-center justify-between text-[11px] text-slate-500 font-sans font-semibold border-b border-slate-200 pb-2">
-        <span>💻 Declarative E-Commerce Buy Box with Fine-Grained Signals</span>
-        <span class="text-emerald-700 font-mono">views/components/ecommerce-buybox.html</span>
+        <span>💻 Example E-Commerce Buy Box with Fine-Grained Signals</span>
+        <span class="text-emerald-700 font-mono">Pattern: objid + hx-state</span>
       </div>
       <pre class="overflow-x-auto text-slate-800 leading-relaxed"><code>&lt;!-- State isolated to the Buy Box container --&gt;
 &lt;div objid="buybox-kb-01" hx-state='{ "price": 189, "qty": 1, "stock": 14 }' class="p-6 border rounded-2xl"&gt;
@@ -514,7 +514,7 @@
         Million-Cell 2D Sparse Matrix (<code>rowid</code> &amp; <code>cellid</code>)
       </h2>
       <p class="text-xs text-slate-500 leading-relaxed">
-        ERP software requires editing high-density ledgers without table re-renders. Hyperstack uses an in-memory 2D Sparse Matrix where cell coordinates <code>(row, col)</code> are mutated in $O(1)$ time ($&gt;1,000,000$ cell writes/sec).
+        ERP software requires editing high-density ledgers without table re-renders. Hyperstack uses an in-memory 2D Sparse Matrix where cell coordinates <code>(row, col)</code> are mutated in $O(1)$ time (427,000+ writes/sec in Bun benchmarks).
       </p>
     </div>
 
@@ -601,8 +601,8 @@
     <!-- CODE SAMPLE -->
     <div class="p-5 rounded-2xl border border-slate-200 bg-[#f8fafc] space-y-2 font-mono text-xs">
       <div class="flex items-center justify-between text-[11px] text-slate-500 font-sans font-semibold border-b border-slate-200 pb-2">
-        <span>💻 2D Sparse Matrix High-Density ERP Row (Go DSL &amp; HTML)</span>
-        <span class="text-blue-700 font-mono">go/components/erp_grid.go</span>
+        <span>💻 2D Sparse Matrix ERP Row Example (Go DSL MetaText)</span>
+        <span class="text-blue-700 font-mono">go/components/metatext.go</span>
       </div>
       <pre class="overflow-x-auto text-slate-800 leading-relaxed"><code>// 1. Go DSL Component Constructor using official MetaText primitive
 func ERPTableRow(rowID string, customer string, account string, amount float64) Component {
@@ -624,7 +624,7 @@ func ERPTableRow(rowID string, customer string, account string, amount float64) 
 }
 
 // 2. Client-side O(1) Atomic Sparse Cell Write
-HxBolt.matrix().set(rowIdx, colIdx, 4770.00); // 1,096,000 writes/sec throughput</code></pre>
+HxBolt.matrix().set(rowIdx, colIdx, 4770.00); // 427,000+ writes/sec benchmarked in Bun</code></pre>
     </div>
   </section>
 
@@ -667,7 +667,7 @@ HxBolt.matrix().set(rowIdx, colIdx, 4770.00); // 1,096,000 writes/sec throughput
     <div class="p-5 rounded-2xl border border-slate-200 bg-[#f8fafc] space-y-2 font-mono text-xs">
       <div class="flex items-center justify-between text-[11px] text-slate-500 font-sans font-semibold border-b border-slate-200 pb-2">
         <span>💻 Declarative Kinetic Simulation Primitive</span>
-        <span class="text-cyan-700 font-mono">views/components/kinetic-sim.html</span>
+        <span class="text-cyan-700 font-mono">views/components/simulation.html</span>
       </div>
       <pre class="overflow-x-auto text-slate-800 leading-relaxed"><code>&lt;!-- Zero-line JavaScript setup for physics simulations --&gt;
 &lt;canvas hx-sim="boids"
@@ -732,7 +732,7 @@ HxBolt.matrix().set(rowIdx, colIdx, 4770.00); // 1,096,000 writes/sec throughput
     <div class="p-5 rounded-2xl border border-slate-200 bg-[#f8fafc] space-y-2 font-mono text-xs">
       <div class="flex items-center justify-between text-[11px] text-slate-500 font-sans font-semibold border-b border-slate-200 pb-2">
         <span>💻 Declarative appz Mobile OS Layout Specification</span>
-        <span class="text-rose-700 font-mono">views/layouts/mobile-os.html</span>
+        <span class="text-rose-700 font-mono">views/components/layout-mapp.html</span>
       </div>
       <pre class="overflow-x-auto text-slate-800 leading-relaxed"><code>&lt;app-shellui mode="mobile-portrait"&gt;
   &lt;app-bar title="Bio &amp; Identity" leading="menu" trailing="share"&gt;&lt;/app-bar&gt;

@@ -11,14 +11,14 @@ To prevent monolithic bloat and guarantee 10-year stability, the ecosystem is st
 ```
 github.com/hyperlibs/
 │
-├── 🏛️ Hyperstack (Current Repository) ─── "The Reactive Hypermedia Foundation" (~40KB)
+├── 🏛️ Hyperstack (Current Repository) ─── "The Reactive Hypermedia Foundation" (see docs/BENCHMARKS.md)
 │   ├── HTMX 4 core (fetch-based request / swap / SSE / history / CSP Level 3)
-│   ├── HxBolt (~2KB Proxy Reactive Signals & Computed Values)
+│   ├── HxBolt (Proxy Reactive Signals & Computed Values)
 │   ├── HxBolt.ticker (120 FPS high-frequency game/physics loop)
-│   ├── HxFlash & HxGrid (Levenshtein search & 100k-row virtualized tables)
+│   ├── HxFlash & HxGrid (Levenshtein search & virtualized tables)
 │   ├── HxForm, HxVibe, HxA11y, HxOffline
 │   ├── HyperFX Core Utility Helpers ($copy, $toast, $sound, $toggle, $undo)
-│   └── 200+ Copy-Paste Components, 10 Scientific Blocks, Appz & Hy-Hook
+│   └── 167 Native UI Components (+ 6 Guides), 10 Scientific Blocks, Appz, Hy-Hook & HxUsers
 │
 ├── 🪐 htmFX (Dedicated Spatial Repository) ─── "Declarative 3D & Physics Extension"
 │   ├── <hx-viewport>, <hx-mesh>, <hx-particle>, <hx-light>
@@ -62,7 +62,7 @@ To maintain extreme token efficiency, zero build-tool bloat, and mathematical pr
 ---
 
 ### Milestone 1: Core Hypermedia Stabilization & Extension Isolation
-- **Feature**: Hard isolation of Core Hyperstack (~40KB) from specialized 3D/WebGPU domain logic using the `Hyperstack.directive()` interface.
+- **Feature**: Hard isolation of Core Hyperstack (`docs/BENCHMARKS.md`: 77.34 KiB gzipped across 13 engines) from external domain extensions using `Hyperstack.directive()`.
 - **Reasoning**: Prevents framework bloat, guarantees sub-millisecond execution for standard SaaS/CRUD/Dashboard applications, and provides a stable foundation.
 - **What It Overcomes**: Monolithic framework fatigue, 800KB+ client bundles, and runtime coupling bugs.
 - **Why AI Prefers It**: Zero dependency tree hallucinations; UI logic is pure, self-contained HTML attributes (`hx-state`, `hx-model`, `hx-text`).
@@ -82,7 +82,7 @@ To maintain extreme token efficiency, zero build-tool bloat, and mathematical pr
 - **Reasoning**: Tag nesting is an obsolete 30-year-old mental model. Modern screens and 3D viewports are flat coordinate coordinate planes.
 - **What It Overcomes**: Unbalanced closing tags (`</div></section>`), CSS specificity wars, `z-index: 9999` collisions, and JSON key repetition token waste.
 - **Why AI Prefers It**: 
-  1. **75% Token Reduction**: Schema declared once; records are raw tabular vectors.
+  1. **Compact Tabular Density**: Schema declared once; records are compact pipe-delimited rows rather than repeated object keys.
   2. **Zero Tag Balancing Errors**: No closing tags exist in the grammar.
 
 ---
@@ -237,7 +237,7 @@ JSON error diagnostics bloat compiler streams with redundant quotes, keys, and c
 }
 ```
 
-#### The Native `.mx` Diagnostic Way (28 tokens, 75% savings):
+#### The Native `.mx` Diagnostic Way (28 tokens):
 
 ```mx
 <!-- ✅ Native .mx Diagnostic Stream (Single Diagnostic) -->
@@ -266,12 +266,14 @@ When an AI agent or compiler parses this `.mx` diagnostic table, it repairs ever
 
 ## 🎯 Verification & Benchmark Proofs
 
-| Metric | Legacy React + JSON + Three.js | Hyperstack + `.mx` + HMLR | Impact |
+| Metric | Legacy React + JSON + Three.js | Hyperstack + `.mx` | Impact |
 |---|:---:|:---:|---|
-| **Average Component Token Cost** | 420 tokens | **95 tokens** | **~77% Token Reduction** |
-| **Build Tool Dependency Overhead** | 450MB `node_modules` | **0MB (Native / Wasm)** | **Zero Configuration Rot** |
-| **Hydration Error Rate** | Common (SSR/CSR mismatch) | **Mathematically Zero** | **Deterministic DOM Adoption** |
-| **Compiler Healing Speed** | 3–5 LLM iterations | **1 Single-Pass Correction** | **80% Cost & Latency Savings** |
+| **Client Runtime Footprint** | ~100–130+ KiB baseline before UI/table kits | **77.34 KiB gzipped (all 13 engines)** | **Single Self-Contained Suite** |
+| **Build Tool Dependency Overhead** | `node_modules` + bundler pipeline | **0 MB client build for end-user apps** | **Zero Configuration Rot** |
+| **Hydration Error Rate** | Common (SSR/CSR mismatch) | **Zero client hydration phase** | **Direct HTML Swaps** |
+| **Static Contract Checks** | Runtime / TS boilerplate | **`bun run check:contracts` + `@diag`** | **Pre-Runtime Contract Guard** |
+
+*(Note: Target HMLR/Wasm compiler features remain roadmap items tracked across repositories — see [docs/IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) and [docs/BENCHMARKS.md](docs/BENCHMARKS.md) for verified measurements in this repo.)*
 
 ---
 

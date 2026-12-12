@@ -5,8 +5,8 @@ import path from "path";
 
 const CHROMIUM_CANDIDATES = [
   process.env.CHROME_PATH || "",
-  "C:\\Users\\david\\AppData\\Local\\ms-playwright\\chromium-1234\\chrome-win64\\chrome.exe",
   "C:\\Users\\david\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe",
+  "C:\\Users\\david\\AppData\\Local\\ms-playwright\\chromium-1234\\chrome-win64\\chrome.exe",
   "/usr/bin/chromium",
   "/usr/bin/google-chrome",
 ];
@@ -100,6 +100,9 @@ describe("HTMX 4 Native Runtime E2E (Pure Bun + Real Chromium CDP)", () => {
 
   async function newSession(): Promise<BunCdpSession> {
     const res = await fetch(`${cdpHttpBase}/json/new?about:blank`, { method: "PUT" });
+    if (!res.ok) {
+      throw new Error(`CDP /json/new failed (${res.status}): ${await res.text()}`);
+    }
     const target: any = await res.json();
     const s = new BunCdpSession();
     await s.connect(target.webSocketDebuggerUrl);
@@ -107,6 +110,8 @@ describe("HTMX 4 Native Runtime E2E (Pure Bun + Real Chromium CDP)", () => {
   }
 
   beforeAll(async () => {
+    if (!process.env.NO_PROXY) process.env.NO_PROXY = "127.0.0.1,localhost";
+    if (!process.env.no_proxy) process.env.no_proxy = process.env.NO_PROXY;
     server = Bun.serve({
       port: 0,
       async fetch(req) {
@@ -295,21 +300,29 @@ tab: overview
     }
 
     userDir = mkdtempSync(path.join(tmpdir(), "hs-e2e-"));
-    browserProc = Bun.spawn([
-      exe,
-      "--headless=new",
+    const chromeArgs = [
+      ...(exe.includes("headless-shell") ? [] : ["--headless=new"]),
       `--remote-debugging-port=${cdpPort}`,
       "--no-sandbox",
       "--disable-gpu",
-      `--user-data-dir=${userDir}`
-    ], { stdout: "ignore", stderr: "ignore" });
+      "--no-proxy-server",
+      `--user-data-dir=${userDir}`,
+    ];
+    browserProc = Bun.spawn([exe, ...chromeArgs], { stdout: "ignore", stderr: "ignore" });
 
-    for (let i = 0; i < 60; i++) {
+    let ready = false;
+    for (let i = 0; i < 80; i++) {
       try {
         const r = await fetch(`${cdpHttpBase}/json/version`);
-        if (r.ok) break;
+        if (r.ok) {
+          ready = true;
+          break;
+        }
       } catch {}
       await Bun.sleep(100);
+    }
+    if (!ready) {
+      throw new Error(`Chromium CDP failed to become ready at ${cdpHttpBase}/json/version`);
     }
   });
 

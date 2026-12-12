@@ -68,10 +68,9 @@ HX-Trigger: {"htmx:toast": {"message": "Position Closed", "type": "success"}}
 Declarative real-time webhooks and event streaming over SSE and multi-tab `BroadcastChannel` mesh (with WebSockets and WebTransport on the v2.0 roadmap):
 
 ```html
-<div hy-hook="/api/live-orders" 
-     hy-action="merge" 
-     hy-filter="status == 'active'" 
-     hy-codec="json" 
+<div hy-hook="orders:update"
+     hy-topic="orders"
+     hy-swap="beforeend"
      hy-target="#order-feed">
   <div id="order-feed" class="divide-y"></div>
 </div>
@@ -80,7 +79,7 @@ Declarative real-time webhooks and event streaming over SSE and multi-tab `Broad
 **Wire Event Format**:
 ```
 event: hy-hook
-data: {"id": "ord-883", "status": "active", "html": "<div class='p-3'>Order #883 • $420.00</div>"}
+data: {"topic":"orders","type":"orders:update","target":"#order-feed","swap":"beforeend","html":"<div class='p-3'>Order #883 • $420.00</div>"}
 ```
 
 ---

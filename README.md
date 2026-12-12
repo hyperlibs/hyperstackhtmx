@@ -40,8 +40,7 @@ Hyperstack uses the official **HTMX 4** (`4.0.0`) runtime as its underlying hype
 | **HTMX 4 Core** | `public/vendor/htmx.min.js` | Modern `fetch()` request pipeline, OOB fragment swaps, history, and DOM events. |
 | **`hx-csp`** | `public/vendor/hx-csp.min.js` | Strict Content Security Policy (Level 3) enforcement with zero `eval()` or `new Function()`. |
 | **`hx-live`** | `public/vendor/hx-live.min.js` | DOM-based live reactivity and fine-grained DOM state synchronization. |
-| **`hx-alpine-compat`** | `public/vendor/hx-alpine-compat.min.js` | Direct drop-in syntax compatibility for Alpine.js reactive attribute patterns. |
-| **`htmx-4`** (native) | `public/vendor/htmx.min.js` | Native HTMX 4 core (`htmx.registerExtension` + colon events `htmx:after:process`, `htmx:after:request`, `htmx:response:error`). Zero HTMX 2 legacy shims. |
+| **`htmx-4`** (native) | `public/vendor/htmx.min.js` | Native HTMX 4 core (`htmx.registerExtension` + colon events `htmx:after:process`, `htmx:after:request`, `htmx:response:error`). Zero HTMX 2 or Alpine legacy shims. |
 
 ---
 
@@ -51,17 +50,15 @@ Hyperstack introduces **Hyperhooks (`hy-hook`)**, a declarative hypermedia proto
 
 - **Declarative Wire Subscriptions**: Connect any HTML container to live server webhooks with zero custom JavaScript:
   ```html
-  <div hy-hook="/api/live-orders" 
-       hy-action="merge" 
-       hy-filter="status == 'active'" 
-       hy-target="#order-list"
-       hy-codec="json">
+  <div hy-hook="orders:update"
+       hy-topic="orders"
+       hy-swap="beforeend"
+       hy-target="#order-list">
     <div id="order-list" class="divide-y"></div>
   </div>
   ```
-- **Resilient Mesh Transport**: Connects over Server-Sent Events (SSE) and `BroadcastChannel` cross-tab sync, with WebTransport / WebSocket adapters on the v2.0 roadmap.
-- **Bit-Packed Zero-Copy Framing**: Compact serialization format designed for edge AI, mobile POS, and enterprise ERP event streams.
-- **Go Dispatcher DSL**: Native Go server integration via `hy_hook.NewDispatcher()` in `go/components/hy_hook.go`.
+- **Resilient Mesh Transport**: Connects over Server-Sent Events (SSE) and `BroadcastChannel` cross-tab sync (with WebTransport / WebSocket adapters on the v2.0 roadmap — see [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATION_STATUS.md)).
+- **Binary Frame Helpers & Go Broker**: Compact binary encode/decode helpers (`encodeFrame` / `decodeFrame`) plus native Go SSE broker via `components.HyHook(...)` and `components.GlobalHyperHookBroker` in `go/components/hy_hook.go`.
 
 ---
 
@@ -99,28 +96,29 @@ Hyperstack = HTMX 4 (Modern DOM & Fetch Hypermedia Core)
        + Canvas (Layer-Indexed Spatial Node Graphs & Live Béziers)
        + DevTools (Telemetry Bridge, Real-Time Signal HUD & @diag)
        + Appz (4-Layer Mobile OS, Photoshop 0–9 Layers & Hardware Bridge)
-       + Hy-Hook (Hypermedia Webhooks & Streaming Binary Protocol)
-       + 170+ Native Components (Core Primitives + Smart Telemetry Widgets + 10 Design Blocks)
+       + Hy-Hook (Hypermedia Webhooks & Cross-Tab SSE Streaming)
+       + HxUsers (Go /auth/* Sessions, Sticky Cookies & Offline Beacons)
+       + 167 Native UI Components (+ 6 Guides, 57 Mapped Go DSL Constructors)
 ```
 
 ---
 
-## 📦 The 13 Core Micro-Engines (76.5 KiB Gzipped Total) + `hy-hook`
+## 📦 The 13 Core Micro-Engines (77.34 KiB Gzipped Total) + `hy-hook` & `hx-users`
 
-> Sizes below are exact gzipped bytes of the 13 core bundles and are enforced by `tests/benchmarks.test.ts`; see [docs/BENCHMARKS.md](docs/BENCHMARKS.md) for the full raw/gzip table and methodology. `hy-hook.js` (`src/hy-hook.ts`) ships alongside them as an optional streaming extension.
+> Sizes below are exact gzipped bytes of the 13 core bundles and are enforced by `tests/benchmarks.test.ts`; see [docs/BENCHMARKS.md](docs/BENCHMARKS.md) for the full raw/gzip table and [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATION_STATUS.md) for verified vs. half-done module status. `hy-hook.js` (`src/hy-hook.ts`) and `hx-users.js` (`src/hx-users.ts` + `src/hx-users.fx`) ship alongside them as optional full-stack extensions.
 
 | Engine | Source (`src/`) | Distribution (`public/`) | Size (Gzipped) | Mathematical & Algorithmic Foundation | Capabilities |
 |---|---|---|---|---|---|
-| **⚡ Bolt** | `htmx-bolt.ts` | `htmx-bolt.js` | 21.28 KB | $O(1)$ coordinate-keyed sparse matrix & microtask batching | Signals, dependency tracking via deep Proxies, computed properties, `$store`, `HxBolt.matrix`, 120 FPS ticker, zero-eval safe evaluator. |
+| **⚡ Bolt** | `htmx-bolt.ts` | `htmx-bolt.js` | 21.13 KB | $O(1)$ coordinate-keyed sparse matrix & microtask batching | Signals, dependency tracking via deep Proxies, computed properties, `$store`, `HxBolt.matrix`, 120 FPS ticker, zero-eval safe evaluator. |
 | **🔍 Flash** | `htmx-flash.ts` | `htmx-flash.js` | 3.42 KB | TypedArray columnar indexing & bitmask query filters | In-memory fuzzy search (`hx-flash-search`), multi-column filters, TypedArray columnar store (`createColumnStore`). |
 | **🪟 Virtual** | `htmx-virtual.ts` | `htmx-virtual.js` | 2.61 KB | $O(1)$ spatial slicing & binary row-height bisecting | Bi-directional 2D windowing virtualization with pinned rows/columns for million-row tables. |
-| **📊 Calc** | `htmx-calc.ts` | `htmx-calc.js` | 2.29 KB | Kahn's algorithm topological DAG sort & cycle detection | Reactive formula DAG engine with coordinate references (`A1`, `SUM(A1:B10)`) and `#CYCLE!` detection. |
+| **📊 Calc** | `htmx-calc.ts` | `htmx-calc.js` | 3.12 KB | Kahn's algorithm topological DAG sort & cycle detection | Reactive formula DAG engine with coordinate references (`A1`, `SUM(A1:B10)`), zero-eval AST math, and `#CYCLE!` detection. |
 | **📝 Form** | `htmx-form.ts` | `htmx-form.js` | 3.88 KB | Deterministic finite-state machine (FSM) validation | Declarative validation (`hx-validate="required\|email"`), optimistic cell transactions with undo/redo (`Ctrl+Z`). |
 | **🌊 Vibe** | `htmx-vibe.ts` | `htmx-vibe.js` | 5.87 KB | Damped harmonic oscillator kinematics: $m \ddot{x} + c \dot{x} + kx = 0$ | FLIP layout animation engine, spring physics solver (`SpringSolver`), stagger sequences, scroll triggers, `hx-component` & `hx-blips`. |
-| **📋 Grid** | `htmx-grid.ts` | `htmx-grid.js` | 8.68 KB | Frozen-pane offset math over virtualized column indices | Enterprise data grid & MetaGrid: column resize, drag reorder, pinned columns, CSV export, `.fx` panes. |
+| **📋 Grid** | `htmx-grid.ts` | `htmx-grid.js` | 8.77 KB | Frozen-pane offset math over virtualized column indices | Enterprise data grid & MetaGrid: column resize, drag reorder, pinned columns, CSV export, `.fx` panes. |
 | **🧬 Sim** | `htmx-sim.ts` | `htmx-sim.js` | 4.74 KB | Particle physics, Boids Reynolds rules, 2D Barnes-Hut gravity | Swarm intelligence flocking, N-Body orbital dynamics, elastic momentum, 23/3 Conway Life, slime mould sensors. |
 | **♿ A11y** | `htmx-a11y.ts` | `htmx-a11y.js` | 2.35 KB | WAI-ARIA roving coordinate space navigation | Modal focus trapping (`hx-trap-focus`), roving tabindex, 2D matrix navigation, Excel range selection. |
-| **📶 Offline** | `htmx-offline.ts` | `htmx-offline.js` | 4.39 KB | FIFO transaction journal with exponential backoff | IndexedDB mutation queues with exponential retry backoff and online sync. |
+| **📶 Offline** | `htmx-offline.ts` | `htmx-offline.js` | 4.49 KB | FIFO transaction journal with exponential backoff | IndexedDB mutation queues with exponential retry backoff and online sync. |
 | **🛠️ DevTools** | `htmx-devtools.ts` | `htmx-devtools.js` | 6.07 KB | Telemetry bridge & SARIF 2.1.0 diagnostic stream | Real-time signal inspector, swap latency timing metrics, `@diag` HUD. |
 | **🖼️ Canvas** | `htmx-canvas.ts` | `htmx-canvas.js` | 3.37 KB | Layer-indexed spatial node graph with live connector routing | Draggable node diagrams, automatic connector/bézier routing between nodes, per-node layer resolution. |
 | **📱 Appz** | `appz.ts` | `appz.js` | 7.53 KB | 0–9 Photoshop-style layer stack, viewport OS modes & coroutine channels | `app-shellui`, `app-bar`, `app-seg`, `app-layer`, `app-navbar`, bottom sheets, joystick HUD, haptics, hardware/network/battery bridge. |
@@ -131,20 +129,20 @@ Hyperstack = HTMX 4 (Modern DOM & Fetch Hypermedia Core)
 
 To ensure AI coding models never treat Hyperstack as a TypeScript SPA framework or import incompatible third-party UI kits:
 
-- **App-Authoring Boundary**: Applications built on Hyperstack contain **ZERO `.ts` files**, **ZERO `.jsx`/`.tsx` files**, **ZERO JS build tools**, and **ZERO external component libraries** (no Shadcn, MUI, Chakra, or DaisyUI — compose strictly from Hyperstack's 170+ native HTML partials, MetaComponents, `.mx` state/schemas, and `.fx` shaders).
+- **App-Authoring Boundary**: Applications built on Hyperstack contain **ZERO `.ts` files**, **ZERO `.jsx`/`.tsx` files**, **ZERO JS build tools**, and **ZERO external component libraries** (no Shadcn, MUI, Chakra, or DaisyUI — compose strictly from Hyperstack's 167 native HTML UI components + 6 guides, MetaComponents, `.mx` state/schemas, and `.fx` policies/shaders).
 - **Kernel-Only TypeScript**: `src/*.ts` files belong strictly to Core Kernel maintainers when browser low-level APIs (`Proxy`, `IndexedDB`, `navigator.locks`, `BroadcastChannel`, `requestAnimationFrame`, WebGL/Canvas, Service Worker) cannot be expressed in declarative HTML/`.fx`/`.mx`.
-- **Hybrid `Hyperstack + Go` Backend (Bypassable)**: Go (`go/hyperstack` + `go/components`) is the predefined full-stack backend for routing, middleware, RBAC/CSRF, SSE streaming, and `//go:embed` single-binary builds—yet 100% optional and bypassable with Python, PHP, .NET, Rust, Flutter, Swift, or any HTTP HTML server.
+- **Hybrid `Hyperstack + Go` Backend (Bypassable)**: Go (`go/hyperstack` + `go/components`) is the predefined full-stack backend for routing (`app.Group`, `c.Page`), HMAC auth/RBAC/CSRF (`app.MountAuth`, `RequireAuth`), sticky cookies + analytics (`MountUsers`), SSE streaming, and `//go:embed` single-binary builds—yet 100% optional and bypassable with Python, PHP, .NET, Rust, Flutter, Swift, or any HTTP HTML server.
 
 ## ⚡ Verified Performance & Automated Benchmarks
 
 Hyperstack includes an automated, reproducible benchmark suite (`bun run benchmark`) measuring real runtime throughput and payload efficiency. Full table, methodology and variance notes: [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 
-- **Complete 13-Engine Suite**: **226,979 B raw / 78,312 B gzipped** — smaller than a minimal Next.js (~90+ KB) or TanStack Start (~100–116+ KB) runtime before adding grid, formula, or offline libraries.
+- **Complete 13-Engine Suite**: **229,466 B raw / 79,196 B (77.34 KiB) gzipped** — smaller than a minimal Next.js (~90+ KB) or TanStack Start (~100–116+ KB) runtime before adding grid, formula, or offline libraries.
 - **Atomic 2D Sparse Matrix**: **427,000+ cell writes / second** in $O(1)$ coordinate space.
 - **In-Memory Columnar Search**: **0.146 ms query latency** across 10,000 rows.
 - **DAG Topological Solver**: **0.15 ms cascade resolution** across 500-level formula dependencies.
-- **Zero-`eval` Strict CSP Parser**: **1,500–3,600 complex expressions & arrow closures / second** with zero dynamic `new Function()`.
-- **Automated Verification**: CI runs `bun run typecheck`, all engine builds, `sha256sum -c CHECKSUMS.sha256`, the full `bun test` suite (215 tests across 28 files, 100% pass) and a 350 KB bundle budget on Linux, macOS and Windows.
+- **Zero-`eval` Strict CSP Parser**: **1,500–3,600 complex expressions & arrow closures / second** with zero dynamic `eval()` or `new Function()` anywhere in shipped runtime bundles.
+- **Automated Verification**: CI runs `bun run typecheck`, all engine builds, `bun run check:contracts`, `sha256sum -c CHECKSUMS.sha256`, the full `bun test` suite, and a 350,000 B uncompressed budget on Linux, macOS and Windows.
 
 ---
 
@@ -155,27 +153,27 @@ Hyperstack includes an automated, reproducible benchmark suite (`bun run benchma
 | Capability / Criterion | **Hyperstack (`hyperstackhtmx`)** | **TanStack Start** | **Next.js (React)** | **SolidStart** |
 |---|---|---|---|---|
 | **Client Build Pipeline** | **None for app users** — drop in vendored `<script>` tags | Vite / Rolldown + 5-phase RSC pipeline + route tree gen | Webpack / Turbopack + RSC bundler | Vinxi / Vite + Nitro |
-| **Core Runtime Footprint** | **76.5 KiB gzip** (all 13 core engines combined; 34.5 KiB starter w/ HTMX 4 + Bolt) | ~100–116 KB+ gzip minimal React Start app | ~90 KB+ gzip React + Next runtime | ~15–25 KB gzip core, grows with kits |
+| **Core Runtime Footprint** | **77.34 KiB gzip** (all 13 core engines combined; 34.36 KiB starter w/ HTMX 4 + Bolt) | ~100–116 KB+ gzip minimal React Start app | ~90 KB+ gzip React + Next runtime | ~15–25 KB gzip core, grows with kits |
 | **State & Reactivity Model** | Server HTML + fine-grained `HxBolt` signals (`hx-state`) | Client VDOM + TanStack Query/Router/Store | React VDOM + RSC + client hooks | Fine-grained signals + client hydration |
 | **High-Density Data & Formulas** | Built-in `HxVirtual` (2D), `HxFlash` (ColumnStore), `HxCalc` (DAG), `<meta-grid>` | Headless TanStack Table + Virtual (BYO markup & formula engine) | Bring your own (AG Grid / TanStack) | Bring your own |
-| **Real-Time Streaming** | Declarative `hy-hook` (SSE + `BroadcastChannel` + binary framing) | Custom SSE/WS + Query invalidation | Custom WS/SSE or RSC streaming | Custom WS/SSE |
+| **Real-Time Streaming** | Declarative `hy-hook` (SSE + `BroadcastChannel` + binary helpers) | Custom SSE/WS + Query invalidation | Custom WS/SSE or RSC streaming | Custom WS/SSE |
 | **Offline Mutation Sync** | Built-in `htmx-offline.js` (IndexedDB queue, exponential backoff, 409 conflict hook) | Manual Query persistence / custom sync | Manual SW + IndexedDB | Manual SW + IndexedDB |
 | **Backend Freedom & Concurrency** | **Any backend** (Go, Rust, Python, .NET, PHP) — no server-side Node SSR CPU tax | Node/Nitro (or Vite adapter + `nodejs_compat`) | Node.js / Edge JS runtime | Node / Nitro |
 | **AI Agent Error Surface** | Deterministic `hx-*` grammar + `@diag` SARIF 2.1.0 + `llms.txt` | Strong end-to-end TypeScript types (conceded advantage) | Huge training corpus, high hook/RSC churn | Smaller training corpus, TS types |
 | **Custom Markup Freedom** | Structured primitives + Tailwind utilities | **100% headless control** (conceded advantage) | **100% component control** | **100% component control** |
 
 > [!NOTE]
-> **Where Routing, Auth & Data Live:** Hyperstack intentionally delegates HTTP routing, session/JWT auth, and database persistence to your backend (Go, Rust, Python, .NET, Bun) rather than reinventing a JS meta-framework router. Client-side auth visibility binds declaratively via `HX-Auth-Roles` / `HX-Auth-Permissions` response headers, while offline data & mutations are handled by `HxFlash` (ColumnStore) and `htmx-offline.js` (IndexedDB queue + `409` conflict hook).
+> **Integrated `go/hyperstack` Routing, Auth & Bypassable Persistence:** Hyperstack provides a predefined, zero-dependency Go full-stack layer (`go/hyperstack` — router, scoped middleware, CSRF cookies, signed `/auth/*` HMAC sessions, `/users/*` sticky-session & beacon tracking) so teams can ship single-binary apps immediately, while remaining 100% bypassable by Python, Rust, .NET, PHP, or Bun. Client-side auth & identity visibility binds declaratively via `HX-User-Roles` / `HX-Auth-Roles` / `HX-Auth-Permissions` response headers alongside `hx-users.js` + `hx-users.fx`, while offline mutations & columnar search run via `HxFlash` and `htmx-offline.js`.
 
 ---
 
 ## 🗺️ Road to v2.0 — Full-Stack Offline-First Platform
 
-To evolve from an offline-sync engine into a complete **full-stack offline-capable platform** by **v2.0**:
-1. **Service Worker + `manifest.webmanifest` App-Shell**: Precached static assets, offline navigation fallback, and versioned cache invalidation paired with `htmx-offline.js` IndexedDB mutation replay.
-2. **Schema-Enforced HTML Linter (`bun run check:contracts` / `bun run lint:html`)**: Compile-time validation of `hx-*` and `hy-*` attributes and `.mx` pipe tables against `schema/hyperstack.mx` (plus synced `schema/hyperstack.json`) so AI agents get TSX-grade error feedback before runtime.
-3. **`hy-hook` v2.0 Transports**: Add WebTransport and WebSocket transport adapters on top of the existing SSE + `BroadcastChannel` mesh, with `Last-Event-ID` sequence resume.
-4. **Single-Binary Go `//go:embed` Distribution**: Embed vendored scripts, CSS, and templates directly into the Go binary for zero-dependency edge/hospital deployment.
+Status tracker across all modules (including half-done items): [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATION_STATUS.md). Key shipped & remaining pillars toward **v2.0**:
+1. **Service Worker + `manifest.webmanifest` App-Shell (Shipped)**: Precached static assets (`public/sw.js`), offline navigation fallback, and versioned cache invalidation paired with `htmx-offline.js` IndexedDB mutation replay (`hx-persist` client attribute binding remains pending).
+2. **Schema-Enforced HTML Linter (`bun run check:contracts`, Shipped)**: Compile-time validation of `hx-*` and `hy-*` attributes and `.mx` pipe tables against `schema/hyperstack.mx` + synced `schema/hyperstack.json`.
+3. **`hy-hook` v2.0 Transports (Pending)**: Add WebTransport, WebSocket transport adapters, and CRDT merge resolvers on top of the shipped SSE + `BroadcastChannel` mesh.
+4. **Single-Binary Go `//go:embed` Distribution (Shipped)**: Embed `public/` and `views/` directly into `server.go` for standalone offline/edge binary deployment (`hyperstack-server`).
 
 ---
 
@@ -310,13 +308,14 @@ func main() {
 <script src="/htmx-devtools.js"></script>  <!-- Real-Time Signal HUD & Telemetry -->
 <script src="/appz.js"></script>           <!-- 4-Layer Mobile OS & Hardware Bridge -->
 <script src="/hy-hook.js"></script>        <!-- Hyperhooks Webhooks & Streaming Protocol -->
+<script src="/hx-users.js"></script>       <!-- Identity, Sticky Cookies & Offline Beacons -->
 ```
 
 ### 2. Reactive Component Example
 
 ```html
 <div class="p-6 border border-border rounded-xl space-y-4 bg-card"
-     hx-computed='{ totalPrice: items.reduce((sum, i) => sum + (i.price * i.qty), 0) }'>
+     hx-computed='{ "totalPrice": "items.reduce((sum, i) => sum + (i.price * i.qty), 0)" }'>
 
   <!-- Initial State Declaration -->
   <script type="application/json" hx-state>
@@ -378,8 +377,11 @@ go run server.go
 # Compile TypeScript engines to public distribution bundles
 bun run build:engines
 
-# Run the automated unit test suite (215 tests across 28 files, 100% pass)
+# Run the automated unit test suite
 bun test
+
+# Validate HTML contracts against schema/hyperstack.mx
+bun run check:contracts
 
 # Verify SHA-256 release checksums
 bun run scripts/verify-checksums.ts
@@ -394,7 +396,7 @@ bun run scripts/verify-checksums.ts
 ### 🧭 Core Principles
 1. **Zero Virtual DOM**: HTML elements are the primary components; the server remains the single source of truth.
 2. **Native HTMX 4 Core**: Modern fetch pipeline, strict CSP Level 3 enforcement, and zero-eval reactivity.
-3. **Lean & Hyperreactive**: All 13 core micro-engines together weigh **72.8 KB gzipped** — smaller than a typical React hydration runtime.
+3. **Lean & Hyperreactive**: All 13 core micro-engines together weigh **77.34 KiB gzipped (`79,196 B`)** — smaller than a typical React hydration runtime.
 4. **Deterministic Structure**: Predictable declarative attributes (`hx-state`, `hx-action`, `hx-text`, `hx-show`, `hy-hook`, `@diag`) make UI easily inspectable and maintainable.
 5. **Backend Freedom**: First-class support for Go, Rust, Python, .NET, PHP, and Bun with zero client build toolchains.
 

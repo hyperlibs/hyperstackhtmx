@@ -12,22 +12,22 @@ Raw and gzip figures below are exact byte counts, and `tests/benchmarks.test.ts`
 
 | Micro-Engine | Responsibility | Raw | Gzipped |
 | :--- | :--- | ---: | ---: |
-| **htmx-bolt.js** | Fine-grained signals, zero-eval parser, auto-fallback | 64,973 B | 21,788 B |
+| **htmx-bolt.js** | Fine-grained signals, zero-eval parser, auto-fallback | 64,580 B | 21,639 B |
 | **htmx-flash.js** | In-memory fuzzy search & TypedArray columnar queries | 8,646 B | 3,500 B |
 | **htmx-form.js** | Declarative validation, optimistic UI & undo/redo | 10,769 B | 3,969 B |
 | **htmx-vibe.js** | FLIP layout animation & damped-harmonic physics | 16,532 B | 6,013 B |
 | **htmx-a11y.js** | Focus trap, roving tabindex & 2D matrix navigation | 6,245 B | 2,408 B |
 | **htmx-virtual.js** | 1D/2D bi-directional viewport virtualization | 8,604 B | 2,673 B |
-| **htmx-grid.js** | Data grid: column resize, reorder & CSV export | 28,589 B | 8,890 B |
-| **htmx-calc.js** | Reactive formula engine & Kahn DAG topological sort | 5,960 B | 2,348 B |
-| **htmx-offline.js** | IndexedDB offline cache & 409 conflict resolution | 13,511 B | 4,498 B |
-| **htmx-devtools.js** | Signal graph inspector & `@diag` telemetry | 19,067 B | 6,216 B |
+| **htmx-grid.js** | Data grid: column resize, reorder & CSV export | 28,875 B | 8,978 B |
+| **htmx-calc.js** | Reactive formula engine & Kahn DAG topological sort | 8,211 B | 3,195 B |
+| **htmx-offline.js** | IndexedDB offline cache & 409 conflict resolution | 13,854 B | 4,594 B |
+| **htmx-devtools.js** | Signal graph inspector & `@diag` telemetry | 19,067 B | 6,218 B |
 | **htmx-canvas.js** | Spatial node diagram engine | 8,613 B | 3,451 B |
 | **htmx-sim.js** | Kinetic particle physics, swarm boids & 2D simulation | 13,537 B | 4,849 B |
 | **appz.js** | App shell, `app-seg`/`app-layer` stacking, hardware bridge | 21,933 B | 7,709 B |
-| **TOTAL (13 engines)** | **Complete full-stack frontend capability** | **226,979 B** | **78,312 B** |
+| **TOTAL (13 engines)** | **Complete full-stack frontend capability** | **229,466 B** | **79,196 B** |
 
-The gzip total is the sum of the per-file gzip figures, which is the honest number because engines are served as separate requests. The CI bundle budget in `.github/workflows/ci.yml` enforces a **350,000 B** ceiling on the uncompressed `public/htmx-*.js` + `public/appz.js` total; the current total is **226,979 B** (~64.9% of budget).
+The gzip total is the sum of the per-file gzip figures, which is the honest number because engines are served as separate requests. The CI bundle budget in `.github/workflows/ci.yml` enforces a **350,000 B** ceiling on the uncompressed `public/htmx-*.js` + `public/appz.js` total; the current total is **229,466 B** (~65.6% of budget).
 
 *For comparison, `react-dom` alone is ~130 KB raw / ~42 KB gzip — before any state management library (Zustand/Redux), router, component primitives, physics, or virtualized grid is added.*
 
@@ -77,7 +77,7 @@ Reproducible local measurements on built `public/` artifacts + compiled standalo
 
 | Stack / Metric | Hyperstack + Go (`v1.2.0`) | Published TanStack Start Baseline |
 | --- | --- | --- |
-| Minimal Reactive Starter Payload (gzip) | **35,335 B (34.51 KiB)** (`htmx.min.js` + `htmx-bolt.js`) | ~100–116 KiB gzipped minimal starter |
-| ERP Offline + Grid + Form Core Payload (gzip) | **52,692 B (51.46 KiB)** (`htmx.min.js` + Bolt/Form/Offline/Grid) | ~100–116 KiB + external grid/query/form libs |
-| All 13 Core Engines Combined (gzip) | **78,312 B (76.48 KiB)** (226,979 B raw) | Requires separate router/VDOM/UI packages |
+| Minimal Reactive Starter Payload (gzip) | **35,186 B (34.36 KiB)** (`htmx.min.js` + `htmx-bolt.js`) | ~100–116 KiB gzipped minimal starter |
+| ERP Offline + Grid + Form Core Payload (gzip) | **52,727 B (51.49 KiB)** (`htmx.min.js` + Bolt/Form/Offline/Grid) | ~100–116 KiB + external grid/query/form libs |
+| All 13 Core Engines Combined (gzip) | **79,196 B (77.34 KiB)** (229,466 B raw) | Requires separate router/VDOM/UI packages |
 | Go `//go:embed` Binary Serving (temp dir) | **p50 = 1.88 ms / p95 = 6.75 ms** (200 sequential reqs) | Node/SSR worker required |

@@ -173,7 +173,7 @@
             </div>
           </div>
           <p class="text-xs text-slate-500">
-            Total suite payload: <strong>76.5 KiB gzipped (227 KB raw) for all 13 core engines combined</strong>. Zero Node.js runtime. Zero client build step.
+            Total suite payload: <strong>77.34 KiB gzipped (229 KB raw) for all 13 core engines combined</strong>. Zero Node.js runtime. Zero client build step.
           </p>
         </div>
       </section>
@@ -214,7 +214,7 @@
             <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-amber-50 text-amber-700 border border-amber-200">
               Breakthrough 1
             </span>
-            <span class="text-xs font-mono text-slate-500">Latency: ≤ 0.02 ms</span>
+            <span class="text-xs font-mono text-slate-500">Local Memory Rollback</span>
           </div>
           <h3 class="text-xl font-bold text-slate-900">
             50 Years of Broken Global Undo Solved: Element-Scoped Invertible Time-Travel
@@ -225,7 +225,7 @@
           <p class="text-sm text-slate-700 leading-relaxed">
             <strong class="text-emerald-700">The Hyperstack Solution:</strong> Every element with an <code class="text-sky-800">objid</code> maintains its own isolated delta timeline. Every mutation generates an invertible delta tuple:
             <code class="text-amber-800 font-mono block p-2 bg-slate-50 rounded my-2 text-xs">O⁻¹(O(S)) = S</code>
-            When focused on an element, <code class="text-slate-800">Ctrl+Z</code> restores <em>strictly that element's state in 0.02ms</em> locally without server queries, leaving all collaborator edits untouched.
+            When focused on an element, <code class="text-slate-800">Ctrl+Z</code> restores <em>strictly that element's state in local memory</em> without server queries, leaving all collaborator edits untouched.
           </p>
         </div>
 
@@ -360,7 +360,7 @@
           <div class="space-y-2">
             <span class="text-xs font-semibold text-slate-700 uppercase tracking-wide">Client HTML Template</span>
             <pre class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs overflow-x-auto text-slate-700"><code>&lt;!-- Root Document Container --&gt;
-&lt;main docid="doc_q4_plan" hy-hook="/api/doc/stream" hy-action="merge" hy-target="this" class="space-y-4"&gt;
+&lt;main docid="doc_q4_plan" hy-hook="doc:patch" hy-topic="doc_q4_plan" hy-swap="innerHTML" hy-target="this" class="space-y-4"&gt;
   &lt;!-- Block 1: Addressed &amp; Streamable Heading --&gt;
   &lt;div objid="blk_heading_1" hx-stream contenteditable="true" class="text-xl font-bold"&gt;
     1. Infrastructure Optimization
@@ -757,7 +757,7 @@ async def get_canvas():
               <tr>
                 <td class="p-4 font-semibold text-slate-900">Runtime Footprint</td>
                 <td class="p-4 text-slate-500">~130 KB baseline before router, store, or UI</td>
-                <td class="p-4 text-emerald-700 font-semibold">76.5 KiB gzipped (227 KB raw) for all 13 core engines combined</td>
+                <td class="p-4 text-emerald-700 font-semibold">77.34 KiB gzipped (229 KB raw) for all 13 core engines combined</td>
               </tr>
               <tr>
                 <td class="p-4 font-semibold text-slate-900">First Contentful Paint</td>

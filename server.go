@@ -122,9 +122,17 @@ var componentsList = []string{
 	"smart-tire-pressure-tpms", "smart-turn-by-turn-nav", "smart-uv-index-dial", "smart-weather-hero",
 	"smart-wind-compass",
 	"hy-hook",
-	"bio-profile",
+	"hx-component",
+	"pgx-hud",
+	"bio-details",
+	"bio-feed",
+	"bio-invite",
 	"bio-links",
+	"bio-navbar",
+	"bio-profile",
+	"bio-talk",
 	"metatext",
+	"metagrid",
 }
 
 func formatName(slug string) string {
@@ -414,6 +422,11 @@ func main() {
 		}
 
 		if p == "/api/pgx/status" {
+			if r.Header.Get("HX-Request") == "true" {
+				w.Header().Set("Content-Type", "text/html; charset=utf-8")
+				fmt.Fprint(w, `<div id="pgx-status-pill" class="inline-flex items-center gap-2 text-xs font-mono text-emerald-400">PGX Preview Mock • 136 MB RSS • 1,003 DBs • Mint P50: 6.2ms</div>`)
+				return
+			}
 			status := map[string]interface{}{
 				"memory": map[string]interface{}{
 					"rss_bytes":          142606336,
