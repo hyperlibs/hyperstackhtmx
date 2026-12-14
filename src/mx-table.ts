@@ -169,3 +169,108 @@ export function parsePinDirective(raw: string): MxPinCoords | null {
 export function formatPinDirective(x: number, y: number, layerz: number = 0): string {
   return `@pin(${x}, ${y}, ${layerz})`;
 }
+
+/** Coerces a scalar value in `.mx` / `.fx` text without eval(). */
+export function parseMxScalar(raw: string): any {
+  const v = raw.trim();
+  if (v === 'true') return true;
+  if (v === 'false') return false;
+  if (v === 'null') return null;
+  if (/^-?(0|[1-9]\d*)(?:\.\d+)?$/.test(v)) return Number(v);
+  if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) return v.slice(1, -1);
+  return v;
+}
+
+/**
+ * Parses either a JSON array or a `.mx` document/pipe-table response into uniform row records.
+ */
+export function parseMxDataRows(raw: string, contentType: string = ''): Record<string, any>[] {
+  const trimmed = (raw || '').trim();
+  if (!trimmed) return [];
+  const isMxHeader = contentType.toLowerCase().includes('text/mx');
+  if (!isMxHeader && (trimmed.startsWith('[') || trimmed.startsWith('{'))) {
+    try {
+      const parsed = JSON.parse(trimmed);
+      if (Array.isArray(parsed)) return parsed;
+      if (parsed && Array.isArray(parsed.rows)) return parsed.rows;
+      return [];
+    } catch {
+      // Fall through to .mx pipe-table decoding if JSON parse fails.
+    }
+  }
+
+  let headers: string[] | null = null;
+  const rows: Record<string, any>[] = [];
+  for (const rawLine of trimmed.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line.startsWith('|')) continue;
+    const cells = splitMxTableRow(line);
+    if (!headers) {
+      headers = cells;
+      continue;
+    }
+    if (isMxSeparatorRow(cells)) continue;
+    const row: Record<string, any> = {};
+    for (let i = 0; i < headers.length; i++) {
+      row[headers[i]] = parseMxScalar(cells[i] ?? '');
+    }
+    rows.push(row);
+  }
+  return rows;
+}
+
+function assignFxPath(root: Record<string, any>, dottedPath: string, value: any): void {
+  const parts = dottedPath.split('.').map((p) => p.trim()).filter(Boolean);
+  if (parts.length === 0) return;
+  let cur = root;
+  for (let i = 0; i < parts.length - 1; i++) {
+    const seg = parts[i];
+    if (!cur[seg] || typeof cur[seg] !== 'object' || Array.isArray(cur[seg])) {
+      cur[seg] = {};
+    }
+    cur = cur[seg];
+  }
+  cur[parts[parts.length - 1]] = value;
+}
+
+/**
+ * Parses either JSON or declarative `.fx` policy text (`@fx`, `# comments`, sections, dotted keys).
+ */
+export function parseFxPolicy(source: string): Record<string, any> {
+  const trimmed = (source || '').trim();
+  if (!trimmed) return {};
+  if (trimmed.startsWith('{')) {
+    try {
+      const parsed = JSON.parse(trimmed);
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) return parsed;
+    } catch {
+      // Fall through to line-by-line .fx policy parser.
+    }
+  }
+
+  const out: Record<string, any> = {};
+  let section = '';
+  for (const rawLine of trimmed.split(/\r?\n/)) {
+    const stripped = rawLine.trim();
+    if (!stripped || stripped.startsWith('#') || stripped.startsWith('//') || stripped.startsWith('@fx')) continue;
+    const indent = rawLine.length - rawLine.trimStart().length;
+    if (indent === 0 && !stripped.includes('.')) section = '';
+
+    const colon = stripped.indexOf(':');
+    if (colon <= 0) continue;
+    const key = stripped.slice(0, colon).trim();
+    const valRaw = stripped.slice(colon + 1).trim();
+
+    if (!valRaw) {
+      if (indent === 0) section = key;
+      continue;
+    }
+
+    const fullPath = indent > 0 && section && !key.includes('.') ? `${section}.${key}` : key;
+    const parsedVal = valRaw.startsWith('[') && valRaw.endsWith(']')
+      ? valRaw.slice(1, -1).split(',').map((item) => parseMxScalar(item)).filter((item) => item !== '')
+      : parseMxScalar(valRaw);
+    assignFxPath(out, fullPath, parsedVal);
+  }
+  return out;
+}

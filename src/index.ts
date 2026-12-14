@@ -22,7 +22,7 @@ export { HxSim, SimCanvasRunner, Vec2, Boid, GravitySimulation, CollisionSimulat
 export { Appz, AppzChan, AppzNavigator, HardwareBridge, applySegmentLayerStyles, getAppzChannel } from './appz';
 export { initCanvasEngine, updateCanvasConnections, getCanvasLayer, canSlotAccept, computeSlotInsertIndex, moveNodeToSlot, selectCanvasNode } from './htmx-canvas';
 export type { CanvasNodeState, SlotDropDetail, SelectNodeDetail } from './htmx-canvas';
-export { splitMxTableRow, escapeMxCell, formatMxTableRow, isMxSeparatorRow, parseMxTable, serializeMxTable, parsePinDirective, formatPinDirective } from './mx-table';
+export { splitMxTableRow, escapeMxCell, formatMxTableRow, isMxSeparatorRow, parseMxTable, serializeMxTable, parsePinDirective, formatPinDirective, parseMxScalar, parseMxDataRows, parseFxPolicy } from './mx-table';
 export type { MxPinCoords, MxTableData } from './mx-table';
 export { HyHook, HyperHookEngine, HyperPlane, HyperFlag, HyperFrameCodec } from './hy-hook';
 export type { HyperFrame, HySwapStrategy, HyHookEvent, HySubscription, HyHookDiagnostics } from './hy-hook';

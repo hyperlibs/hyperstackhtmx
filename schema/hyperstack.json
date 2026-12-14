@@ -484,9 +484,9 @@
         },
         "hx-flash-src": {
           "engine": "flash",
-          "description": "JSON URL or dataset identifier to load into HxFlash columnar index",
+          "description": "JSON or .mx URL or dataset identifier to load into HxFlash columnar index",
           "type": "string",
-          "example": "hx-flash-src=\"/api/users\""
+          "example": "hx-flash-src=\"/api/users.mx\""
         },
         "hx-flash-db": {
           "engine": "flash",
@@ -523,6 +523,12 @@
           "description": "Selector displayed when query yields 0 rows",
           "type": "string",
           "example": "hx-flash-empty=\"#no-results\""
+        },
+        "hx-flash-row": {
+          "engine": "flash",
+          "description": "Optional \\<template hx-flash-row\\> markup binding for normalized .mx/JSON rows without inline html",
+          "type": "string",
+          "example": "\\<template hx-flash-row\\>"
         },
         "hx-validate": {
           "engine": "form",
@@ -628,7 +634,7 @@
         },
         "hx-grid-src": {
           "engine": "grid",
-          "description": "JSON URL or window global key providing grid rows",
+          "description": "JSON or .mx URL returning row data for EnterpriseDataGrid",
           "type": "string",
           "example": "hx-grid-src=\"/api/erp-invoices.json\""
         },
@@ -655,6 +661,12 @@
           "description": "Marks headless toolbar override slot for grid",
           "type": "string",
           "example": "\\<div hx-grid-toolbar\\>"
+        },
+        "hx-fx": {
+          "engine": "grid",
+          "description": "Inline JSON, inline declarative .fx policy, or external .fx URL configuring MetaGridController",
+          "type": "string",
+          "example": "hx-fx=\"/metagrid.fx\""
         },
         "hx-offline": {
           "engine": "offline",

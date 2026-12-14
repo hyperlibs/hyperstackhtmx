@@ -406,7 +406,7 @@ function generate() {
       <p class="text-sm sm:text-base text-muted-foreground max-w-4xl leading-relaxed">
         For developers and AI coding agents: Shadcn UI couples every widget to Node/NPM, TSX compilation, Radix peer-dependency trees, and client hydration.
         <strong>Hyperstack</strong> ships direct HTML partials (<code class="bg-white px-1.5 py-0.5 rounded border border-border text-xs font-mono">views/components/*.html</code>),
-        a <strong>34.36 KiB gzip starter</strong> (<code class="bg-white px-1.5 py-0.5 rounded border border-border text-xs font-mono">htmx.min.js</code> + <code class="bg-white px-1.5 py-0.5 rounded border border-border text-xs font-mono">htmx-bolt.js</code>) or <strong>77.34 KiB gzip for all 13 core engines</strong>,
+        a <strong>34.37 KiB gzip starter</strong> (<code class="bg-white px-1.5 py-0.5 rounded border border-border text-xs font-mono">htmx.min.js</code> + <code class="bg-white px-1.5 py-0.5 rounded border border-border text-xs font-mono">htmx-bolt.js</code>) or <strong>79.86 KiB gzip for all 13 core engines</strong>,
         zero-<code class="font-mono">eval()</code> CSP safety, deterministic <code class="font-mono">schema/hyperstack.mx</code> validation, and turnkey grids, offline IndexedDB SWR sync, telemetry widgets, and industrial blocks Shadcn does not have at all.
       </p>
     </div>
@@ -415,7 +415,7 @@ function generate() {
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
       <div class="rounded-xl border border-border bg-white p-3.5 shadow-sm">
         <div class="text-muted-foreground font-medium">Starter Runtime (Gzip)</div>
-        <div class="text-xl font-extrabold text-emerald-700 font-mono mt-0.5">34.36 KiB</div>
+        <div class="text-xl font-extrabold text-emerald-700 font-mono mt-0.5">34.37 KiB</div>
         <div class="text-[11px] text-muted-foreground mt-0.5">vs ~42 KiB react-dom before Radix/Router</div>
       </div>
       <div class="rounded-xl border border-border bg-white p-3.5 shadow-sm">

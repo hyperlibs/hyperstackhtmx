@@ -155,9 +155,14 @@ func buildSidebar(active string) string {
 	if active == "__vs_tanstack__" {
 		tsActive = "bg-accent font-semibold text-accent-foreground"
 	}
+	hfActive := "text-foreground font-medium hover:bg-accent/50"
+	if active == "__hyperformats__" {
+		hfActive = "bg-accent font-semibold text-accent-foreground"
+	}
 	sb.WriteString(`<div class="mb-4 space-y-1">`)
 	sb.WriteString(fmt.Sprintf(`<a href="/docs/components" class="block rounded-md px-3 py-1.5 text-sm %s transition-colors">Overview &amp; Benchmark (vs Shadcn)</a>`, ovActive))
 	sb.WriteString(fmt.Sprintf(`<a href="/docs/vs-tanstack" class="block rounded-md px-3 py-1.5 text-sm %s transition-colors">Capabilities: vs TanStack</a>`, tsActive))
+	sb.WriteString(fmt.Sprintf(`<a href="/docs/hyperformats" class="block rounded-md px-3 py-1.5 text-sm %s transition-colors">Hyperformats: .fx &amp; .mx Guide</a>`, hfActive))
 	sb.WriteString(`</div>`)
 	sb.WriteString(`<div class="mb-6"><h4 class="mb-2 px-3 text-sm font-semibold tracking-tight">Getting Started</h4><div class="space-y-1">`)
 	for _, c := range gettingStarted {
@@ -192,10 +197,13 @@ func escapeHTML(s string) string {
 func buildComponentPage(slug string) string {
 	isOverview := slug == "__overview__"
 	isVsTanstack := slug == "__vs_tanstack__"
-	isWide := isOverview || isVsTanstack
+	isHyperformats := slug == "__hyperformats__"
+	isWide := isOverview || isVsTanstack || isHyperformats
 	name := formatName(slug)
 	if isVsTanstack {
 		name = "hyperstackhtmx vs TanStack Capabilities"
+	} else if isHyperformats {
+		name = "Hyperformats: .fx & .mx vs Legacy Formats"
 	} else if isOverview {
 		name = "Components Overview & Benchmark"
 	}
@@ -203,6 +211,8 @@ func buildComponentPage(slug string) string {
 	assetPath := "views/components/" + slug + ".html"
 	if isVsTanstack {
 		assetPath = "views/vs-tanstack.html"
+	} else if isHyperformats {
+		assetPath = "views/hyperformats.html"
 	} else if isOverview {
 		assetPath = "views/components-overview.html"
 	} else if slug == "metatext" {
@@ -606,6 +616,11 @@ func main() {
 		}
 
 		// Component docs overview, TanStack comparison & individual slugs
+		if p == "/docs/hyperformats" {
+			w.Header().Set("Content-Type", "text/html; charset=utf-8")
+			fmt.Fprint(w, buildComponentPage("__hyperformats__"))
+			return
+		}
 		if p == "/docs/vs-tanstack" {
 			w.Header().Set("Content-Type", "text/html; charset=utf-8")
 			fmt.Fprint(w, buildComponentPage("__vs_tanstack__"))

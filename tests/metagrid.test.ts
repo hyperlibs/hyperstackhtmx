@@ -77,4 +77,68 @@ describe("MetaGrid Component Suite (Second Hyperstack Meta Component)", () => {
     expect(srv).toContain('"metagrid"');
     expect(bld).toContain('"metagrid"');
   });
+
+  test("7. parseFxConfig parses inline declarative .fx syntax and detects external .fx URLs", () => {
+    const inlineFxEl: any = {
+      getAttribute: (name: string) => (name === "mode" ? "metagrid" : null),
+      querySelector: () => ({
+        textContent: `@fx metagrid 1.0
+features.keyboard: false
+features.editable: false
+pane1:
+  pagination: numbers
+  pageSize: 40`,
+      }),
+    };
+    const inlineCfg = parseFxConfig(inlineFxEl);
+    expect(inlineCfg.features.keyboard).toBe(false);
+    expect(inlineCfg.features.editable).toBe(false);
+    expect(inlineCfg.pane1.pagination).toBe("numbers");
+    expect(inlineCfg.pane1.pageSize).toBe(40);
+
+    const urlFxEl: any = {
+      getAttribute: (name: string) => (name === "hx-fx" ? "/policies/orders.fx" : null),
+      querySelector: () => null,
+    };
+    const urlCfg = parseFxConfig(urlFxEl);
+    expect(urlCfg.fxUrl).toBe("/policies/orders.fx");
+  });
+
+  test("8. MetaGridController asynchronously loads external .fx policy URLs", async () => {
+    const dispatched: string[] = [];
+    const prevFetch = globalThis.fetch;
+    globalThis.fetch = (async () =>
+      new Response("@fx metagrid 1.0\nmode: metagrid-ext\nfeatures.keyboard: false\npane1:\n  pagination: numbers\n  pageSize: 10\n", {
+        status: 200,
+      })) as any;
+
+    try {
+      const listeners: Record<string, any[]> = {};
+      const fakeRoot: any = {
+        getAttribute: (name: string) => (name === "hx-fx" ? "/orders.fx" : null),
+        hasAttribute: () => true,
+        setAttribute: () => {},
+        querySelector: () => null,
+        querySelectorAll: () => [],
+        addEventListener: (ev: string, fn: any) => {
+          (listeners[ev] ||= []).push(fn);
+        },
+        removeEventListener: (ev: string, fn: any) => {
+          listeners[ev] = (listeners[ev] || []).filter((f) => f !== fn);
+        },
+        dispatchEvent: (e: any) => {
+          dispatched.push(e.type);
+          return true;
+        },
+      };
+      const ctrl = new MetaGridController(fakeRoot);
+      await Bun.sleep(20);
+      expect(ctrl.config.mode).toBe("metagrid-ext");
+      expect(ctrl.config.features.keyboard).toBe(false);
+      expect(ctrl.config.pane1.pageSize).toBe(10);
+      expect(dispatched).toContain("hx-metagrid:fx-loaded");
+    } finally {
+      globalThis.fetch = prevFetch;
+    }
+  });
 });

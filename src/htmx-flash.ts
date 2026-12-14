@@ -3,6 +3,7 @@
  * Written in TypeScript for type safety and framework extensibility.
  */
 
+import { parseMxDataRows } from './mx-table';
 import type {
   FlashItem,
   FlashQueryParams,
@@ -185,6 +186,23 @@ function getOrCreateDB<T = any>(name: string): FlashDatabase<T> {
   return databases[name];
 }
 
+function escFlashHtml(s: any): string {
+  return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function renderFlashItem(item: FlashItem<any>, rowTpl: string | null): string {
+  if (item.html) return item.html;
+  const raw = item.raw && typeof item.raw === 'object' ? item.raw : {};
+  if (rowTpl) {
+    return rowTpl.replace(/\{\{\s*([\w.-]+)\s*\}\}|\{([\w.-]+)\}/g, (_, k1, k2) => escFlashHtml(raw[k1 || k2] ?? ''));
+  }
+  const cells = Object.entries(raw)
+    .filter(([k]) => !k.startsWith('_') && k !== 'html')
+    .map(([, v]) => `<td class="p-3">${escFlashHtml(v)}</td>`)
+    .join('');
+  return `<tr class="border-b border-border hover:bg-muted/50 transition-colors">${cells}</tr>`;
+}
+
 function executeSearch(config: any): void {
   const { dbName, targetEl, emptyHtml, limit, query, filters, sortField, sortDir } = config;
   const db = databases[dbName];
@@ -201,9 +219,11 @@ function executeSearch(config: any): void {
   if (results.length === 0) {
     targetEl.innerHTML = emptyHtml || '<tr><td colspan="100%" class="p-4 text-center text-muted-foreground text-sm">No matching records found.</td></tr>';
   } else {
+    const tplEl = targetEl.querySelector?.('template[hx-flash-row]') || targetEl.closest?.('[hx-flash-src]')?.querySelector?.('template[hx-flash-row]');
+    const rowTpl = tplEl?.innerHTML?.trim() || null;
     let htmlStr = '';
     for (let i = 0; i < results.length; i++) {
-      htmlStr += results[i].html;
+      htmlStr += renderFlashItem(results[i], rowTpl);
     }
     targetEl.innerHTML = htmlStr;
   }
@@ -454,7 +474,7 @@ export function initFlash(root: HTMLElement | Document = document): void {
     if (db.status === 'idle') {
       db.status = 'loading';
       fetch(src)
-        .then(res => res.json())
+        .then(async res => parseMxDataRows(await res.text(), res.headers?.get?.('content-type') || ''))
         .then(data => {
           db.load(data);
           console.log(`[htmx-flash] ⚡ Indexed ${data.length} records in-memory for DB: '${dbName}'`);

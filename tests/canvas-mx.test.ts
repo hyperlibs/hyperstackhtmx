@@ -7,6 +7,8 @@ import {
   serializeMxTable,
   parsePinDirective,
   formatPinDirective,
+  parseMxDataRows,
+  parseFxPolicy,
 } from "../src/mx-table";
 import {
   canSlotAccept,
@@ -176,5 +178,42 @@ describe("Hyperstack .mx Table Codec & Flow-Slot Canvas Primitives", () => {
     expect(selected.blockType).toBe("hero");
     expect(node.getAttribute("data-hx-selected")).toBe("true");
     expect(node.getAttribute("aria-selected")).toBe("true");
+  });
+
+  test("7. parseMxDataRows decodes both text/mx pipe tables and JSON arrays", () => {
+    const mxDoc = `@meta
+  kind: inventory
+
+@model StockRow
+## Stock Matrix
+| sku | qty | active | title |
+| --- | --- | --- | --- |
+| SKU-007 | 42 | true | Valve \\| Primary |
+| SKU-008 | 0 | false | Seal |
+`;
+    const rows = parseMxDataRows(mxDoc, "text/mx; charset=utf-8");
+    expect(rows.length).toBe(2);
+    expect(rows[0]).toEqual({ sku: "SKU-007", qty: 42, active: true, title: "Valve | Primary" });
+    expect(rows[1]).toEqual({ sku: "SKU-008", qty: 0, active: false, title: "Seal" });
+
+    const jsonRows = parseMxDataRows('[{"sku":"J-1","qty":3}]', "application/json");
+    expect(jsonRows).toEqual([{ sku: "J-1", qty: 3 }]);
+  });
+
+  test("8. parseFxPolicy supports declarative @fx blocks, indented sections, dotted keys, and JSON", () => {
+    const fx = `@fx metagrid 1.0
+# Comment line
+mode: metagrid-ext
+features.keyboard: false
+features.formulaBar: false
+
+pane1:
+  pagination: numbers
+  pageSize: 50
+`;
+    const cfg = parseFxPolicy(fx);
+    expect(cfg.mode).toBe("metagrid-ext");
+    expect(cfg.features).toEqual({ keyboard: false, formulaBar: false });
+    expect(cfg.pane1).toEqual({ pagination: "numbers", pageSize: 50 });
   });
 });

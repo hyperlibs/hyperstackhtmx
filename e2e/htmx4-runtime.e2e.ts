@@ -261,6 +261,22 @@ tab: overview
           });
         }
 
+        if (url.pathname === "/docs/hyperformats" || url.pathname === "/docs/hyperformats/") {
+          const hf = path.join(process.cwd(), "dist", "docs", "hyperformats", "index.html");
+          if (existsSync(hf)) {
+            return new Response(Bun.file(hf), { headers: { "Content-Type": "text/html; charset=utf-8" } });
+          }
+        }
+        if (url.pathname === "/api/stock.mx") {
+          return new Response(`@meta\n  kind: stock\n| sku | item | qty |\n| --- | --- | --- |\n| S-1 | Aspirin \\| 75mg | 120 |\n| S-2 | Heparin Vial | 45 |\n`, {
+            headers: { "Content-Type": "text/mx; charset=utf-8" }
+          });
+        }
+        if (url.pathname === "/policies/sample.fx") {
+          return new Response(`@fx metagrid 1.0\nmode: metagrid-ext\nfeatures.keyboard: false\npane1:\n  pagination: numbers\n  pageSize: 12\n`, {
+            headers: { "Content-Type": "text/plain; charset=utf-8" }
+          });
+        }
         if (url.pathname === "/docs/vs-tanstack" || url.pathname === "/docs/vs-tanstack/") {
           const vsTs = path.join(process.cwd(), "dist", "docs", "vs-tanstack", "index.html");
           if (existsSync(vsTs)) {
@@ -573,6 +589,55 @@ tab: overview
       expect(summary.scaleCount).toBe(4);
       expect(summary.idbCount).toBe(1);
       expect(summary.hasAiSection).toBe(true);
+    } finally {
+      cdp.close();
+    }
+  });
+
+  test("11. /docs/hyperformats/ renders 12 comparison rows and HxGrid/MetaGrid ingest .mx/.fx over HTTP", async () => {
+    const cdp = await newSession();
+    try {
+      await cdp.goto(`${baseUrl}/docs/hyperformats/`);
+      await cdp.waitFor(() => document.querySelectorAll(".hs-fmt-row").length === 12);
+      const docCheck = await cdp.eval(() => {
+        const total = document.querySelectorAll(".hs-fmt-row").length;
+        (document.querySelector('[data-fmt-cat="behavior"]') as HTMLElement).click();
+        const fxCount = Array.from(document.querySelectorAll(".hs-fmt-row")).filter(r => (r as HTMLElement).style.display !== "none").length;
+        (document.querySelector('[data-fmt-cat="all"]') as HTMLElement).click();
+        const search = document.getElementById("hs-fmt-search") as HTMLInputElement;
+        search.value = "protobuf";
+        search.dispatchEvent(new Event("input"));
+        const protoCount = Array.from(document.querySelectorAll(".hs-fmt-row")).filter(r => (r as HTMLElement).style.display !== "none").length;
+        return { total, fxCount, protoCount };
+      });
+      expect(docCheck.total).toBe(12);
+      expect(docCheck.fxCount).toBe(5);
+      expect(docCheck.protoCount).toBe(1);
+
+      const mxGridOk = await cdp.eval(async () => {
+        const host = document.createElement("div");
+        host.setAttribute("hx-grid", "");
+        host.setAttribute("hx-grid-src", "/api/stock.mx");
+        host.style.height = "180px";
+        document.body.appendChild(host);
+        (window as any).HxGrid.init(host);
+        await new Promise((r) => setTimeout(r, 150));
+        const mg = document.createElement("meta-grid");
+        mg.setAttribute("hx-fx", "/policies/sample.fx");
+        document.body.appendChild(mg);
+        (window as any).HxGrid.init(mg);
+        await new Promise((r) => setTimeout(r, 150));
+        return {
+          rowCount: (host as any)._hxGrid?.data?.length || 0,
+          firstItem: (host as any)._hxGrid?.data?.[0]?.item || "",
+          mgMode: (mg as any)._metaGrid?.config?.mode || "",
+          mgPageSize: (mg as any)._metaGrid?.config?.pane1?.pageSize || 0,
+        };
+      });
+      expect(mxGridOk.rowCount).toBe(2);
+      expect(mxGridOk.firstItem).toBe("Aspirin | 75mg");
+      expect(mxGridOk.mgMode).toBe("metagrid-ext");
+      expect(mxGridOk.mgPageSize).toBe(12);
     } finally {
       cdp.close();
     }

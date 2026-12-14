@@ -631,7 +631,7 @@ async fn get_canvas_fragment() -> axum::response::Html<&'static str> {
 | Metric / Dimension | React / Next.js SPA | Hyperstack 1.0 |
 | :--- | :--- | :--- |
 | **Core Architecture** | Client-side Virtual DOM diffing & reconciliation | Server-authoritative Hypermedia + Direct DOM Signals |
-| **Complete Runtime Payload** | ~130 KB (`react` + `react-dom`) *before* router, store, or UI primitives | **77.34 KiB gzipped (79,196 B) for all 13 micro-engines combined** (see [docs/BENCHMARKS.md](BENCHMARKS.md)) |
+| **Complete Runtime Payload** | ~130 KB (`react` + `react-dom`) *before* router, store, or UI primitives | **79.86 KiB gzipped (81,773 B) for all 13 micro-engines combined** (see [docs/BENCHMARKS.md](BENCHMARKS.md)) |
 | **First Contentful Paint (FCP)** | Client execution waterfall (HTML $\to$ JS download $\to$ JS parse $\to$ Hydration) | **Immediate HTML paint** (native semantic HTML rendered directly without VDOM hydration) |
 | **State Drift Risk** | High (Client Redux/Zustand store drifts from backend database) | **Zero** (Server is single source of truth; client updates via atomic invertible patches) |
 | **Data Grid Write Complexity** | $O(N)$ re-render sweep across component tree | **$O(1)$ coordinate-keyed sparse matrix write** |

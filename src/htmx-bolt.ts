@@ -184,10 +184,10 @@ const KNOWN_ATTRIBUTES = new Set([
   'hx-wizard-next', 'hx-wizard-prev', 'hx-wizard-next-text', 'hx-wizard-submit-text', 'hx-wizard-progress-bar',
   // Virtual Scrolling, Data Grids, Offline & Caching
   'hx-virtual', 'hx-virtual-item', 'hx-virtual-height', 'hx-virtual-buffer', 'hx-virtual-src',
-  'hx-grid', 'hx-grid-src', 'hx-grid-row-height', 'hx-grid-threshold', 'hx-grid-row', 'hx-grid-toolbar',
+  'hx-grid', 'hx-grid-src', 'hx-grid-row-height', 'hx-grid-threshold', 'hx-grid-row', 'hx-grid-toolbar', 'hx-fx',
   'hx-offline', 'hx-offline-indicator', 'hx-offline-queue-count', 'hx-cache', 'hx-prefetch',
   // Flash In-Memory Search
-  'hx-flash-src', 'hx-flash-db', 'hx-flash-search', 'hx-flash-filter', 'hx-flash-sort', 'hx-flash-limit', 'hx-flash-empty',
+  'hx-flash-src', 'hx-flash-db', 'hx-flash-search', 'hx-flash-filter', 'hx-flash-sort', 'hx-flash-limit', 'hx-flash-empty', 'hx-flash-row',
   // Vibe Physics, FLIP & MicroFX
   'hx-vibe', 'hx-vibe-flip', 'hx-vibe-stagger', 'hx-vibe-view', 'hx-vibe-initial', 'hx-vibe-once',
   'hx-vibe-card', 'hx-vibe-tilt', 'hx-vlt-glare', 'hx-vibe-magnetic', 'hx-vibe-split', 'hx-vibe-physics',

@@ -1,4 +1,5 @@
 /** HTMX-GRID — Enterprise Data Grid & MetaGrid Component */
+import { parseFxPolicy, parseMxDataRows } from './mx-table';
 
 export interface CellDirectives {
   mode?: 'single' | 'multi';
@@ -815,12 +816,23 @@ export class EnterpriseDataGrid {
   }
 }
 
+function isFxPolicyUrl(raw: string): boolean {
+  const s = raw.trim();
+  if (!s || s.startsWith('{') || s.includes('\n')) return false;
+  return s.endsWith('.fx') || s.startsWith('/') || s.startsWith('./') || s.startsWith('http://') || s.startsWith('https://');
+}
+
 export function parseFxConfig(el: HTMLElement): any {
   let cfg: any = {};
-  const s = el.querySelector?.('script[data-fx]')?.textContent?.trim();
-  const a = el.getAttribute('hx-fx');
-  const raw = s || (a && a[0] === '{' ? a : '');
-  if (raw) { try { cfg = JSON.parse(raw); } catch {} }
+  const scriptEl = el.querySelector?.('script[type="text/fx"], script[data-fx]') as HTMLElement | null;
+  const s = scriptEl?.textContent?.trim();
+  const a = el.getAttribute('hx-fx')?.trim() || '';
+  if (s) {
+    cfg = parseFxPolicy(s);
+  } else if (a) {
+    if (isFxPolicyUrl(a)) cfg.fxUrl = a;
+    else cfg = parseFxPolicy(a);
+  }
   const m = el.getAttribute('mode');
   if (m) cfg.mode = m;
   cfg.features = { keyboard: true, editable: true, formulaBar: true, statusBar: true, ...cfg.features };
@@ -835,6 +847,8 @@ export class MetaGridController {
   detailCursor = { r: 0, c: 0 };
   pageIndex = 1;
   private onKey?: (e: KeyboardEvent) => void;
+  private clickBound = false;
+  private formulaBound = false;
 
   constructor(root: HTMLElement, config?: any) {
     this.root = root;
@@ -845,47 +859,80 @@ export class MetaGridController {
   private q(sel: string, ctx: any = this.root): any { return ctx?.querySelector?.(sel) || null; }
   private qa(sel: string, ctx: any = this.root): any[] { return ctx?.querySelectorAll ? Array.from(ctx.querySelectorAll(sel)) : []; }
 
-  private init(): void {
-    this.qa('[data-meta-scroll]').forEach((p: any) => {
-      const m = p.getAttribute('data-meta-scroll') || 'auto';
-      p.classList.add(m === 'none' ? 'overflow-hidden' : m === 'x' || m === 'hscroll' ? 'overflow-x-auto' : m === 'y' || m === 'vscroll' ? 'overflow-y-auto' : 'overflow-auto');
-    });
+  private applyConfig(): void {
     this.applyPagination();
 
     const f = this.config.features || {};
-    if (f.formulaBar === false) {
-      const fmlWrap = this.q('[data-meta-formula]')?.closest('div');
-      if (fmlWrap) (fmlWrap as HTMLElement).style.display = 'none';
+    const fmlEl = this.q('[data-meta-formula]');
+    const fmlWrap = fmlEl?.closest?.('div');
+    if (fmlWrap) (fmlWrap as HTMLElement).style.display = f.formulaBar === false ? 'none' : '';
+
+    if (this.onKey && f.keyboard === false) {
+      this.root.removeEventListener?.('keydown', this.onKey);
+      this.onKey = undefined;
     }
     if (!f.keyboard && !f.editable && !f.formulaBar) return;
 
-    if (f.keyboard !== false) {
+    if (f.keyboard !== false && !this.onKey) {
       if (!this.root.hasAttribute('tabindex')) this.root.setAttribute('tabindex', '0');
       this.onKey = (e: KeyboardEvent) => this.handleKeyDown(e);
       this.root.addEventListener('keydown', this.onKey);
     }
 
-    this.root.addEventListener('click', (e: any) => {
-      const pg = e.target?.closest?.('[data-meta-page]');
-      if (pg) {
-        this.activePane = 'browser';
-        this.qa('[data-meta-page]').forEach((n: any) => n.classList.remove('bg-[#ffeb9c]', 'font-bold', 'text-black'));
-        pg.classList.add('bg-[#ffeb9c]', 'font-bold', 'text-black');
-        this.root.dispatchEvent(new CustomEvent('hx-metagrid:page', { bubbles: true, detail: { pageId: pg.getAttribute('data-meta-page'), src: pg.getAttribute('hx-get') } }));
-        return;
-      }
-      const td = e.target?.closest?.('td[data-cell]');
-      if (td) {
-        const pn = td.closest('[data-meta-pane]')?.getAttribute('data-meta-pane');
-        this.activePane = pn === '2' ? 'detail' : (pn === '3' ? 'right' : 'master');
-        this.selectCell(td, pn === '3' ? '3' : (pn === '2' ? '2' : '1'));
-      }
-    });
+    if (!this.clickBound) {
+      this.clickBound = true;
+      this.root.addEventListener('click', (e: any) => {
+        const pg = e.target?.closest?.('[data-meta-page]');
+        if (pg) {
+          this.activePane = 'browser';
+          this.qa('[data-meta-page]').forEach((n: any) => n.classList.remove('bg-[#ffeb9c]', 'font-bold', 'text-black'));
+          pg.classList.add('bg-[#ffeb9c]', 'font-bold', 'text-black');
+          this.root.dispatchEvent(new CustomEvent('hx-metagrid:page', { bubbles: true, detail: { pageId: pg.getAttribute('data-meta-page'), src: pg.getAttribute('hx-get') } }));
+          return;
+        }
+        const td = e.target?.closest?.('td[data-cell]');
+        if (td) {
+          const pn = td.closest('[data-meta-pane]')?.getAttribute('data-meta-pane');
+          this.activePane = pn === '2' ? 'detail' : (pn === '3' ? 'right' : 'master');
+          this.selectCell(td, pn === '3' ? '3' : (pn === '2' ? '2' : '1'));
+        }
+      });
+    }
 
-    if (f.formulaBar !== false) {
-      this.q('[data-meta-formula]')?.addEventListener('keydown', (e: KeyboardEvent) => {
+    if (f.formulaBar !== false && !this.formulaBound) {
+      this.formulaBound = true;
+      fmlEl?.addEventListener('keydown', (e: KeyboardEvent) => {
         if (e.key === 'Enter') { e.preventDefault(); this.commitFormula((e.target as HTMLInputElement).value); }
       });
+    }
+  }
+
+  private init(): void {
+    this.qa('[data-meta-scroll]').forEach((p: any) => {
+      const m = p.getAttribute('data-meta-scroll') || 'auto';
+      p.classList.add(m === 'none' ? 'overflow-hidden' : m === 'x' || m === 'hscroll' ? 'overflow-x-auto' : m === 'y' || m === 'vscroll' ? 'overflow-y-auto' : 'overflow-auto');
+    });
+    this.applyConfig();
+
+    if (this.config.fxUrl && typeof fetch === 'function') {
+      fetch(this.config.fxUrl)
+        .then((r) => (r.ok ? r.text() : ''))
+        .then((text) => {
+          if (!text) return;
+          const loaded = parseFxPolicy(text);
+          this.config = {
+            ...this.config,
+            ...loaded,
+            features: { ...this.config.features, ...(loaded.features || {}) },
+            browser: { ...this.config.browser, ...(loaded.browser || {}) },
+            pane1: { ...this.config.pane1, ...(loaded.pane1 || {}) },
+            pane2: { ...this.config.pane2, ...(loaded.pane2 || {}) },
+            pane3: { ...this.config.pane3, ...(loaded.pane3 || {}) },
+          };
+          this.applyConfig();
+          this.root.dispatchEvent(new CustomEvent('hx-metagrid:fx-loaded', { bubbles: true, detail: this.config }));
+        })
+        .catch((e) => console.error('[htmx-grid]', this.config.fxUrl, e));
     }
   }
 
@@ -999,12 +1046,14 @@ export function initGrids(root: HTMLElement | Document): void {
     const grid = new EnterpriseDataGrid(el);
     el._hxGrid = grid;
     if (src) {
-      fetch(src).then(r => r.json()).then(data => {
-        if (Array.isArray(data) && data.length > 0) {
-          grid.setColumns(Object.keys(data[0]).map(k => ({ field: k, header: k.charAt(0).toUpperCase() + k.slice(1).replace(/_/g, ' '), editable: true })));
-          grid.setData(data);
-        }
-      }).catch(e => console.error('[htmx-grid]', src, e));
+      fetch(src)
+        .then(async (r) => parseMxDataRows(await r.text(), r.headers?.get?.('content-type') || ''))
+        .then((data) => {
+          if (Array.isArray(data) && data.length > 0) {
+            grid.setColumns(Object.keys(data[0]).map(k => ({ field: k, header: k.charAt(0).toUpperCase() + k.slice(1).replace(/_/g, ' '), editable: true })));
+            grid.setData(data);
+          }
+        }).catch(e => console.error('[htmx-grid]', src, e));
     }
   });
 }

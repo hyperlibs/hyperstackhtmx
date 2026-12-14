@@ -62,7 +62,7 @@ To maintain extreme token efficiency, zero build-tool bloat, and mathematical pr
 ---
 
 ### Milestone 1: Core Hypermedia Stabilization & Extension Isolation
-- **Feature**: Hard isolation of Core Hyperstack (`docs/BENCHMARKS.md`: 77.34 KiB gzipped across 13 engines) from external domain extensions using `Hyperstack.directive()`.
+- **Feature**: Hard isolation of Core Hyperstack (`docs/BENCHMARKS.md`: 79.86 KiB gzipped across 13 engines) from external domain extensions using `Hyperstack.directive()`.
 - **Reasoning**: Prevents framework bloat, guarantees sub-millisecond execution for standard SaaS/CRUD/Dashboard applications, and provides a stable foundation.
 - **What It Overcomes**: Monolithic framework fatigue, 800KB+ client bundles, and runtime coupling bugs.
 - **Why AI Prefers It**: Zero dependency tree hallucinations; UI logic is pure, self-contained HTML attributes (`hx-state`, `hx-model`, `hx-text`).
@@ -268,7 +268,7 @@ When an AI agent or compiler parses this `.mx` diagnostic table, it repairs ever
 
 | Metric | Legacy React + JSON + Three.js | Hyperstack + `.mx` | Impact |
 |---|:---:|:---:|---|
-| **Client Runtime Footprint** | ~100–130+ KiB baseline before UI/table kits | **77.34 KiB gzipped (all 13 engines)** | **Single Self-Contained Suite** |
+| **Client Runtime Footprint** | ~100–130+ KiB baseline before UI/table kits | **79.86 KiB gzipped (all 13 engines)** | **Single Self-Contained Suite** |
 | **Build Tool Dependency Overhead** | `node_modules` + bundler pipeline | **0 MB client build for end-user apps** | **Zero Configuration Rot** |
 | **Hydration Error Rate** | Common (SSR/CSR mismatch) | **Zero client hydration phase** | **Direct HTML Swaps** |
 | **Static Contract Checks** | Runtime / TS boilerplate | **`bun run check:contracts` + `@diag`** | **Pre-Runtime Contract Guard** |

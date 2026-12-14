@@ -51,8 +51,10 @@ function formatName(slug: string): string {
 function buildSidebar(active: string): string {
   const isOverview = active === "__overview__";
   const isVsTanstack = active === "__vs_tanstack__";
+  const isHyperformats = active === "__hyperformats__";
   let html = `<div class="mb-4 space-y-1"><a href="/docs/components/" class="block rounded-md px-3 py-1.5 text-sm ${isOverview ? 'bg-accent font-semibold text-accent-foreground' : 'text-foreground font-medium hover:bg-accent/50'} transition-colors">Overview &amp; Benchmark (vs Shadcn)</a>`;
-  html += `<a href="/docs/vs-tanstack/" class="block rounded-md px-3 py-1.5 text-sm ${isVsTanstack ? 'bg-accent font-semibold text-accent-foreground' : 'text-foreground font-medium hover:bg-accent/50'} transition-colors">Capabilities: vs TanStack</a></div>`;
+  html += `<a href="/docs/vs-tanstack/" class="block rounded-md px-3 py-1.5 text-sm ${isVsTanstack ? 'bg-accent font-semibold text-accent-foreground' : 'text-foreground font-medium hover:bg-accent/50'} transition-colors">Capabilities: vs TanStack</a>`;
+  html += `<a href="/docs/hyperformats/" class="block rounded-md px-3 py-1.5 text-sm ${isHyperformats ? 'bg-accent font-semibold text-accent-foreground' : 'text-foreground font-medium hover:bg-accent/50'} transition-colors">Hyperformats: .fx &amp; .mx Guide</a></div>`;
   html += `<div class="mb-6"><h4 class="mb-2 px-3 text-sm font-semibold tracking-tight">Getting Started</h4><div class="space-y-1">`;
   html += GETTING_STARTED.map(c => {
     const isActive = c === active;
@@ -79,15 +81,20 @@ function escapeHtml(str: string): string {
 function buildComponentPage(slug: string): string {
   const isOverview = slug === "__overview__";
   const isVsTanstack = slug === "__vs_tanstack__";
-  const isWide = isOverview || isVsTanstack;
+  const isHyperformats = slug === "__hyperformats__";
+  const isWide = isOverview || isVsTanstack || isHyperformats;
   const name = isVsTanstack
     ? "hyperstackhtmx vs TanStack Capabilities"
+    : isHyperformats
+    ? "Hyperformats: .fx & .mx vs Legacy Formats"
     : isOverview
     ? "Components Overview & Benchmark"
     : formatName(slug);
   const sidebar = buildSidebar(slug);
   const filePath = isVsTanstack
     ? path.join(__dirname, "..", "views", "vs-tanstack.html")
+    : isHyperformats
+    ? path.join(__dirname, "..", "views", "hyperformats.html")
     : isOverview
     ? path.join(__dirname, "..", "views", "components-overview.html")
     : slug === "metatext"
@@ -216,6 +223,7 @@ writePage("benchmarks/index.html", benchmarksHtml);
 writePage("docs/benchmarks/index.html", benchmarksHtml);
 
 // 4. Docs Component & Comparison Pages
+writePage("docs/hyperformats/index.html", buildComponentPage("__hyperformats__"));
 writePage("docs/vs-tanstack/index.html", buildComponentPage("__vs_tanstack__"));
 writePage("docs/components/index.html", buildComponentPage("__overview__"));
 [...GETTING_STARTED, ...COMPONENTS, ...META_COMPONENTS].forEach(slug => {

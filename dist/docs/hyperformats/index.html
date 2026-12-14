@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hyperformats: .fx & .mx vs Legacy Formats — Hyperstack</title>
+  <script src="/vendor/htmx.min.js"></script>
+  <script src="/htmx-bolt.js"></script>
+  <script src="/htmx-flash.js"></script>
+  <script src="/htmx-form.js"></script>
+  <script src="/htmx-vibe.js"></script>
+  <script src="/htmx-a11y.js"></script>
+  <script src="/htmx-virtual.js"></script>
+  <script src="/htmx-grid.js"></script>
+  <script src="/htmx-offline.js"></script>
+  <script src="/htmx-devtools.js"></script>
+  <script src="/htmx-calc.js"></script>
+  <script src="/htmx-sim.js"></script>
+  <script src="/appz.js"></script>
+  <script src="/htmx-canvas.js"></script>
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .code-block { background: #f8fafc; color: #0f172a; border: 1px solid #e2e8f0; border-radius: 0.5rem; padding: 1rem; overflow-x: auto; font-size: 0.8rem; line-height: 1.6; }
+    .code-block code { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }
+  </style>
+</head>
+<body class="bg-background text-foreground antialiased min-h-screen">
+  <div class="flex min-h-screen">
+    <aside id="doc-sidebar" class="hidden lg:flex w-60 flex-col border-r border-border bg-card overflow-y-auto sticky top-0 h-screen">
+      <div class="flex h-14 items-center border-b border-border px-4">
+        <a href="/" class="flex items-center gap-2">
+          <svg class="h-5 w-5 text-primary" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
+          <span class="font-bold text-lg tracking-tight">Hyperstack</span>
+        </a>
+      </div>
+      <div class="flex-1 p-3 overflow-y-auto"><div class="mb-4 space-y-1"><a href="/docs/components/" class="block rounded-md px-3 py-1.5 text-sm text-foreground font-medium hover:bg-accent/50 transition-colors">Overview &amp; Benchmark (vs Shadcn)</a><a href="/docs/vs-tanstack/" class="block rounded-md px-3 py-1.5 text-sm text-foreground font-medium hover:bg-accent/50 transition-colors">Capabilities: vs TanStack</a><a href="/docs/hyperformats/" class="block rounded-md px-3 py-1.5 text-sm bg-accent font-semibold text-accent-foreground transition-colors">Hyperformats: .fx &amp; .mx Guide</a></div><div class="mb-6"><h4 class="mb-2 px-3 text-sm font-semibold tracking-tight">Getting Started</h4><div class="space-y-1"><a href="/docs/components/introduction/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Introduction</a>
+<a href="/docs/components/installation/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Installation</a>
+<a href="/docs/components/atomic-precision/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Atomic Precision</a>
+<a href="/docs/components/rosetta-stone/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Rosetta Stone</a>
+<a href="/docs/components/common-ai-hallucinations/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Common Ai Hallucinations</a>
+<a href="/docs/components/directives-guide/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Directives Guide</a></div></div><div class="mb-6"><h4 class="mb-2 px-3 text-sm font-semibold tracking-tight">Components</h4><div class="space-y-1"><a href="/docs/components/accordion/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Accordion</a>
+<a href="/docs/components/alert/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Alert</a>
+<a href="/docs/components/alert-dialog/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Alert Dialog</a>
+<a href="/docs/components/aspect-ratio/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Aspect Ratio</a>
+<a href="/docs/components/avatar/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Avatar</a>
+<a href="/docs/components/avatar-group/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Avatar Group</a>
+<a href="/docs/components/badge/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Badge</a>
+<a href="/docs/components/banner/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Banner</a>
+<a href="/docs/components/breadcrumb/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Breadcrumb</a>
+<a href="/docs/components/button/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Button</a>
+<a href="/docs/components/button-group/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Button Group</a>
+<a href="/docs/components/calendar/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Calendar</a>
+<a href="/docs/components/card/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Card</a>
+<a href="/docs/components/carousel/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Carousel</a>
+<a href="/docs/components/checkbox/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Checkbox</a>
+<a href="/docs/components/checkbox-group/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Checkbox Group</a>
+<a href="/docs/components/chip/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Chip</a>
+<a href="/docs/components/collapsible/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Collapsible</a>
+<a href="/docs/components/color-picker/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Color Picker</a>
+<a href="/docs/components/combobox/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Combobox</a>
+<a href="/docs/components/command/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Command</a>
+<a href="/docs/components/container/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Container</a>
+<a href="/docs/components/context-menu/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Context Menu</a>
+<a href="/docs/components/data-table/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Data Table</a>
+<a href="/docs/components/date-picker/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Date Picker</a>
+<a href="/docs/components/dialog/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Dialog</a>
+<a href="/docs/components/divider/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Divider</a>
+<a href="/docs/components/drawer/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Drawer</a>
+<a href="/docs/components/dropdown-menu/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Dropdown Menu</a>
+<a href="/docs/components/empty-state/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Empty State</a>
+<a href="/docs/components/error-message/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Error Message</a>
+<a href="/docs/components/file-upload/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">File Upload</a>
+<a href="/docs/components/flash-search/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Flash Search</a>
+<a href="/docs/components/form/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Form</a>
+<a href="/docs/components/gallery/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Gallery</a>
+<a href="/docs/components/hover-card/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Hover Card</a>
+<a href="/docs/components/hypertext-editor/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Hypertext Editor</a>
+<a href="/docs/components/icon/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Icon</a>
+<a href="/docs/components/image/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Image</a>
+<a href="/docs/components/indicator/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Indicator</a>
+<a href="/docs/components/input/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Input</a>
+<a href="/docs/components/input-otp/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Input Otp</a>
+<a href="/docs/components/kbd/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Kbd</a>
+<a href="/docs/components/label/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Label</a>
+<a href="/docs/components/layout-block/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Layout Block</a>
+<a href="/docs/components/layout-canvas/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Layout Canvas</a>
+<a href="/docs/components/layout-grid/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Layout Grid</a>
+<a href="/docs/components/layout-page/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Layout Page</a>
+<a href="/docs/components/layout-print/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Layout Print</a>
+<a href="/docs/components/layout-scaffold/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Layout Scaffold</a>
+<a href="/docs/components/layout-web/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Layout Web</a>
+<a href="/docs/components/layout-mweb/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Layout Mweb</a>
+<a href="/docs/components/layout-mapp/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Layout Mapp</a>
+<a href="/docs/components/link/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Link</a>
+<a href="/docs/components/list/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">List</a>
+<a href="/docs/components/list-item/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">List Item</a>
+<a href="/docs/components/loading-spinner/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Loading Spinner</a>
+<a href="/docs/components/masonry-grid/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Masonry Grid</a>
+<a href="/docs/components/menubar/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Menubar</a>
+<a href="/docs/components/message-bubble/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Message Bubble</a>
+<a href="/docs/components/navigation-menu/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Navigation Menu</a>
+<a href="/docs/components/notification/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Notification</a>
+<a href="/docs/components/number-input/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Number Input</a>
+<a href="/docs/components/page-header/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Page Header</a>
+<a href="/docs/components/pagination/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Pagination</a>
+<a href="/docs/components/panel/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Panel</a>
+<a href="/docs/components/password-input/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Password Input</a>
+<a href="/docs/components/pin-input/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Pin Input</a>
+<a href="/docs/components/popover/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Popover</a>
+<a href="/docs/components/profile-badge/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Profile Badge</a>
+<a href="/docs/components/progress/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Progress</a>
+<a href="/docs/components/progress-bar/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Progress Bar</a>
+<a href="/docs/components/pulse/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Pulse</a>
+<a href="/docs/components/radio-button/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Radio Button</a>
+<a href="/docs/components/radio-group/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Radio Group</a>
+<a href="/docs/components/rating/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Rating</a>
+<a href="/docs/components/resizable/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Resizable</a>
+<a href="/docs/components/ribbon/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Ribbon</a>
+<a href="/docs/components/scroll-area/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Scroll Area</a>
+<a href="/docs/components/search-input/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Search Input</a>
+<a href="/docs/components/select/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Select</a>
+<a href="/docs/components/separator/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Separator</a>
+<a href="/docs/components/sheet/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Sheet</a>
+<a href="/docs/components/sidebar/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Sidebar</a>
+<a href="/docs/components/skeleton/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Skeleton</a>
+<a href="/docs/components/slider/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Slider</a>
+<a href="/docs/components/slider-range/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Slider Range</a>
+<a href="/docs/components/snackbar/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Snackbar</a>
+<a href="/docs/components/splitter/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Splitter</a>
+<a href="/docs/components/stat-card/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Stat Card</a>
+<a href="/docs/components/stepper/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Stepper</a>
+<a href="/docs/components/submenu/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Submenu</a>
+<a href="/docs/components/switch/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Switch</a>
+<a href="/docs/components/table/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Table</a>
+<a href="/docs/components/tabs/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Tabs</a>
+<a href="/docs/components/tag/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Tag</a>
+<a href="/docs/components/text/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Text</a>
+<a href="/docs/components/textarea/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Textarea</a>
+<a href="/docs/components/timeline/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Timeline</a>
+<a href="/docs/components/time-picker/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Time Picker</a>
+<a href="/docs/components/toast/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Toast</a>
+<a href="/docs/components/toggle/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Toggle</a>
+<a href="/docs/components/toggle-group/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Toggle Group</a>
+<a href="/docs/components/toggle-switch/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Toggle Switch</a>
+<a href="/docs/components/toolbar/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Toolbar</a>
+<a href="/docs/components/tooltip/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Tooltip</a>
+<a href="/docs/components/tree-view/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Tree View</a>
+<a href="/docs/components/user-card/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">User Card</a>
+<a href="/docs/components/video-player/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Video Player</a>
+<a href="/docs/components/watermark/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Watermark</a>
+<a href="/docs/components/wizard/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Wizard</a>
+<a href="/docs/components/hx-wizard/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Hx Wizard</a>
+<a href="/docs/components/date-range-picker/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Date Range Picker</a>
+<a href="/docs/components/hx-grid/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Hx Grid</a>
+<a href="/docs/components/hx-virtual/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Hx Virtual</a>
+<a href="/docs/components/hx-offline/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Hx Offline</a>
+<a href="/docs/components/hollywood-webfx/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Hollywood Webfx</a>
+<a href="/docs/components/simulation/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Simulation</a>
+<a href="/docs/components/block-pathology-lab/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Block Pathology Lab</a>
+<a href="/docs/components/block-radiology-dicom/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Block Radiology Dicom</a>
+<a href="/docs/components/block-biology-atlas/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Block Biology Atlas</a>
+<a href="/docs/components/block-crispr-studio/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Block Crispr Studio</a>
+<a href="/docs/components/block-genomic-map/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Block Genomic Map</a>
+<a href="/docs/components/block-civil-architect/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Block Civil Architect</a>
+<a href="/docs/components/block-marine-navigation/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Block Marine Navigation</a>
+<a href="/docs/components/block-agriculture-precision/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Block Agriculture Precision</a>
+<a href="/docs/components/block-energy-scada/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Block Energy Scada</a>
+<a href="/docs/components/block-pcb-semiconductor/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Block Pcb Semiconductor</a>
+<a href="/docs/components/appz-gauge/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Appz Gauge</a>
+<a href="/docs/components/appz-keypad/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Appz Keypad</a>
+<a href="/docs/components/appz-statusbar/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Appz Statusbar</a>
+<a href="/docs/components/appz-swipeout/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Appz Swipeout</a>
+<a href="/docs/components/appz-thermostat/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Appz Thermostat</a>
+<a href="/docs/components/sortable-item/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Sortable Item</a>
+<a href="/docs/components/smart-air-quality-pill/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Smart Air Quality Pill</a>
+<a href="/docs/components/smart-ambient-aod-clock/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Smart Ambient Aod Clock</a>
+<a href="/docs/components/smart-car-cockpit-hud/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Smart Car Cockpit Hud</a>
+<a href="/docs/components/smart-conveyor-belt/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Smart Conveyor Belt</a>
+<a href="/docs/components/smart-drive-mode/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Smart Drive Mode</a>
+<a href="/docs/components/smart-ev-battery-range/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Smart Ev Battery Range</a>
+<a href="/docs/components/smart-forecast-daily/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Smart Forecast Daily</a>
+<a href="/docs/components/smart-heart-rate/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Smart Heart Rate</a>
+<a href="/docs/components/smart-lighting-dimmer/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Smart Lighting Dimmer</a>
+<a href="/docs/components/smart-pos-cashier/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Smart Pos Cashier</a>
+<a href="/docs/components/smart-relay-switchboard/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Smart Relay Switchboard</a>
+<a href="/docs/components/smart-rotary-volume/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Smart Rotary Volume</a>
+<a href="/docs/components/smart-smart-lock/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Smart Smart Lock</a>
+<a href="/docs/components/smart-solar-power-flow/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Smart Solar Power Flow</a>
+<a href="/docs/components/smart-step-activity-rings/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Smart Step Activity Rings</a>
+<a href="/docs/components/smart-thermostat-dual-zone/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Smart Thermostat Dual Zone</a>
+<a href="/docs/components/smart-tire-pressure-tpms/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Smart Tire Pressure Tpms</a>
+<a href="/docs/components/smart-turn-by-turn-nav/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Smart Turn By Turn Nav</a>
+<a href="/docs/components/smart-uv-index-dial/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Smart Uv Index Dial</a>
+<a href="/docs/components/smart-weather-hero/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Smart Weather Hero</a>
+<a href="/docs/components/smart-wind-compass/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Smart Wind Compass</a>
+<a href="/docs/components/hy-hook/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Hy Hook</a>
+<a href="/docs/components/hx-component/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Hx Component</a>
+<a href="/docs/components/pgx-hud/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Pgx Hud</a></div></div><div><h4 class="mb-2 px-3 text-sm font-semibold tracking-tight flex items-center justify-between"><span>Meta Components</span><span class="text-[10px] font-bold bg-indigo-50 text-indigo-700 px-1.5 py-0.5 rounded border border-indigo-200">High-Density</span></h4><div class="space-y-1"><a href="/docs/components/metatext/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Metatext</a>
+<a href="/docs/components/metagrid/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Metagrid</a></div></div></div>
+    </aside>
+    <main class="flex-1 flex flex-col min-w-0">
+      <header class="h-14 border-b border-border flex items-center justify-between px-6 bg-card sticky top-0 z-30">
+        <div class="flex items-center gap-4">
+          <h1 class="font-semibold text-base">Hyperformats: .fx & .mx vs Legacy Formats</h1>
+          <a href="/demo/" class="text-xs bg-primary/10 text-primary font-medium px-2.5 py-1 rounded-full hover:bg-primary/20 transition-colors">Live Demos Hub</a>
+        </div>
+        <a href="https://github.com/hyperlibs/hyperstack" target="_blank" class="text-xs text-muted-foreground hover:text-foreground">GitHub ↗</a>
+      </header>
+      <div class="flex-1 p-6 sm:p-8 max-w-7xl mx-auto w-full space-y-8">
+        
+          <div class="space-y-10 max-w-6xl py-4 font-sans text-slate-800">
+
+  <!-- Header & Core Architectural Split -->
+  <div class="space-y-4 border-b border-border pb-6">
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
+        FORMAT SPECIFICATION &amp; BENCHMARKS
+      </span>
+      <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+        ZERO USER .js / .ts
+      </span>
+      <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-sky-50 text-sky-800 border border-sky-200">
+        .fx + .mx + Go Native
+      </span>
+    </div>
+
+    <div class="space-y-2">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
+        Hyperformats: Why <code class="font-mono text-indigo-700">.fx</code> &amp; <code class="font-mono text-emerald-700">.mx</code> Replace Boilerplate <code class="font-mono">.js/.ts/.json/.toml/.proto</code>
+      </h1>
+      <p class="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-4xl">
+        AI coding models default to <strong>.js, .ts, and .json</strong> out of training habit—even when shipping internal dashboards, CRUD forms, grids, API manifests, or config policies. This page defines the exact boundary between <strong>kernel TypeScript</strong> (<code class="font-mono">src/*.ts</code>), <strong>app-layer Hyperformats</strong> (<code class="font-mono">.fx</code> policies + <code class="font-mono">.mx</code> schemas/tables), and <strong>spec-mandated legacy files</strong>, backed by direct measurements from this repository.
+      </p>
+    </div>
+
+    <!-- Measured Repo Proof Strip -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+      <div class="rounded-xl border border-border bg-white p-3.5 shadow-sm">
+        <div class="text-muted-foreground font-medium">Normalized Inventory (<code class="font-mono">.mx</code>)</div>
+        <div class="text-xl font-extrabold text-emerald-700 font-mono mt-0.5">-81.7% raw</div>
+        <div class="text-[11px] text-muted-foreground mt-0.5">2.57 MB JSON &rarr; 469.9 KB .mx (-33.4% gz)</div>
+      </div>
+      <div class="rounded-xl border border-border bg-white p-3.5 shadow-sm">
+        <div class="text-muted-foreground font-medium">Canonical Schema (<code class="font-mono">hyperstack.mx</code>)</div>
+        <div class="text-xl font-extrabold text-indigo-700 font-mono mt-0.5">-42.7% raw</div>
+        <div class="text-[11px] text-muted-foreground mt-0.5">22,095 B .mx vs 38,591 B generated JSON</div>
+      </div>
+      <div class="rounded-xl border border-border bg-white p-3.5 shadow-sm">
+        <div class="text-muted-foreground font-medium">Diagnostic Spec (<code class="font-mono">@model</code>)</div>
+        <div class="text-xl font-extrabold text-sky-700 font-mono mt-0.5">-63.5% raw</div>
+        <div class="text-[11px] text-muted-foreground mt-0.5">460 B .mx vs 1,260 B diag.schema.json</div>
+      </div>
+      <div class="rounded-xl border border-border bg-white p-3.5 shadow-sm">
+        <div class="text-muted-foreground font-medium">Zero-Eval CSP Safety</div>
+        <div class="text-xl font-extrabold text-foreground font-mono mt-0.5">0 eval() calls</div>
+        <div class="text-[11px] text-muted-foreground mt-0.5">Verified across all 15 built runtime bundles</div>
+      </div>
+    </div>
+
+    <!-- Golden Rule Box -->
+    <div class="rounded-xl border border-emerald-200 bg-emerald-50/50 p-4 text-xs leading-relaxed text-emerald-950 space-y-1.5">
+      <div class="font-bold uppercase tracking-wider text-emerald-800">Authoring Boundary Rule (Read Before Generating App Code)</div>
+      <p>
+        <strong>1. Application Code:</strong> Author semantic HTML (<code class="font-mono">hx-*</code>) + declarative <code class="font-mono">.fx</code> policies (<code class="font-mono">hx-users.fx</code>, <code class="font-mono">hx-fx="/orders.fx"</code>) + <code class="font-mono">.mx</code> schemas/tables + Go (<code class="font-mono">go/hyperstack</code>). Write <strong>ZERO</strong> user <code class="font-mono">.js</code>, <code class="font-mono">.ts</code>, or <code class="font-mono">.tsx</code> files.
+      </p>
+      <p>
+        <strong>2. Kernel Maintainers Only:</strong> TypeScript (<code class="font-mono">src/*.ts</code>) is strictly reserved for low-level browser engines (<code class="font-mono">Proxy</code>, <code class="font-mono">IndexedDB</code>, <code class="font-mono">navigator.locks</code>, <code class="font-mono">BroadcastChannel</code>, Canvas/WebGL). External tools keep <code class="font-mono">package.json</code>, <code class="font-mono">tsconfig.json</code>, <code class="font-mono">manifest.json</code>, <code class="font-mono">wrangler.toml</code>, <code class="font-mono">go.mod</code>, and internal binary gRPC <code class="font-mono">.proto</code> where required by spec.
+      </p>
+    </div>
+  </div>
+
+  <!-- Filter & Search Controls -->
+  <div class="sticky top-14 z-20 rounded-xl border border-border bg-card/95 backdrop-blur p-4 shadow-sm space-y-3">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <input id="hs-fmt-search" type="search" placeholder="Filter comparisons (e.g. csp, protobuf, toml, json, grid, inventory, tokens, go)..."
+             class="w-full max-w-md rounded-lg border border-input bg-background px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
+      <span class="text-xs font-mono text-muted-foreground">Showing <strong id="hs-fmt-count" class="text-foreground">12</strong> / 12 comparison rows</span>
+    </div>
+    <div id="hs-fmt-catbar" class="flex flex-wrap gap-1.5 text-xs font-medium">
+      <button type="button" data-fmt-cat="all" class="hs-fmt-btn px-3 py-1.5 rounded-lg bg-primary text-primary-foreground cursor-pointer">All Comparisons (12)</button>
+      <button type="button" data-fmt-cat="behavior" class="hs-fmt-btn px-3 py-1.5 rounded-lg bg-muted text-muted-foreground hover:text-foreground cursor-pointer">.js vs .ts vs .fx</button>
+      <button type="button" data-fmt-cat="data" class="hs-fmt-btn px-3 py-1.5 rounded-lg bg-muted text-muted-foreground hover:text-foreground cursor-pointer">.json / .toml / .proto vs .mx</button>
+    </div>
+  </div>
+
+  <!-- Part 1: Master Comparison Table -->
+  <div class="overflow-x-auto rounded-xl border border-border bg-card shadow-sm">
+    <table class="w-full text-left border-collapse">
+      <thead class="bg-muted/70 border-b border-border text-xs uppercase tracking-wider text-foreground font-bold">
+        <tr>
+          <th class="py-3.5 px-4 w-52">Dimension</th>
+          <th class="py-3.5 px-4 text-emerald-800">Hyperstack Formats (<code class="font-mono">.fx</code> / <code class="font-mono">.mx</code>)</th>
+          <th class="py-3.5 px-4">Legacy Formats (<code class="font-mono">.js</code> / <code class="font-mono">.ts</code> / <code class="font-mono">.json</code> / <code class="font-mono">.toml</code> / <code class="font-mono">.proto</code>)</th>
+          <th class="py-3.5 px-4 w-56">When Each Wins</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-border text-xs leading-relaxed">
+
+        <tr class="hs-fmt-row align-top hover:bg-muted/30" data-cat="behavior" data-search="js ts fx csp eval safe evaluate ast policy">
+          <td class="py-4 px-4 font-bold text-sm text-foreground">1. Strict CSP &amp; <code class="font-mono">eval()</code> Risk</td>
+          <td class="py-4 px-4 space-y-1.5">
+            <p><code class="font-mono">parseUsersFx</code> (<code class="font-mono">src/hx-users.ts</code>) and <code class="font-mono">parseFxPolicy</code> (<code class="font-mono">src/mx-table.ts</code>) deterministically parse declarative <code class="font-mono">key: value</code> rules and dotted/indented blocks with <strong>0 calls to <code class="font-mono">eval()</code> or <code class="font-mono">new Function()</code></strong>.</p>
+          </td>
+          <td class="py-4 px-4 text-muted-foreground space-y-1.5">
+            <p>App-level <code class="font-mono">.js</code>/<code class="font-mono">.ts</code> bundles embed imperative callbacks, third-party evaluators, and dynamic code patterns that expand security review surface under strict hospital/banking CSP headers.</p>
+          </td>
+          <td class="py-4 px-4">
+            <span class="inline-block px-2 py-0.5 rounded-full border bg-emerald-50 text-emerald-700 border-emerald-200 text-[10px] font-bold mb-1">.fx Wins App Rules</span>
+            <p class="text-muted-foreground">Policies execute declaratively inside CSP Level 3 without arbitrary script execution.</p>
+          </td>
+        </tr>
+
+        <tr class="hs-fmt-row align-top hover:bg-muted/30" data-cat="behavior" data-search="js ts fx build step vite tsc bundler">
+          <td class="py-4 px-4 font-bold text-sm text-foreground">2. Build Pipeline &amp; Tooling</td>
+          <td class="py-4 px-4 space-y-1.5">
+            <p>End-user apps drop <code class="font-mono">.fx</code> policies (<code class="font-mono">hx-users.fx</code>, <code class="font-mono">hx-fx="/orders.fx"</code>) directly into <code class="font-mono">public/</code> or Go <code class="font-mono">//go:embed</code>. Zero Vite/Webpack/tsconfig tuning in application projects.</p>
+          </td>
+          <td class="py-4 px-4 text-muted-foreground space-y-1.5">
+            <p><code class="font-mono">.ts</code> application code requires installing dependencies, aligning <code class="font-mono">tsconfig.json</code> module resolution, running bundler plugins, and shipping sourcemaps/chunks per build.</p>
+          </td>
+          <td class="py-4 px-4">
+            <span class="inline-block px-2 py-0.5 rounded-full border bg-emerald-50 text-emerald-700 border-emerald-200 text-[10px] font-bold mb-1">.fx = Zero App Build</span>
+            <p class="text-muted-foreground">Keep Bun+<code class="font-mono">tsc</code> solely inside Hyperstack core engine builds.</p>
+          </td>
+        </tr>
+
+        <tr class="hs-fmt-row align-top hover:bg-muted/30" data-cat="behavior" data-search="js ts fx hallucination surface loops useeffect bounded">
+          <td class="py-4 px-4 font-bold text-sm text-foreground">3. AI Agent Failure Surface</td>
+          <td class="py-4 px-4 space-y-1.5">
+            <p><code class="font-mono">.fx</code> is intentionally <strong>non-Turing-complete</strong> (telemetry endpoints, DNT/redact lists, grid panes, formula-bar toggles). Agents cannot accidentally invent infinite <code class="font-mono">useEffect</code> loops or closure stale state.</p>
+          </td>
+          <td class="py-4 px-4 text-muted-foreground space-y-1.5">
+            <p>Full-language <code class="font-mono">.js</code>/<code class="font-mono">.ts</code> gives LLMs unlimited freedom to write circular hooks, duplicate global caches, mutate objects unexpectedly, or pull stale v-major APIs.</p>
+          </td>
+          <td class="py-4 px-4">
+            <span class="inline-block px-2 py-0.5 rounded-full border bg-emerald-50 text-emerald-700 border-emerald-200 text-[10px] font-bold mb-1">.fx Bounds Behavior</span>
+            <p class="text-muted-foreground">Complex business logic runs in typed Go (<code class="font-mono">go/hyperstack</code>), not complex browser JS.</p>
+          </td>
+        </tr>
+
+        <tr class="hs-fmt-row align-top hover:bg-muted/30" data-cat="behavior" data-search="ts kernel proxy indexeddb locks canvas webgl limitation">
+          <td class="py-4 px-4 font-bold text-sm text-foreground">4. Low-Level Browser APIs</td>
+          <td class="py-4 px-4 space-y-1.5">
+            <p><strong>Honest scope:</strong> <code class="font-mono">.fx</code> does <em>not</em> replace low-level <code class="font-mono">Proxy</code> traps, <code class="font-mono">IndexedDB</code> transactions, <code class="font-mono">navigator.locks</code>, <code class="font-mono">BroadcastChannel</code>, Canvas painting, or <code class="font-mono">requestAnimationFrame</code> loops.</p>
+          </td>
+          <td class="py-4 px-4 text-muted-foreground space-y-1.5">
+            <p>Strict TypeScript (<code class="font-mono">src/*.ts</code>) compiles cleanly via Bun into minimal zero-dep micro-engines (<code class="font-mono">79.86 KiB</code> gzipped total across 13 engines) for all hardware &amp; DOM kernels.</p>
+          </td>
+          <td class="py-4 px-4">
+            <span class="inline-block px-2 py-0.5 rounded-full border bg-sky-50 text-sky-800 border-sky-200 text-[10px] font-bold mb-1">.ts Wins Kernel Tier</span>
+            <p class="text-muted-foreground">One clean kernel team maintains <code class="font-mono">src/*.ts</code>; app builders never touch <code class="font-mono">.ts</code>.</p>
+          </td>
+        </tr>
+
+        <tr class="hs-fmt-row align-top hover:bg-muted/30" data-cat="behavior" data-search="metagrid fx url policy orders fx hx-fx">
+          <td class="py-4 px-4 font-bold text-sm text-foreground">5. Grid &amp; Policy File Loading</td>
+          <td class="py-4 px-4 space-y-1.5">
+            <p>Both <code class="font-mono">HxUsers</code> (<code class="font-mono">hx-users.fx</code>) and <code class="font-mono">MetaGridController</code> (<code class="font-mono">hx-fx="/orders.fx"</code> or inline <code class="font-mono">&lt;script type="text/fx"&gt;</code>) share declarative <code class="font-mono">@fx</code> parsing and hot-configure panes/pagination/keyboard flags cleanly.</p>
+          </td>
+          <td class="py-4 px-4 text-muted-foreground space-y-1.5">
+            <p>Traditional React tables require imperative TS column/feature files importing hooks and state providers.</p>
+          </td>
+          <td class="py-4 px-4">
+            <span class="inline-block px-2 py-0.5 rounded-full border bg-emerald-50 text-emerald-700 border-emerald-200 text-[10px] font-bold mb-1">.fx Live Across Engines</span>
+            <p class="text-muted-foreground">Single declarative file format across telemetry &amp; grid UIs.</p>
+          </td>
+        </tr>
+
+        <tr class="hs-fmt-row align-top hover:bg-muted/30" data-cat="data" data-search="json mx tokens keys inventory hyperstack diag">
+          <td class="py-4 px-4 font-bold text-sm text-foreground">6. Key Repetition &amp; Token Density</td>
+          <td class="py-4 px-4 space-y-1.5">
+            <p>Column headers appear <strong>once</strong>, then every record is one pipe-delimited line (<code class="font-mono">| val1 | val2 |</code>). Measured savings in this repo: <code class="font-mono">schema/hyperstack.mx</code> is <strong>-42.7% raw</strong> (<code class="font-mono">22.1 KB</code> vs <code class="font-mono">38.6 KB</code>), <code class="font-mono">diag</code> model is <strong>-63.5% raw</strong>, and normalized inventory is <strong>-81.7% raw</strong>.</p>
+          </td>
+          <td class="py-4 px-4 text-muted-foreground space-y-1.5">
+            <p>JSON arrays repeat every property key on all $N$ rows and waste ~35–55% of raw characters and LLM tokens on punctuation and key names.</p>
+          </td>
+          <td class="py-4 px-4">
+            <span class="inline-block px-2 py-0.5 rounded-full border bg-emerald-50 text-emerald-700 border-emerald-200 text-[10px] font-bold mb-1">.mx (-43% to -82% Raw)</span>
+            <p class="text-muted-foreground">Note: gzip compresses repeated JSON keys well; the biggest win is raw LLM/human tokens.</p>
+          </td>
+        </tr>
+
+        <tr class="hs-fmt-row align-top hover:bg-muted/30" data-cat="data" data-search="json mx escaping comments quotes syntax error">
+          <td class="py-4 px-4 font-bold text-sm text-foreground">7. Comments &amp; Quoting Ergonomics</td>
+          <td class="py-4 px-4 space-y-1.5">
+            <p><code class="font-mono">.mx</code> natively allows <code class="font-mono">#</code> and <code class="font-mono">//</code> comments plus minimal <code class="font-mono">\|</code> / <code class="font-mono">\n</code> escaping (<code class="font-mono">splitMxTableRow</code>), removing trailing-comma and unescaped-quote failures in AI-generated configs.</p>
+          </td>
+          <td class="py-4 px-4 text-muted-foreground space-y-1.5">
+            <p>Standard JSON forbids comments and breaks completely on a single trailing comma or unescaped quote inside inline HTML attributes.</p>
+          </td>
+          <td class="py-4 px-4">
+            <span class="inline-block px-2 py-0.5 rounded-full border bg-emerald-50 text-emerald-700 border-emerald-200 text-[10px] font-bold mb-1">.mx Prevents Syntax Breaks</span>
+            <p class="text-muted-foreground">Fewer parse retries during agentic edits.</p>
+          </td>
+        </tr>
+
+        <tr class="hs-fmt-row align-top hover:bg-muted/30" data-cat="data" data-search="toml yaml mx config matrix sections">
+          <td class="py-4 px-4 font-bold text-sm text-foreground">8. Config Matrices (<code class="font-mono">.toml</code> / <code class="font-mono">.yaml</code> vs <code class="font-mono">.mx</code>)</td>
+          <td class="py-4 px-4 space-y-1.5">
+            <p><code class="font-mono">.mx</code> combines lightweight <code class="font-mono">@meta</code> key-values with multi-column pipe tables (<code class="font-mono">| route | role | limit |</code>), letting teams inspect 50 rules in one aligned grid without YAML whitespace traps.</p>
+          </td>
+          <td class="py-4 px-4 text-muted-foreground space-y-1.5">
+            <p>TOML requires repeated <code class="font-mono">[[array_of_tables]]</code> headers per row; YAML is sensitive to tab/space indentation errors.</p>
+          </td>
+          <td class="py-4 px-4">
+            <span class="inline-block px-2 py-0.5 rounded-full border bg-emerald-50 text-emerald-700 border-emerald-200 text-[10px] font-bold mb-1">.mx Wins App Tables</span>
+            <p class="text-muted-foreground">Keep <code class="font-mono">Cargo.toml</code>, <code class="font-mono">bunfig.toml</code>, and <code class="font-mono">wrangler.toml</code> for toolchains.</p>
+          </td>
+        </tr>
+
+        <tr class="hs-fmt-row align-top hover:bg-muted/30" data-cat="data" data-search="proto protobuf grpc go mx FormatMxResponse protoc">
+          <td class="py-4 px-4 font-bold text-sm text-foreground">9. Web API Contracts (<code class="font-mono">.proto</code> vs <code class="font-mono">.mx</code> + Go)</td>
+          <td class="py-4 px-4 space-y-1.5">
+            <p>Browser endpoints use Go structs + <code class="font-mono">FormatMxResponse()</code> (<code class="font-mono">Content-Type: text/mx</code>) or HTML partials directly—loaded natively by <code class="font-mono">HxFlash</code> (<code class="font-mono">hx-flash-src</code>) and <code class="font-mono">HxGrid</code> (<code class="font-mono">hx-grid-src</code>) with zero <code class="font-mono">protoc</code> codegen or gRPC-Web proxies.</p>
+          </td>
+          <td class="py-4 px-4 text-muted-foreground space-y-1.5">
+            <p>Protobuf requires <code class="font-mono">.proto</code> definitions, <code class="font-mono">protoc</code> code generation, binary codecs, and gRPC-Web / Envoy transcoding just to inspect web payloads.</p>
+          </td>
+          <td class="py-4 px-4">
+            <span class="inline-block px-2 py-0.5 rounded-full border bg-amber-50 text-amber-800 border-amber-200 text-[10px] font-bold mb-1">Split by Transport</span>
+            <p class="text-muted-foreground">Use <code class="font-mono">.mx</code>/HTML for browser HTTP; keep <code class="font-mono">.proto</code> for internal binary microservice gRPC.</p>
+          </td>
+        </tr>
+
+        <tr class="hs-fmt-row align-top hover:bg-muted/30" data-cat="data" data-search="check-contracts validation html schema interop json">
+          <td class="py-4 px-4 font-bold text-sm text-foreground">10. Static HTML Contract Enforcement</td>
+          <td class="py-4 px-4 space-y-1.5">
+            <p><code class="font-mono">bun run check:contracts</code> validates all <code class="font-mono">186</code> HTML views and <code class="font-mono">.mx</code> files against <code class="font-mono">schema/hyperstack.mx</code> directly, then projects <code class="font-mono">schema/hyperstack.json</code> automatically via <code class="font-mono">--sync-json</code>.</p>
+          </td>
+          <td class="py-4 px-4 text-muted-foreground space-y-1.5">
+            <p>Standalone <code class="font-mono">.json</code>/<code class="font-mono">.toml</code>/<code class="font-mono">.yaml</code> schemas validate data shapes only and rarely lint HTML template attributes out of the box.</p>
+          </td>
+          <td class="py-4 px-4">
+            <span class="inline-block px-2 py-0.5 rounded-full border bg-emerald-50 text-emerald-700 border-emerald-200 text-[10px] font-bold mb-1">.mx = Single Source of Truth</span>
+            <p class="text-muted-foreground">Author once in <code class="font-mono">.mx</code>; project JSON only when tools demand it.</p>
+          </td>
+        </tr>
+
+        <tr class="hs-fmt-row align-top hover:bg-muted/30" data-cat="data" data-search="hx-flash-src hx-grid-src template normalized html">
+          <td class="py-4 px-4 font-bold text-sm text-foreground">11. Direct Ingestion in Search &amp; Grids</td>
+          <td class="py-4 px-4 space-y-1.5">
+            <p><code class="font-mono">parseMxDataRows</code> enables <code class="font-mono">HxFlash</code> (<code class="font-mono">hx-flash-src="/inventory.mx"</code>) and <code class="font-mono">HxGrid</code> (<code class="font-mono">hx-grid-src="/rows.mx"</code>) to consume <code class="font-mono">.mx</code> tables directly—rendering via <code class="font-mono">&lt;template hx-flash-row&gt;</code> instead of repeating HTML inside JSON.</p>
+          </td>
+          <td class="py-4 px-4 text-muted-foreground space-y-1.5">
+            <p>Legacy search dumps embed huge repeated Tailwind <code class="font-mono">&lt;tr&gt;&lt;td&gt;...</code> strings on every single JSON object (inflating <code class="font-mono">inventory.json</code> to <code class="font-mono">2.57 MB</code>).</p>
+          </td>
+          <td class="py-4 px-4">
+            <span class="inline-block px-2 py-0.5 rounded-full border bg-emerald-50 text-emerald-700 border-emerald-200 text-[10px] font-bold mb-1">.mx (-33.4% Gzip / -81.7% Raw)</span>
+            <p class="text-muted-foreground">Verified on real 5,003-row pharmacy inventory data.</p>
+          </td>
+        </tr>
+
+        <tr class="hs-fmt-row align-top hover:bg-muted/30" data-cat="data" data-search="package.json manifest.json deep nested tree browser spec">
+          <td class="py-4 px-4 font-bold text-sm text-foreground">12. Deep Nested Trees &amp; Browser Specs</td>
+          <td class="py-4 px-4 space-y-1.5">
+            <p><strong>Honest limit:</strong> Arbitrary 6-level nested object trees and browser-mandated files (<code class="font-mono">package.json</code>, PWA <code class="font-mono">manifest.json</code>, Chrome extension manifests) remain standard JSON.</p>
+          </td>
+          <td class="py-4 px-4 text-muted-foreground space-y-1.5">
+            <p>JSON (<code class="font-mono">JSON.parse</code>) and external specs already lock down nested ASTs, bundler configs, and web app manifests globally.</p>
+          </td>
+          <td class="py-4 px-4">
+            <span class="inline-block px-2 py-0.5 rounded-full border bg-sky-50 text-sky-800 border-sky-200 text-[10px] font-bold mb-1">JSON Wins Spec Files</span>
+            <p class="text-muted-foreground">Hyperstack converts to <code class="font-mono">.mx</code> where tables/schemas/configs win—never dogmatically.</p>
+          </td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Part 2: Side-by-Side Real Code Conversions -->
+  <div class="space-y-4 pt-4">
+    <div>
+      <h2 class="text-2xl font-extrabold tracking-tight text-foreground">Real Code Examples from This Repository</h2>
+      <p class="text-xs text-muted-foreground mt-1">Exact working formats parsed cleanly by <code class="font-mono">parseUsersFx</code>, <code class="font-mono">parseFxConfig</code>, <code class="font-mono">parseMxState</code>, and <code class="font-mono">parseMxDataRows</code>.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+      <!-- Example A: .fx Policy -->
+      <div class="rounded-xl border border-border bg-white p-4 shadow-sm space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-slate-900">A. Telemetry &amp; Grid Policy (<code class="font-mono">.fx</code>)</span>
+          <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-mono text-[10px]">Zero eval() • 0 Build</span>
+        </div>
+        <pre class="rounded-lg border border-slate-200 bg-slate-50 p-3 font-mono text-[11px] overflow-x-auto text-slate-800 leading-relaxed"># src/hx-users.fx (463 B total)
+@fx hx-users 1.0
+endpoint: /_hs/events
+track: views, clicks, transitions
+respectDNT: true
+offlineQueue: true
+redact: password, pass, token, secret, ssn
+
+# MetaGrid policy (loaded via &lt;meta-grid hx-fx="/orders.fx"&gt;)
+@fx metagrid 1.0
+mode: metagrid-ext
+features.keyboard: true
+features.formulaBar: false
+pane1:
+  pagination: numbers
+  pageSize: 25</pre>
+      </div>
+
+      <!-- Example B: .mx Data & Schema -->
+      <div class="rounded-xl border border-border bg-white p-4 shadow-sm space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-slate-900">B. Inline State, Diagnostics &amp; Data Table (<code class="font-mono">.mx</code>)</span>
+          <span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 font-mono text-[10px]">text/mx • -42.7% to -81.7%</span>
+        </div>
+        <pre class="rounded-lg border border-slate-200 bg-slate-50 p-3 font-mono text-[11px] overflow-x-auto text-slate-800 leading-relaxed">@meta
+  kind: inventory
+
+@model StockRow
+## Inventory | consumed directly by hx-flash-src &amp; hx-grid-src
+| name | status | price | _search |
+| Calpol 500mg Tablet | 150 Units | ₹45.00 | calpol 500mg fever |
+| Dolo 650mg | Out of Stock | ₹30.50 | dolo 650mg pain |
+
+&lt;!-- Normalized rendering without repeating &lt;tr&gt;&lt;td&gt; markup in data --&gt;
+&lt;div hx-flash-src="/api/inventory.mx" hx-flash-db="rx"&gt;
+  &lt;template hx-flash-row&gt;
+    &lt;tr&gt;&lt;td&gt;{name}&lt;/td&gt;&lt;td&gt;{status}&lt;/td&gt;&lt;td&gt;{price}&lt;/td&gt;&lt;/tr&gt;
+  &lt;/template&gt;
+&lt;/div&gt;</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Part 3: 100-File Conversion Layer Summary -->
+  <div class="space-y-4 pt-4">
+    <div>
+      <h2 class="text-2xl font-extrabold tracking-tight text-foreground">Application Replacement Matrix (100 Legacy File Archetypes)</h2>
+      <p class="text-xs text-muted-foreground mt-1">Where typical application <code class="font-mono">.js/.ts/.json/.toml/.proto</code> files map in Hyperstack + Go, honestly tagged by readiness (<a href="/docs/vs-tanstack/" class="underline text-primary">see vs-TanStack</a> and repo <code class="font-mono">docs/IMPLEMENTATION_STATUS.md</code>).</p>
+    </div>
+
+    <div class="overflow-x-auto rounded-xl border border-border bg-white shadow-sm">
+      <table class="w-full text-left border-collapse text-xs">
+        <thead class="bg-slate-50 border-b border-border text-[11px] uppercase tracking-wider text-slate-600 font-bold">
+          <tr>
+            <th class="py-3 px-4">Legacy File Category (#1–#100)</th>
+            <th class="py-3 px-4">Count</th>
+            <th class="py-3 px-4">Hyperstack Target</th>
+            <th class="py-3 px-4">Honest Status</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-border">
+          <tr class="hover:bg-slate-50/70">
+            <td class="py-3 px-4 font-semibold text-slate-900">Auth guards, CSRF, analytics, query/SWR wrappers, offline sync queues, form validators, search filters, FLIP/A11y helpers</td>
+            <td class="py-3 px-4 font-mono">25 <code class="font-mono">.js/.ts</code></td>
+            <td class="py-3 px-4"><code class="font-mono">hx-users.fx</code>, <code class="font-mono">hx-state</code>, <code class="font-mono">hx-cache</code>, <code class="font-mono">hx-validate</code>, <code class="font-mono">hy-hook</code>, <code class="font-mono">go/hyperstack</code></td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-mono text-[10px]">Ready Today</span></td>
+          </tr>
+          <tr class="hover:bg-slate-50/70">
+            <td class="py-3 px-4 font-semibold text-slate-900">UI-kit wrappers (<code class="font-mono">cva</code>, portals, debounce/click-outside hooks, route tree codegen, client RPC glue, hydration entry)</td>
+            <td class="py-3 px-4 font-mono">10 <code class="font-mono">.js/.ts</code></td>
+            <td class="py-3 px-4">167 native HTML partials, <code class="font-mono">hx-trigger delay</code>, explicit Go routes</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-mono text-[10px]">Eliminated Today</span></td>
+          </tr>
+          <tr class="hover:bg-slate-50/70">
+            <td class="py-3 px-4 font-semibold text-slate-900">Grid <code class="font-mono">.fx</code> URL policies (<code class="font-mono">orders.fx</code>) vs multi-pane remote links, <code class="font-mono">hx-persist</code> IDB stores, WS/CRDT adapters, general AOT <code class="font-mono">.fx</code> flows</td>
+            <td class="py-3 px-4 font-mono">15 <code class="font-mono">.js/.ts</code></td>
+            <td class="py-3 px-4"><code class="font-mono">MetaGridController</code> (<code class="font-mono">hx-fx</code> URL live today) + v2.0 roadmap adapters</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 font-mono text-[10px]">Partial / v2.0 Ledger</span></td>
+          </tr>
+          <tr class="hover:bg-slate-50/70">
+            <td class="py-3 px-4 font-semibold text-slate-900">Data fixtures, schemas, i18n tables, route manifests, RBAC matrices, state seeds, OpenAPI/error catalogs</td>
+            <td class="py-3 px-4 font-mono">25 <code class="font-mono">.json</code></td>
+            <td class="py-3 px-4"><code class="font-mono">.mx</code> tables (<code class="font-mono">text/mx</code>, <code class="font-mono">parseMxDataRows</code>, <code class="font-mono">check:contracts</code>, <code class="font-mono">MountRoutesManifest</code>)</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-mono text-[10px]">Ready Today</span></td>
+          </tr>
+          <tr class="hover:bg-slate-50/70">
+            <td class="py-3 px-4 font-semibold text-slate-900">App rule tables (<code class="font-mono">rate-limits.toml</code>, <code class="font-mono">rbac.toml</code>, <code class="font-mono">tenants.toml</code>, <code class="font-mono">alarms.toml</code>, schedules)</td>
+            <td class="py-3 px-4 font-mono">10 <code class="font-mono">.toml</code></td>
+            <td class="py-3 px-4"><code class="font-mono">.mx</code> pipe tables (while <code class="font-mono">Cargo.toml</code>/<code class="font-mono">wrangler.toml</code>/<code class="font-mono">bunfig.toml</code> remain TOML)</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-mono text-[10px]">Ready via parseMxTable</span></td>
+          </tr>
+          <tr class="hover:bg-slate-50/70">
+            <td class="py-3 px-4 font-semibold text-slate-900">Web-facing <code class="font-mono">.proto</code> + gRPC-Web contracts (sessions, invoices, route catalogs, search/pagination, errors, telemetry)</td>
+            <td class="py-3 px-4 font-mono">15 <code class="font-mono">.proto</code></td>
+            <td class="py-3 px-4">Go structs + <code class="font-mono">FormatMxResponse</code> / HTML partials (keeping <code class="font-mono">.proto</code> for internal binary gRPC)</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-mono text-[10px]">Ready for Web HTTP</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  (function () {
+    const searchEl = document.getElementById('hs-fmt-search');
+    const countEl = document.getElementById('hs-fmt-count');
+    const rows = Array.from(document.querySelectorAll('.hs-fmt-row'));
+    const buttons = Array.from(document.querySelectorAll('.hs-fmt-btn'));
+    let activeCat = 'all';
+
+    function applyFilter() {
+      const q = (searchEl && searchEl.value ? searchEl.value : '').trim().toLowerCase();
+      let visible = 0;
+      rows.forEach((tr) => {
+        const cat = tr.getAttribute('data-cat') || '';
+        const text = ((tr.getAttribute('data-search') || '') + ' ' + (tr.textContent || '')).toLowerCase();
+        const show = (activeCat === 'all' || cat === activeCat) && (!q || text.includes(q));
+        tr.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+      if (countEl) countEl.textContent = String(visible);
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.getAttribute('data-fmt-cat') || 'all';
+        buttons.forEach((b) => {
+          const isSel = b === btn;
+          b.className = isSel
+            ? 'hs-fmt-btn px-3 py-1.5 rounded-lg bg-primary text-primary-foreground cursor-pointer'
+            : 'hs-fmt-btn px-3 py-1.5 rounded-lg bg-muted text-muted-foreground hover:text-foreground cursor-pointer';
+        });
+        applyFilter();
+      });
+    });
+
+    if (searchEl) searchEl.addEventListener('input', applyFilter);
+  })();
+</script>
+
+        
+      </div>
+    </main>
+  </div>
+</body>
+</html>
