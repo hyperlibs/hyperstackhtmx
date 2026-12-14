@@ -161,6 +161,9 @@
 | hx-vibe-flip | vibe | boolean | Enables 60fps FLIP layout animations on reordering | hx-vibe-flip |
 | hx-vibe-card | vibe | boolean | 3D perspective card tilt following pointer | hx-vibe-card |
 | hx-vibe-tilt | vibe | boolean | Tactile cursor tilt preset on surface | hx-vibe-tilt |
+| hx-vibe-spotlight | vibe | boolean | Binds --vss-mx/--vss-my GPU radial cursor spotlight shader | hx-vibe-spotlight |
+| hx-vibe-ripple | vibe | boolean | Spawns .vss-rip tactile ripple wave and optional haptic tick | hx-vibe-ripple |
+| hx-vss | vibe | string | Declarative .vss surface and interaction preset list (glass, neo, clay, obsidian, tile, aurora, spotlight, tilt, ripple) | hx-vss="glass spotlight ripple" |
 | hx-vlt-glare | vibe | boolean | Specular sheen glare overlay on 3D tilted cards | hx-vlt-glare |
 | hx-vibe-magnetic | vibe | string | Elastic magnetic cursor attraction factor | hx-vibe-magnetic="0.4" |
 | hx-vibe-split | vibe | string | Kinetic text splitting into chars, words, or lines | hx-vibe-split="chars" |

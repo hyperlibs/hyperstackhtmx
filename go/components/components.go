@@ -22,23 +22,37 @@ func Raw(html string) Component {
 
 type PageProps struct {
 	Title   string
+	Surface VibeSurface
+	Theme   string // "dark" | "light" | "auto"
+	Aurora  bool
 	Sidebar Component
 	Body    Component
 }
 
 func Page(p PageProps) Component {
+	themeAttr := ""
+	if p.Theme == "dark" || p.Theme == "light" {
+		themeAttr = fmt.Sprintf(` data-theme="%s"`, p.Theme)
+	}
+	bodyClass := "h-full flex flex-col antialiased"
+	if p.Aurora {
+		bodyClass += " vss-canvas vss-aurora-fixed"
+	} else if p.Surface != "" {
+		bodyClass += " " + string(p.Surface)
+	}
 	html := fmt.Sprintf(`<!DOCTYPE html>
-<html lang="en" class="h-full bg-slate-950 text-slate-100">
+<html lang="en" class="h-full bg-slate-950 text-slate-100"%s>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>%s — Hyperstack</title>
+  <title>%s — hyperstackhtmx</title>
   <script src="/vendor/htmx.min.js"></script>
   <script src="/htmx-bolt.js"></script>
   <script src="/htmx-flash.js"></script>
+  <script src="/htmx-vibe.js"></script>
   <link rel="stylesheet" href="/styles.css">
 </head>
-<body class="h-full flex flex-col antialiased">
+<body class="%s">
   <div class="flex-1 flex overflow-hidden">
     %s
     <main class="flex-1 overflow-y-auto p-8 space-y-6">
@@ -46,7 +60,7 @@ func Page(p PageProps) Component {
     </main>
   </div>
 </body>
-</html>`, p.Title, p.Sidebar.Render(), p.Body.Render())
+</html>`, themeAttr, p.Title, bodyClass, p.Sidebar.Render(), p.Body.Render())
 	return Component{html: html}
 }
 
@@ -81,22 +95,32 @@ func Header(title, subtitle string) Component {
 }
 
 type StatCardProps struct {
-	Title    string
-	Value    string
-	Trend    string
-	Subtitle string
+	Title       string
+	Value       string
+	Trend       string
+	Subtitle    string
+	Surface     VibeSurface
+	AccentColor string
 }
 
 func StatCard(p StatCardProps) Component {
+	cardClass := "bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-sm"
+	if p.Surface != "" {
+		cardClass = string(p.Surface) + " p-5"
+	}
+	styleAttr := ""
+	if p.AccentColor != "" {
+		styleAttr = fmt.Sprintf(` style="--c:%s;--vss-c:%s"`, p.AccentColor, p.AccentColor)
+	}
 	return Component{html: fmt.Sprintf(`
-<div class="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-sm">
+<div class="%s"%s>
   <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">%s</p>
   <div class="flex items-baseline justify-between mt-2">
     <p class="text-2xl font-extrabold text-white">%s</p>
     <span class="text-xs font-medium text-emerald-400">%s</span>
   </div>
   <p class="text-xs text-slate-500 mt-1">%s</p>
-</div>`, p.Title, p.Value, p.Trend, p.Subtitle)}
+</div>`, cardClass, styleAttr, p.Title, p.Value, p.Trend, p.Subtitle)}
 }
 
 // --- Data Table with Flash Search & Bolt ---

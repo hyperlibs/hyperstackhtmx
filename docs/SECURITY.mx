@@ -1,0 +1,57 @@
+@meta
+title: Security & Hostile-Input Defense Model
+scope: security-csp
+zeroEval: true
+
+# Security & Hostile-Input Defense Model
+
+`hyperstackhtmx` operates on a hypermedia architecture where the server is the single source of truth. This document establishes formal security rules, Content Security Policy (CSP) guidelines, and injection mitigations.
+
+---
+
+## 1. Out-of-Band (OOB) HTML Injection Defense
+
+### Threat
+If user-generated content is rendered raw into server-streamed HTML without escaping, malicious input could inject `hx-swap-oob="true"` or `<script>` tags to overwrite sensitive UI elements.
+
+### Defense Mandate
+1. **Server-Side Template Escaping**: All server templates (Go `html/template`, `html.EscapeString`, Python `Jinja2`, Rust `Askama`, C# `Razor`) MUST HTML-escape user variables by default.
+2. **Safe Swap Targets**: `hyperstackhtmx` restricts OOB swaps to elements with explicit IDs and warns if an untrusted swap target attempts to replace `document.body` or `document.head`.
+
+---
+
+## 2. Content Security Policy (CSP) Compatibility & Zero-Eval Guarantees
+
+`hyperstackhtmx` operates under strict CSP environments **without requiring `'unsafe-eval'` or `'unsafe-inline'` scripts**.
+
+In `hyperstackhtmx`'s runtime:
+1. `new Function()` and `eval()` are **never used** anywhere across `htmx-bolt.js`, `htmx-calc.js`, `htmx-vibe.js`, `hy-hook.js`, `hx-users.js`, or any other compiled engine in `public/`.
+2. All `hx-text`, `hx-show`, `hx-class`, `hx-style`, `hx-model`, `hx-action`, and `hx-calc` formulas/expressions are parsed deterministically by internal recursive-descent AST evaluators (`evaluateExpression` / `executeAction` in `src/htmx-bolt.ts` and `evaluateFormulaAst` in `src/htmx-calc.ts`).
+3. `src/vss-compiler.ts` compiles `.vss` stylesheets cleanly at build time into static CSS tokens & keyframes (`public/styles/vss-generated.css` -> `public/styles/output.css`), requiring zero runtime CSS-in-JS `eval()`.
+
+```http
+Content-Security-Policy: default-src 'self'; script-src 'self' 'nonce-rAnd0m123'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; object-src 'none'; frame-ancestors 'none';
+```
+
+### Declarative `.mx` / JSON State Parsing
+`HxBolt` supports declarative state via `<script type="text/mx" hx-state>` and `<script type="application/json" hx-state nonce="...">` children, avoiding unsafe script evaluation:
+
+```html
+<div hx-state>
+  <script type="text/mx" hx-state>
+    user: Alice
+    balance: 1500.0
+  </script>
+  <span hx-text="user"></span>
+</div>
+```
+
+---
+
+## 3. CSRF (Cross-Site Request Forgery) Token Docking
+- HTML header `<meta name="csrf-token" content="...">` is automatically attached via `X-CSRF-Token` / `HX-Headers` on mutating requests (`hx-post`, `hx-put`, `hx-patch`, `hx-delete`).
+
+## 4. DOM Clobbering, TypedArray Bounds & Universal Diagnostics
+- Standard `hx-*` / `hy-*` attributes evaluate against explicit scoped proxies (`$store`, `$refs`, `$el`, `$event`, `$form`, `$sheet`, `$theme`), blocking `window`, `globalThis`, `constructor`, `__proto__`.
+- `HxFlash` `ColumnStore` & `SparseMatrix` use explicit typed buffers (`Float64Array` / `Int32Array`) with bounds guards and microtask batching (`queueMicrotask`).
+- Numbered diagnostics (`[@diag HYPERSTACK-*]`) catch malformed state or unauthorized DOM mutations.

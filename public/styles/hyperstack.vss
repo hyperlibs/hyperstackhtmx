@@ -1,0 +1,84 @@
+@vss hyperstack-vibe 1.0
+@meta
+engine: hyperstackhtmx-vibe
+target: css+tailwind-v4
+zeroEval: true
+a11yMotion: respects-prefers-reduced-motion
+canonicalRoute: /styles/hyperstack.vss
+
+## Adaptive Light & Dark Surface Tokens | @model VssTokenTable
+| token | light | dark | role |
+| --- | --- | --- | --- |
+| --vss-tx | #101828 | #f5f7ff | Primary ink |
+| --vss-mu | rgba(16,24,40,.64) | rgba(235,240,255,.68) | Secondary ink |
+| --vss-gl | rgba(255,255,255,.52) | rgba(255,255,255,.08) | Frosted glass layer |
+| --vss-gl2 | rgba(255,255,255,.76) | rgba(255,255,255,.15) | Elevated frosted layer |
+| --vss-bd | rgba(255,255,255,.85) | rgba(255,255,255,.18) | Translucent glass rim |
+| --vss-hi | rgba(255,255,255,.95) | rgba(255,255,255,.32) | Top specular highlight |
+| --vss-sh | 0 12px 32px rgba(60,70,130,.18) | 0 14px 36px rgba(2,4,18,.52) | Ambient elevation shadow |
+| --vss-bg1 | #dfe9ff | #080c1f | Ambient mesh start |
+| --vss-bg2 | #f1e6ff | #1b1042 | Ambient mesh end |
+| --vss-o1 | #7aa2ff | #3b5bff | Ambient orb 1 |
+| --vss-o2 | #ff9ccf | #c026d3 | Ambient orb 2 |
+| --vss-o3 | #6ee7d0 | #0ea5a5 | Ambient orb 3 |
+| --vss-neo-bg | #e6ecf5 | #151b2b | Neomorphism surface base |
+| --vss-neo-hi | rgba(255,255,255,.86) | rgba(255,255,255,.07) | Neomorphism light bevel |
+| --vss-neo-lo | rgba(163,177,198,.58) | rgba(2,6,18,.72) | Neomorphism deep shadow |
+| --vss-clay-bg | #f5f7ff | #1f2442 | Claymorphism base surface |
+| --vss-clay-hi | rgba(255,255,255,.78) | rgba(255,255,255,.22) | Clay inner rim |
+| --vss-c | #6366f1 | #818cf8 | Default semantic accent |
+
+## Morphism Surface Families | @model VssSurfaceTable
+| name | blur | background | border | shadow | radius | hover | active |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| glass | blur(22px) saturate(170%) | var(--vss-gl) | 1px solid var(--vss-bd) | var(--vss-sh), inset 0 1px 0 var(--vss-hi) | 20px | background: var(--vss-gl2) | |
+| glass-heavy | blur(30px) saturate(185%) | var(--vss-gl2) | 1px solid var(--vss-bd) | var(--vss-sh), inset 0 1px 0 var(--vss-hi) | 24px | | |
+| neo | none | var(--vss-neo-bg) | 1px solid var(--vss-neo-hi) | -7px -7px 16px var(--vss-neo-hi), 7px 7px 16px var(--vss-neo-lo) | 22px | | box-shadow: inset 4px 4px 10px var(--vss-neo-lo), inset -4px -4px 10px var(--vss-neo-hi) |
+| neo-inset | none | var(--vss-neo-bg) | 1px solid var(--vss-neo-hi) | inset 4px 4px 10px var(--vss-neo-lo), inset -4px -4px 10px var(--vss-neo-hi) | 16px | | |
+| clay | none | linear-gradient(155deg, color-mix(in srgb, var(--c, var(--vss-c)) 24%, var(--vss-clay-bg)), color-mix(in srgb, var(--c, var(--vss-c)) 10%, var(--vss-clay-bg))) | 1px solid var(--vss-clay-hi) | 0 16px 32px -10px color-mix(in srgb, var(--c, var(--vss-c)) 42%, transparent), inset 0 4px 8px var(--vss-clay-hi), inset 0 -6px 12px rgba(0,0,0,.14) | 26px | transform: translateY(-2px) | transform: scale(.97) |
+| obsidian | blur(16px) saturate(150%) | rgba(9, 13, 28, .82) | 1px solid rgba(255,255,255,.12) | 0 20px 44px -12px rgba(2,4,18,.68), inset 0 1px 0 rgba(255,255,255,.16) | 18px | border-color: rgba(129,140,248,.42) | |
+| tile | blur(14px) saturate(160%) | linear-gradient(150deg, color-mix(in srgb, var(--c, var(--vss-c)) 90%, #fff), color-mix(in srgb, var(--c, var(--vss-c)) 52%, transparent)) | 1px solid rgba(255,255,255,.4) | 0 14px 28px -10px var(--c, var(--vss-c)), inset 0 1px 0 rgba(255,255,255,.62), inset 0 -26px 38px -26px rgba(0,0,0,.5) | 26px | | transform: scale(.95) |
+
+## Interactive Style Policies | @fx Rules
+@fx surface.aurora-mesh {
+  orbs: 3
+  blurPx: 36
+  opacity: 0.8
+  driftSec: 22
+  reducedMotion: pause
+}
+
+@fx interaction.spotlight {
+  trigger: pointermove
+  radiusPx: 130
+  restOpacity: 0.48
+  hoverOpacity: 0.95
+  var.mx: --vss-mx
+  var.my: --vss-my
+}
+
+@fx interaction.tilt {
+  trigger: pointermove
+  perspectivePx: 900
+  maxTiltDeg: 7
+  var.rx: --vss-rx
+  var.ry: --vss-ry
+}
+
+@fx interaction.ripple {
+  trigger: pointerdown
+  waveClass: vss-rip
+  durationMs: 600
+  scaleTo: 14
+  hapticMs: 12
+}
+
+@fx modal.spring-sheet {
+  durationMs: 320
+  easing: cubic-bezier(.2,.9,.3,1.15)
+}
+
+@fx alert.pulse-ring {
+  durationSec: 2.4
+  rings: 3
+}

@@ -1,0 +1,29 @@
+@meta
+title: Security Policy & Enterprise Threat Model
+scope: security-policy
+canonicalTwin: SECURITY.md
+zeroEval: true
+
+# Security Policy & Enterprise Threat Model
+
+`hyperstackhtmx` enforces **Strict Zero-Eval CSP Level 3** (`script-src 'self'`), recursive-descent AST sandboxing (`eval()` / `new Function()` forbidden), TypedArray bounds checks, and server-authoritative defense-in-depth.
+
+## RBAC Directives Matrix | @model RbacDirective
+
+| Directive | Syntax Example | Behavior |
+| :--- | :--- | :--- |
+| `hx-role` | `hx-role="admin, compliance"` | Hides element (`display: none !important`, `hidden`, `aria-hidden="true"`) if user lacks role. |
+| `hx-role.disable` | `hx-role.disable="manager"` | Sets `disabled="true"`, `aria-disabled="true"`, and `pointer-events-none opacity-50`. |
+| `hx-role.redact` | `hx-role.redact="executive"` | Masks innerHTML with `[REDACTED — RESTRICTED ACCESS]` and sets `aria-hidden="true"`. |
+| `hx-can` | `hx-can="trade:execute & !account:freeze"` | Enforces granular verb/resource permissions with `&`, `\|`, and `!`. |
+| `hx-can.disable` | `hx-can.disable="wire:transfer"` | Disables interactive transfer controls when permission is lacking. |
+| `hx-can.redact` | `hx-can.redact="ssn:view"` | Redacts sensitive PII fields. |
+
+## Supported Versions & Contact | @model SecuritySupport
+
+| Version | Status | Security Support |
+| :--- | :--- | :--- |
+| `1.x` (Latest) | Current | Full Support (`security@hypermedia.tools`, PGP `4A8E 91B2 C3F0 7D45`) |
+| `< 1.0` | Deprecated | End of Life |
+
+Full defense model and CSP header templates: [docs/SECURITY.mx](docs/SECURITY.mx).

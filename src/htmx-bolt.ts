@@ -191,6 +191,7 @@ const KNOWN_ATTRIBUTES = new Set([
   // Vibe Physics, FLIP & MicroFX
   'hx-vibe', 'hx-vibe-flip', 'hx-vibe-stagger', 'hx-vibe-view', 'hx-vibe-initial', 'hx-vibe-once',
   'hx-vibe-card', 'hx-vibe-tilt', 'hx-vlt-glare', 'hx-vibe-magnetic', 'hx-vibe-split', 'hx-vibe-physics',
+  'hx-vibe-spotlight', 'hx-vibe-ripple', 'hx-vss',
   'hx-vpx-blast', 'hx-vpx-radius', 'hx-vpx-force', 'hx-vpx-target', 'hx-tick',
   'hx-motion-flip', 'hx-motion-stagger', 'hx-motion-view', 'hx-motion-initial', 'hx-motion-once',
   'hx-number-ticker', 'hx-marquee', 'hx-dock', 'hx-beam',
@@ -704,6 +705,40 @@ export const HyperFX = {
     if (typeof document !== 'undefined') {
       const target = document.querySelector(selector) as HTMLElement;
       if (target) target.focus();
+    }
+  },
+  sheet(selector: string, open = true): void {
+    if (typeof document === 'undefined') return;
+    const vibe = typeof window !== 'undefined' ? (window as any).HxVibe : null;
+    if (vibe && vibe.openSheet && vibe.closeSheet) {
+      if (open) vibe.openSheet(selector);
+      else vibe.closeSheet(selector);
+      return;
+    }
+    const el = document.querySelector(selector) as any;
+    if (!el) return;
+    if (open) {
+      if (typeof el.showModal === 'function') { try { if (!el.open) el.showModal(); } catch { el.setAttribute('open', ''); } }
+      else el.setAttribute('open', '');
+    } else {
+      if (typeof el.close === 'function') { try { el.close(); } catch { el.removeAttribute('open'); } }
+      else el.removeAttribute('open');
+    }
+  },
+  theme(mode: 'light' | 'dark' | 'auto'): void {
+    if (typeof document === 'undefined') return;
+    const vibe = typeof window !== 'undefined' ? (window as any).HxVibe : null;
+    if (vibe && vibe.setTheme) {
+      vibe.setTheme(mode);
+      return;
+    }
+    const root = document.documentElement;
+    if (mode === 'auto') {
+      root.removeAttribute('data-theme');
+      root.removeAttribute('data-vss-theme');
+    } else {
+      root.setAttribute('data-theme', mode);
+      root.setAttribute('data-vss-theme', mode);
     }
   },
   registry: {} as Record<string, Function>,
@@ -1658,6 +1693,8 @@ export function evaluateExpression(expr: string, context: any, extraScope: Recor
     $sound: HyperFX.sound,
     $blast: (opts?: any) => HyperFX.blast(extraScope.$el, opts),
     $focus: HyperFX.focus,
+    $sheet: HyperFX.sheet,
+    $theme: HyperFX.theme,
     $undo: HyperFX.undo,
     $redo: HyperFX.redo,
     $exportCSV: HyperFX.exportCSV,
@@ -1698,6 +1735,8 @@ export function executeAction(expr: string, context: any, extraScope: Record<str
     $sound: HyperFX.sound,
     $blast: (opts?: any) => HyperFX.blast(extraScope.$el, opts),
     $focus: HyperFX.focus,
+    $sheet: HyperFX.sheet,
+    $theme: HyperFX.theme,
     $undo: HyperFX.undo,
     $redo: HyperFX.redo,
     $exportCSV: HyperFX.exportCSV,

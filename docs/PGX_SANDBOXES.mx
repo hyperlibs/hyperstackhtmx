@@ -1,0 +1,109 @@
+@meta
+title: hyperstackhtmx x PGX High-Density Ephemeral Sandboxes
+scope: pgx-sandboxes
+updated: 2026-12-14
+
+# hyperstackhtmx x PGX: High-Density Ephemeral Sandboxes
+
+> Running thousands of isolated, disposable PostgreSQL databases alongside native Hypermedia backends for AI coding agents, preview environments, and multi-tenant workstations.
+
+---
+
+## 1. Executive Overview | @model PgxComparison
+
+```text
++----------------------------------------------------------------------+
+|                      AI Coding Agent Swarm                           |
+|   "Create an invoice dashboard with a new schema and live feed"      |
++-----------------+----------------------------------+-----------------+
+                  |                                  |
+                  v                                  v
+     +--------------------------+       +--------------------------+
+     |       PGX (Rust)         |       | hyperstackhtmx (Go/Bun)  |
+     | - Ephemeral DB (6.2 ms)  | <---> | - Zero-Build SSR         |
+     | - CoW Branch (+13.6 MB)  |       | - Live Hyperhooks        |
+     | - ~70 KB Idle RAM        |       | - <1ms UI Render         |
+     +--------------------------+       +--------------------------+
+```
+
+| Metric | Standard PostgreSQL 18 | PGX (Rust Runtime) | Advantage |
+| :--- | :--- | :--- | :--- |
+| **Idle Memory per Database** | ~16.6 MB (server process) | **~70 KB** (~128 KB active) | **230x memory density** |
+| **Database Creation Latency** | 2,000-5,000 ms (`initdb` / container) | **6.2 ms warm** / 74 ms cold | **300x faster** |
+| **Branch Storage Cost** | Full storage copy | **~13.6 MB delta** (CoW block clone) | **99% storage savings** |
+| **1,000 Idle Databases** | ~16.6 GB RAM | **128-155 MB RAM** | Single low-end VPS |
+| **SQL Compatibility** | Reference standard | **219 / 231 byte-exact** (0 result diffs) | ORM / client parity |
+
+---
+
+## 2. Mint-on-Connect Architecture
+
+Connecting to `postgres://postgres:5432/tdb_<template>__<token>?sslmode=disable` automatically mints an isolated copy-on-write database in **6.2 ms** from the warm template pool and reclaims it automatically after session disconnect.
+
+---
+
+## 3. Go & Bun Integration Recipes
+
+### Go (`go/components/pgx.go`)
+```go
+package main
+
+import (
+    "database/sql"
+    "net/http"
+
+    _ "github.com/lib/pq"
+    "github.com/hyperlibs/hyperstackhtmx/go/components"
+)
+
+func main() {
+    pgxConfig := components.DefaultPGXConfig()
+
+    http.HandleFunc("/sandbox", func(w http.ResponseWriter, r *http.Request) {
+        agentToken := r.Header.Get("X-Agent-ID")
+        if agentToken == "" {
+            agentToken = "anon_session"
+        }
+
+        dbURL := pgxConfig.MintURL(agentToken)
+        db, err := sql.Open("postgres", dbURL)
+        if err != nil {
+            http.Error(w, err.Error(), 500)
+            return
+        }
+        defer db.Close()
+
+        hud := components.PGXHUD(components.PGXHUDProps{
+            ID:              "agent-hud",
+            DefaultTemplate: "app",
+            PollInterval:    "2s",
+        })
+
+        w.Header().Set("Content-Type", "text/html")
+        w.Write([]byte(hud.Render()))
+    })
+
+    http.ListenAndServe(":8080", nil)
+}
+```
+
+### Bun (`Bun.sql`)
+```typescript
+import { SQL } from "bun";
+
+const PGX_HOST = process.env.PGX_HOST || "127.0.0.1";
+const PGX_PORT = process.env.PGX_PORT || "5432";
+const TEMPLATE = process.env.PGX_TEMPLATE || "app";
+
+export function getAgentSQL(agentToken: string) {
+  const sanitized = agentToken.replace(/[^a-zA-Z0-9_-]/g, "_");
+  return new SQL({
+    url: `postgres://postgres@${PGX_HOST}:${PGX_PORT}/tdb_${TEMPLATE}__${sanitized}?sslmode=disable`
+  });
+}
+```
+
+### Agent Workflow & Runtime Telemetry
+1. Mint branch: `export DATABASE_URL="$(pgx branch app agent-$AGENT_ID | tail -1)"`
+2. Run SQL migrations directly against the branch and serve partials with `go run server.go`.
+3. Poll `pgrust_runtime_status()` in JSON or `<app-pgx-hud>`; `SQLSTATE 53200` (`out of memory`) dispatches `@diag` recovery prompts to the agent cleanly.

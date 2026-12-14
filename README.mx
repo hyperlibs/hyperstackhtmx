@@ -1,0 +1,50 @@
+@meta
+name: hyperstackhtmx
+version: 1.2.1
+license: MIT
+homepage: https://www.hyperstackhtmx.org/
+repo: https://github.com/hyperlibs/hyperstackhtmx
+uikit: https://www.hyperstackhtmx.org/vibe/uikit/
+tailwindBridge: styles/tailwind.vss
+canonicalTwin: README.md
+
+# `hyperstackhtmx` — Hyperreactive Hypermedia & Morphism UI Platform
+
+A zero-Virtual-DOM, zero-Node/NPM application platform built natively on **HTMX 4** + **Go Fullstack SDK** + **`.mx` schemas/docs** + **`.fx` policies** + **`.vss` Visual Style Scripts** (`styles/hyperstack.vss` + `styles/tailwind.vss`).
+
+## Core Micro-Engine Bundles (`81.21 KiB` Gzipped Total) | @model EngineSpecTable
+
+| Engine | Source | Distribution | Size (Gzipped) | Mathematical / Architectural Basis |
+| --- | --- | --- | --- | --- |
+| **Bolt** | `htmx-bolt.ts` | `htmx-bolt.js` | 21.38 KB | O(1) sparse matrix, zero-eval AST, `$sheet`/`$theme`, Proxy signals |
+| **Flash** | `htmx-flash.ts` | `htmx-flash.js` | 4.22 KB | TypedArray `ColumnStore`, fuzzy Levenshtein search, `.mx` row ingestion |
+| **Virtual** | `htmx-virtual.ts` | `htmx-virtual.js` | 2.61 KB | 1D/2D viewport windowing & sticky pinned columns |
+| **Calc** | `htmx-calc.ts` | `htmx-calc.js` | 3.12 KB | Kahn topological sort DAG, coordinate formulas, `#CYCLE!` trap |
+| **Form** | `htmx-form.ts` | `htmx-form.js` | 3.88 KB | Declarative FSM validation & cell undo/redo transactions |
+| **Vibe** | `htmx-vibe.ts` | `htmx-vibe.js` | 6.98 KB | Damped spring physics, FLIP, GPU `.vss` spotlight/tilt/ripple shaders (`hx-vss`) |
+| **Grid** | `htmx-grid.ts` | `htmx-grid.js` | 9.88 KB | Flyweight grid & MetaGrid with `.fx` policy + `.mx` table ingestion |
+| **Sim** | `htmx-sim.ts` | `htmx-sim.js` | 4.74 KB | Boids, N-body orbital gravity, elastic collisions, Conway Life |
+| **A11y** | `htmx-a11y.ts` | `htmx-a11y.js` | 2.35 KB | WAI-ARIA focus trap, roving tabindex, 2D matrix selection |
+| **Offline** | `htmx-offline.ts` | `htmx-offline.js` | 4.49 KB | IndexedDB SWR cache (`htmlCache`), FIFO replay, `navigator.locks`, 409 hook |
+| **DevTools** | `htmx-devtools.ts` | `htmx-devtools.js` | 6.07 KB | Live signal inspector, swap telemetry, `@diag` SARIF 2.1.0 HUD |
+| **Canvas** | `htmx-canvas.ts` | `htmx-canvas.js` | 3.97 KB | Spatial node graphs, `@pin(x, y, z)`, flow slots, selectable leases |
+| **Appz** | `appz.ts` | `appz.js` | 7.53 KB | 4-layer OS shell (`<app-shellui>`), 0-9 Z-layers, 8 device viewports |
+
+**Complete 13-Engine Suite**: **240,812 B raw / 83,159 B gzipped** (plus `hy-hook.js` & `hx-users.js` + `hx-users.fx` extensions).
+
+## .vss Morphism UIKit & Format Map | @model RepoDocIndex
+
+| Resource | Path / Route | Purpose |
+| --- | --- | --- |
+| Vibe UIKit Studio | `/vibe/uikit/` | All-device Morphism UI studio (`vss-glass`, `vss-neo`, `vss-clay`, `vss-obsidian`, `vss-tile`) |
+| Vibe Style Script | `styles/hyperstack.vss` | Adaptive light/dark `.vss` tokens, surfaces, and `@fx` GPU pointer rules |
+| Tailwind v4 Bridge | `styles/tailwind.vss` | Composable `@theme` & `@layer components` morphism starter for Tailwind devs |
+| Formats Guide | `/docs/hyperformats/` | `.fx` vs `.js`/`.ts`, `.mx` vs `.json`/`.toml`/`.md`, and `.vss` vs `.css` comparison |
+| Benchmarks Spec | `docs/BENCHMARKS.mx` | CI-enforced byte counts (`tests/benchmarks.test.ts`), throughput & Go binary timings |
+| Backend Spec | `docs/BACKEND_SPEC.mx` | Wire formats + zero-dep Go, Rust, Python, .NET streaming recipes |
+| Security Model | `docs/SECURITY.mx` | Strict Zero-Eval CSP Level 3, CSRF, OOB safety & RBAC guards |
+| Diagnostics Protocol | `docs/DIAGNOSTICS.mx` | `@diag` SARIF 2.1.0 & JSONL self-healing specification |
+| Maintainer Ledger | `docs/IMPLEMENTATION_STATUS.mx` | Internal shipped vs partial subsystem checklist |
+| PGX Sandboxes | `docs/PGX_SANDBOXES.mx` | Ephemeral Mint-on-Connect PostgreSQL branching architecture |
+| Agent Directives | `AGENTS.mx` (`AGENTS.md`) | Non-negotiable architectural boundaries and verification protocol |
+| Changelog | `CHANGELOG.mx` | SemVer history across `1.2.x` releases |

@@ -162,7 +162,8 @@ func buildSidebar(active string) string {
 	sb.WriteString(`<div class="mb-4 space-y-1">`)
 	sb.WriteString(fmt.Sprintf(`<a href="/docs/components" class="block rounded-md px-3 py-1.5 text-sm %s transition-colors">Overview &amp; Benchmark (vs Shadcn)</a>`, ovActive))
 	sb.WriteString(fmt.Sprintf(`<a href="/docs/vs-tanstack" class="block rounded-md px-3 py-1.5 text-sm %s transition-colors">Capabilities: vs TanStack</a>`, tsActive))
-	sb.WriteString(fmt.Sprintf(`<a href="/docs/hyperformats" class="block rounded-md px-3 py-1.5 text-sm %s transition-colors">Hyperformats: .fx &amp; .mx Guide</a>`, hfActive))
+	sb.WriteString(fmt.Sprintf(`<a href="/docs/hyperformats" class="block rounded-md px-3 py-1.5 text-sm %s transition-colors">Hyperformats: .fx, .mx &amp; .vss</a>`, hfActive))
+	sb.WriteString(`<a href="/vibe/uikit" class="block rounded-md px-3 py-1.5 text-sm text-indigo-600 font-semibold hover:bg-accent/50 transition-colors">✨ Vibe UIKit Studio</a>`)
 	sb.WriteString(`</div>`)
 	sb.WriteString(`<div class="mb-6"><h4 class="mb-2 px-3 text-sm font-semibold tracking-tight">Getting Started</h4><div class="space-y-1">`)
 	for _, c := range gettingStarted {
@@ -426,6 +427,11 @@ func main() {
 			return
 		}
 
+		if p == "/vibe/uikit" || p == "/uikit" {
+			serveAsset(w, "views/vibe-uikit.html", "text/html; charset=utf-8")
+			return
+		}
+
 		if p == "/styles.css" {
 			serveAsset(w, "public/styles/output.css", "text/css; charset=utf-8")
 			return
@@ -671,6 +677,8 @@ func main() {
 				w.Header().Set("Content-Type", ct)
 			} else if strings.HasSuffix(p, ".mx") {
 				w.Header().Set("Content-Type", "text/mx; charset=utf-8")
+			} else if strings.HasSuffix(p, ".vss") || strings.HasSuffix(p, ".fx") {
+				w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 			}
 			_, _ = w.Write(data)
 			return

@@ -1,0 +1,17 @@
+@meta
+name: golden-test-runner
+canonicalTwin: .agents/skills/golden-test-runner/SKILL.md
+
+# Golden Test Runner & Verification Pipeline
+
+## Verification Stages | @model GoldenGate
+
+| step | command | verifies | failure_action |
+| --- | --- | --- | --- |
+| 1 | `bun run typecheck` | Strict `tsc --noEmit` across `src/`, `scripts/`, `tests/` | Fix types before proceeding |
+| 2 | `bun run build` | Overview, 15 engines, `dist/index.mjs`, `.vss` + Tailwind CSS, static `dist/` | Sync `docs/BENCHMARKS.mx`, `CHECKSUMS.sha256`, `README.md`/`README.mx`, `llms.txt` |
+| 3 | `bun run check:contracts` | `.mx` pipe tables (`schema/`, `docs/`) & HTML attributes across `views/` | Register new `hx-*` attrs in `schema/hyperstack.mx` + `KNOWN_ATTRIBUTES` |
+| 4 | `bun run scripts/verify-checksums.ts` | Exact SHA-256 of all 13 core shipped JS bundles | Regenerate hashes when intentional engine edits ship |
+| 5 | `bun test tests/` | All unit, snapshot, `.vss`, and benchmark drift tests | Fix regressions before push |
+| 6 | `bun test --timeout 40000 ./e2e/htmx4-runtime.e2e.ts` | Live headless Chromium CDP runtime checks | Inspect selector/runtime behavior |
+| 7 | `go vet ./... && go test -count=1 ./... && go build ./...` | Go components + fullstack SDK + root `server.go` embed build | Clean temporary `.exe` before commit |

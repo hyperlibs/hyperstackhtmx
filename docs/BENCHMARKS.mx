@@ -1,0 +1,73 @@
+@meta
+title: Hyperstack Official Performance & Benchmark Suite
+scope: benchmarks
+enforcedBy: tests/benchmarks.test.ts
+updated: 2026-12-14
+
+# Hyperstack Official Performance & Benchmark Suite
+
+> Reproducible benchmark suite covering all **13 Hyperstack micro-engines** and the core reactive algorithms.
+> Run it locally with `bun run benchmark`.
+
+---
+
+## 1. Micro-Engine Payload Footprint | @model EngineFootprint
+
+Measured from the shipped artifacts in `public/` (Bun 1.3.4, Windows x64).
+Raw and gzip figures below are exact byte counts, and `tests/benchmarks.test.ts` fails if this table drifts from the actual bundle sizes.
+
+| Micro-Engine | Responsibility | Raw | Gzipped |
+| :--- | :--- | ---: | ---: |
+| **htmx-bolt.js** | Fine-grained signals, zero-eval parser, auto-fallback | 65,474 B | 21,898 B |
+| **htmx-flash.js** | In-memory fuzzy search & TypedArray columnar queries | 10,563 B | 4,325 B |
+| **htmx-form.js** | Declarative validation, optimistic UI & undo/redo | 10,769 B | 3,969 B |
+| **htmx-vibe.js** | FLIP layout animation, damped-harmonic physics & `.vss` GPU shaders | 20,226 B | 7,147 B |
+| **htmx-a11y.js** | Focus trap, roving tabindex & 2D matrix navigation | 6,245 B | 2,408 B |
+| **htmx-virtual.js** | 1D/2D bi-directional viewport virtualization | 8,604 B | 2,673 B |
+| **htmx-grid.js** | Data grid: column resize, reorder, `.fx`/`.mx` & CSV export | 32,058 B | 10,114 B |
+| **htmx-calc.js** | Reactive formula engine & Kahn DAG topological sort | 8,211 B | 3,195 B |
+| **htmx-offline.js** | IndexedDB offline cache & 409 conflict resolution | 13,854 B | 4,594 B |
+| **htmx-devtools.js** | Signal graph inspector & `@diag` telemetry | 19,067 B | 6,217 B |
+| **htmx-canvas.js** | Spatial node diagram engine | 10,271 B | 4,061 B |
+| **htmx-sim.js** | Kinetic particle physics, swarm boids & 2D simulation | 13,537 B | 4,849 B |
+| **appz.js** | App shell, `app-seg`/`app-layer` stacking, hardware bridge | 21,933 B | 7,709 B |
+| **TOTAL (13 engines)** | **Complete full-stack frontend capability** | **240,812 B** | **83,159 B** |
+
+The gzip total is the sum of the per-file gzip figures, which is the honest number because engines are served as separate requests. The CI bundle budget in `.github/workflows/ci.yml` enforces a **350,000 B** ceiling on the uncompressed `public/htmx-*.js` + `public/appz.js` total; the current total is **240,812 B** (~68.8% of budget).
+
+*For comparison, `react-dom` alone is ~130 KB raw / ~42 KB gzip — before any state management library (Zustand/Redux), router, component primitives, physics, or virtualized grid is added.*
+
+---
+
+## 2. Core Algorithmic Benchmarks | @model AlgoBenchmark
+
+Representative single run of `bun run benchmark` on the machine noted above. **Timings are machine- and load-dependent and swing noticeably between runs** — three consecutive runs of the parser benchmark here measured 1,575 / 2,345 / 3,603 expressions per second. Treat these as order-of-magnitude figures, not guarantees. The bundle sizes in section 1, by contrast, are exact and enforced by CI.
+
+| Subsystem | Benchmark | Measured Result | Notes |
+| --- | --- | --- | --- |
+| **2D Sparse Matrix** | 10,000 coordinate-keyed cell writes (O(1)) on live 100x100 tick grid | **23.41 ms** (~0.0023 ms/write; **~427,000 writes/s**) | Observed range 427k-724k writes/s across runs |
+| **TypedArray ColumnStore** | 1,000 range-filter queries across 10,000 rows | **0.1461 ms** avg (**~6,800 queries/s**) | 3,220 matches per query |
+| **Kahn DAG Formula Sort** | 500-level chained formula graph (`A1=100`, `An=An-1*1.05`) | **0.15 ms** cascade | Circular dependencies emit `#CYCLE!` |
+| **Zero-Eval AST Parser** | 10,000 `.reduce()` arrow closures + arithmetic under strict CSP | **2,345 expressions/s** | Observed range 1,575-3,603/s; zero `eval()`/`new Function()` |
+| **Sparse Signal Heap** | 20,000 coordinate-keyed signal cells over 50,000 x 50 matrix | **~5,317 KB** (~266 B/cell) | Sparse coordinate index stays allocation-free |
+
+---
+
+## How to Reproduce
+
+```bash
+bun run build       # rebuild engines, ESM bundle, .vss/CSS and static pages
+bun run benchmark   # run the full suite above
+bun test tests/     # includes the doc-vs-artifact size drift check
+```
+
+## 3. Hyperstack + Go Full-Stack Measurement (`bun run benchmark:compare`) | @model FullStackBaseline
+
+Reproducible local measurements on built `public/` artifacts + compiled standalone Go binary (`go build -o hyperstack-server.exe server.go` with `//go:embed public views schema` executed in `os.tmpdir()` with zero disk assets):
+
+| Stack / Metric | Hyperstack + Go (`v1.2.0`) | Published TanStack Start Baseline |
+| --- | --- | --- |
+| Minimal Reactive Starter Payload (gzip) | **35,445 B (34.61 KiB)** (`htmx.min.js` + `htmx-bolt.js`) | ~100-116 KiB gzipped minimal starter |
+| ERP Offline + Grid + Form Core Payload (gzip) | **54,122 B (52.85 KiB)** (`htmx.min.js` + Bolt/Form/Offline/Grid) | ~100-116 KiB + external grid/query/form libs |
+| All 13 Core Engines Combined (gzip) | **83,159 B (81.21 KiB)** (240,812 B raw) | Requires separate router/VDOM/UI packages |
+| Go `//go:embed` Binary Serving (temp dir) | **p50 = 1.88 ms / p95 = 6.75 ms** (200 sequential reqs) | Node/SSR worker required |

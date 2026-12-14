@@ -1,0 +1,36 @@
+@meta
+title: Changelog — hyperstackhtmx
+scope: changelog
+format: semver
+
+# Changelog — `hyperstackhtmx`
+
+Notable changes to `hyperstackhtmx` following [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+---
+
+## [1.2.1] - 2026-12-14 | @model ChangelogRelease
+
+| category | summary | key_files |
+| --- | --- | --- |
+| **Added (.vss & Vibe UIKit)** | `.vss` Visual Style Script compiler (`parseVss`, `compileVssToCss`), `styles/hyperstack.vss`, `styles/tailwind.vss`, GPU CSS-var pointer shaders (`--vss-mx/--vss-my/--vss-rx/--vss-ry`, `hx-vss`, `$sheet`, `$theme`), interactive `/vibe/uikit/` all-device studio, and `go/components/vibe_uikit.go` parity. | `src/vss-compiler.ts`, `styles/*.vss`, `src/htmx-vibe.ts`, `views/vibe-uikit.html`, `go/components/vibe_uikit.go` |
+| **Changed (.mx Docs & Brand)** | Converted `docs/*.md`, `releases/README.md`, and `CHANGELOG.md` into structured `.mx` documents; added `.mx` root/skill specs and normalized `hyperstackhtmx` branding across package/Go/docs. | `docs/*.mx`, `README.mx`, `AGENTS.mx`, `CHANGELOG.mx`, `package.json`, `go/go.mod` |
+
+## [1.2.0] - 2026-12-02
+
+### Added
+- **Flow-Slot Dropzones & Selection Primitives (`src/htmx-canvas.ts`)**: Extended `HxCanvas` with `[hx-drag="flow"]`, `[hx-slot]`, `[hx-accepts]`, `[hx-max-items]`, `[hx-selectable]`, `moveNodeToSlot`, and `selectCanvasNode`.
+- **`.mx` Escaped-Pipe Table & Data/Policy Codecs (`src/mx-table.ts`, `src/htmx-grid.ts`, `src/htmx-flash.ts`)**: Added single-line `.mx` table parser/serializer, `@pin(x, y, layerz)`, `parseMxDataRows`, and `parseFxPolicy` with remote `hx-fx` & `hx-grid-src` `.mx` ingestion.
+- **Go Full-Stack Modules (`go/hyperstack/`) & `hx-users.fx`**: Added signed HMAC cookies, `MemorySessionStore`, CSRF/RBAC middleware, `UsersHub`, `ClassifyClient`, and declarative `hx-users.fx`.
+
+## [1.1.0] - 2026-11-26
+
+### Added
+- **MetaComponents Tier (`MetaText`, `MetaGrid`)**: `<meta-grid>` + `views/components/metagrid.html` + `go/components/metagrid.go` + `go/components/metatext.go`.
+- **`$diag` Live Diagnostics & Sentinel Endpoints**: Category filters, SARIF 2.1.0 export, `/api/diag/log`, `/api/diag/logs`, `/api/diag/clear`, `/api/diag/simulate`.
+- **Million-Row Virtualization & `hx-grid` Flyweight Cells**: Recycled cell pool supporting `text`, `metatext`, `chipsui`, `dropdown`, `checkbox`, and `date`.
+
+## [0.1.0] - 2026-09-12
+
+### Added
+- Initial core micro-engines (`HxBolt`, `HxFlash`, `HxVirtual`, `HxCalc`, `HxForm`, `HxVibe`, `HxA11y`, `HxOffline`, `HxDevTools`, `HxSim`), HyperStream micro-deltas, and canonical `schema/hyperstack.json`.

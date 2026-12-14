@@ -369,6 +369,11 @@ export interface IFlipManager {
 export interface HxVibeAPI {
   flip: IFlipManager;
   init(root: HTMLElement | Document): void;
+  setTheme?(theme: 'light' | 'dark' | 'auto', root?: HTMLElement | null): void;
+  openSheet?(target: string | HTMLElement | null): void;
+  closeSheet?(target: string | HTMLElement | null): void;
+  initVssShader?(el: HTMLElement, opts?: { spotlight?: boolean; tilt?: boolean; ripple?: boolean; maxTiltDeg?: number }): void;
+  initVssAttribute?(el: HTMLElement): void;
 }
 
 // -----------------------------------------------------------------------------

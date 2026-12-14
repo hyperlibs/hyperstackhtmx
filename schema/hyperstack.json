@@ -728,6 +728,24 @@
           "type": "boolean",
           "example": "hx-vibe-tilt"
         },
+        "hx-vibe-spotlight": {
+          "engine": "vibe",
+          "description": "Binds --vss-mx/--vss-my GPU radial cursor spotlight shader",
+          "type": "boolean",
+          "example": "hx-vibe-spotlight"
+        },
+        "hx-vibe-ripple": {
+          "engine": "vibe",
+          "description": "Spawns .vss-rip tactile ripple wave and optional haptic tick",
+          "type": "boolean",
+          "example": "hx-vibe-ripple"
+        },
+        "hx-vss": {
+          "engine": "vibe",
+          "description": "Declarative .vss surface and interaction preset list (glass, neo, clay, obsidian, tile, aurora, spotlight, tilt, ripple)",
+          "type": "string",
+          "example": "hx-vss=\"glass spotlight ripple\""
+        },
         "hx-vlt-glare": {
           "engine": "vibe",
           "description": "Specular sheen glare overlay on 3D tilted cards",

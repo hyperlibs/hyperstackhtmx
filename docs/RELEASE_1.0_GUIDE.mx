@@ -1,0 +1,90 @@
+@meta
+title: Hyperstack 1.0 Architecture & Multi-Language Platform Guide
+scope: platform-guide
+note: Historical 1.0 scenarios updated to HTMX 4, .mx, and .vss links; live figures in docs/BENCHMARKS.mx and docs/IMPLEMENTATION_STATUS.mx
+
+# `hyperstackhtmx` — The HTMX 4 Platform for Full-Stack Applications
+
+`hyperstackhtmx` pairs HTML-first hypermedia on HTMX 4 with **Go, Python, C#, Rust, PHP**, and any HTTP server — adding fine-grained signals, sparse 2D matrices, Kahn DAG formulas, CSP-safe evaluators, and `.vss` morphism surfaces with zero client React/NPM build steps.
+
+---
+
+## 1. Engineering Foundations | @model EngineeringFoundation
+
+| problem | mechanism | file_source | verification |
+| --- | --- | --- | --- |
+| Element-scoped undo without clobbering co-authors | Invertible per-`objid` delta timeline | `src/htmx-form.ts` | `tests/` |
+| 100k-row UI updates without tree diffing | O(1) coordinate-keyed `SparseMatrix` | `src/htmx-bolt.ts` | `docs/BENCHMARKS.mx` |
+| Deep spreadsheet cascades without cycles | Kahn topological sort DAG (`#CYCLE!`) | `src/htmx-calc.ts` | `docs/BENCHMARKS.mx` |
+| Strict CSP compliance (`unsafe-eval` banned) | Recursive-descent AST evaluators + build-time `.vss` CSS | `src/htmx-bolt.ts`, `src/vss-compiler.ts` | `0 eval()` / `new Function()` |
+| Z-index collisions & event blocking | 4 semantic planes (`surface`, `content`, `manipulator`, `hud`) over `level="0..9"` | `src/htmx-canvas.ts`, `src/appz.ts` | `go/components/stream_test.go` |
+
+---
+
+## 2. Core Primitives & Elevation Planes | @model ElevationPlaneSpec
+
+| Elevation Plane | Semantic Role | Base Z-Index | Pointer Events Behavior |
+| :--- | :--- | :---: | :--- |
+| **Surface** | `role="surface"` | `0..90` | Background canvas, aurora orbs, grid lines |
+| **Content** | `role="content"` | `100..190` | Interactive cards, paragraphs, table rows |
+| **Manipulator** | `role="manipulator"` | `200..290` | Bounding boxes & bezier curves (`pointer-events: none`; `.handle` gets `auto`) |
+| **HUD** | `role="hud"` | `300..390` | Topmost toolbars, `.vss-sheet` modals, radar alert overlays |
+
+---
+
+## 3. Multi-Language Recipes
+
+### Collaborative Block Document (HTML + Go / Python / C# / Rust)
+```html
+<main docid="doc_q4_plan"
+      class="max-w-3xl mx-auto vss-glass p-8 space-y-4"
+      hy-hook="doc:patch" hy-topic="doc_q4_plan" hy-swap="innerHTML" hy-target="this">
+  <div objid="blk_body_1" hx-stream contenteditable="true" class="p-2 rounded">
+    Editable shared block
+  </div>
+  <div objid="blk_metrics" hx-state='{ "approvals": 4, "approved": false }' class="flex items-center justify-between p-4 vss-neo">
+    <span hx-text="approvals + ' approvals'">4 approvals</span>
+    <button hx-action="approvals++; approved = true" class="vss-btn vss-btn-pri">Approve</button>
+  </div>
+</main>
+```
+
+#### Go (`net/http` + SSE)
+```go
+patch := components.StreamPatch{
+    TxID:   fmt.Sprintf("tx_%d", t.UnixNano()),
+    Sub:    "agent_reviewer",
+    Dom:    "doc_q4_plan",
+    Target: "blk_body_1",
+    Op:     "set_attribute",
+    Prop:   "data-reviewed-at",
+    Val:    t.Format(time.RFC3339),
+    TS:     t.UnixMilli(),
+}
+if err := components.ValidatePatch(patch); err == nil {
+    data, _ := json.Marshal(patch)
+    fmt.Fprintf(w, "event: hx-stream:patch\ndata: %s\n\n", data)
+    flusher.Flush()
+}
+```
+
+### Real-Time Market Matrix (`hx-matrix` + Micro-Delta Wire Protocol)
+```html
+<div hx-grid hx-virtual-2d hx-matrix="market_depth" hx-pinned-left="1" class="w-full h-96 overflow-auto vss-obsidian">
+  <table class="w-full text-left font-mono text-sm">
+    <tbody>
+      <tr>
+        <td class="p-3 sticky left-0">BTC/USD</td>
+        <td class="p-3" hx-cell="0,1">$94,120.50</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+```
+
+### Quickstart Server Commands
+- **Go**: `go run server.go`
+- **Python**: `uvicorn main:app --port 8080`
+- **C#**: `dotnet run`
+- **Rust**: `cargo run`
+- **Bun**: `bun run server.ts`

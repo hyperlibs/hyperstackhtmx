@@ -5,7 +5,7 @@
   <p><em>Zero Virtual DOM. Zero Hydration Mismatches. Zero Node/NPM build step for app users (maintainer builds use Bun &amp; Go).</em></p>
   <p>
     <a href="https://github.com/hyperlibs/hyperstackhtmx/actions/workflows/ci.yml"><img src="https://github.com/hyperlibs/hyperstackhtmx/actions/workflows/ci.yml/badge.svg" alt="CI Status"></a>
-    <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/release-v1.2.0-blue?style=flat-square" alt="Release"></a>
+    <a href="CHANGELOG.mx"><img src="https://img.shields.io/badge/release-v1.2.0-blue?style=flat-square" alt="Release"></a>
     <a href="https://unpkg.com/htmx.org@4.0.0/"><img src="https://img.shields.io/badge/htmx-4.0.0_core-black?style=flat-square&logo=htmx" alt="HTMX 4 Core"></a>
     <a href="https://www.hyperstackhtmx.org"><img src="https://img.shields.io/badge/Cloudflare-Live_Deployment-F38020?logo=cloudflare&style=flat-square" alt="Cloudflare Deployment"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-purple?style=flat-square" alt="License"></a>
@@ -13,9 +13,10 @@
   </p>
   <p>
     <a href="https://www.hyperstackhtmx.org/demo/"><strong>⚡ Live Demos (www.hyperstackhtmx.org)</strong></a> &nbsp;•&nbsp; 
+    <a href="https://www.hyperstackhtmx.org/vibe/uikit/"><strong>✨ Vibe UIKit (.vss)</strong></a> &nbsp;•&nbsp; 
     <a href="https://www.hyperstackhtmx.org/demo/mobile/"><strong>📱 AppzOS Mobile Simulator</strong></a> &nbsp;•&nbsp; 
     <a href="https://www.hyperstackhtmx.org/docs/"><strong>📖 Documentation</strong></a> &nbsp;•&nbsp; 
-    <a href="#-about-us--the-hyperlibs-mission"><strong>👥 About Us</strong></a> &nbsp;•&nbsp; 
+    <a href="README.mx"><strong>📄 Agent .mx</strong></a> &nbsp;•&nbsp; 
     <a href="https://github.com/hyperlibs/hyperstackhtmx"><strong>⭐ GitHub</strong></a>
   </p>
 </div>
@@ -103,18 +104,18 @@ Hyperstack = HTMX 4 (Modern DOM & Fetch Hypermedia Core)
 
 ---
 
-## 📦 The 13 Core Micro-Engines (79.86 KiB Gzipped Total) + `hy-hook` & `hx-users`
+## 📦 The 13 Core Micro-Engines (81.21 KiB Gzipped Total) + `hy-hook` & `hx-users`
 
-> Sizes below are exact gzipped bytes of the 13 core bundles and are enforced by `tests/benchmarks.test.ts`; see [docs/BENCHMARKS.md](docs/BENCHMARKS.md) for the full raw/gzip table and methodology. `hy-hook.js` (`src/hy-hook.ts`) and `hx-users.js` (`src/hx-users.ts` + `src/hx-users.fx`) ship alongside them as optional full-stack extensions.
+> Sizes below are exact gzipped bytes of the 13 core bundles and are enforced by `tests/benchmarks.test.ts`; see [docs/BENCHMARKS.mx](docs/BENCHMARKS.mx) for the full raw/gzip table and methodology. `hy-hook.js` (`src/hy-hook.ts`) and `hx-users.js` (`src/hx-users.ts` + `src/hx-users.fx`) ship alongside them as optional full-stack extensions.
 
 | Engine | Source (`src/`) | Distribution (`public/`) | Size (Gzipped) | Mathematical & Algorithmic Foundation | Capabilities |
 |---|---|---|---|---|---|
-| **⚡ Bolt** | `htmx-bolt.ts` | `htmx-bolt.js` | 21.14 KB | $O(1)$ coordinate-keyed sparse matrix & microtask batching | Signals, dependency tracking via deep Proxies, computed properties, `$store`, `HxBolt.matrix`, 120 FPS ticker, zero-eval safe evaluator. |
+| **⚡ Bolt** | `htmx-bolt.ts` | `htmx-bolt.js` | 21.38 KB | $O(1)$ coordinate-keyed sparse matrix & microtask batching | Signals, dependency tracking via deep Proxies, computed properties, `$store`, `$sheet`/`$theme`, `HxBolt.matrix`, 120 FPS ticker, zero-eval safe evaluator. |
 | **🔍 Flash** | `htmx-flash.ts` | `htmx-flash.js` | 4.22 KB | TypedArray columnar indexing & bitmask query filters | In-memory fuzzy search (`hx-flash-search`), JSON + `.mx` table ingestion, multi-column filters, TypedArray columnar store (`createColumnStore`). |
 | **🪟 Virtual** | `htmx-virtual.ts` | `htmx-virtual.js` | 2.61 KB | $O(1)$ spatial slicing & binary row-height bisecting | Bi-directional 2D windowing virtualization with pinned rows/columns for million-row tables. |
 | **📊 Calc** | `htmx-calc.ts` | `htmx-calc.js` | 3.12 KB | Kahn's algorithm topological DAG sort & cycle detection | Reactive formula DAG engine with coordinate references (`A1`, `SUM(A1:B10)`), zero-eval AST math, and `#CYCLE!` detection. |
 | **📝 Form** | `htmx-form.ts` | `htmx-form.js` | 3.88 KB | Deterministic finite-state machine (FSM) validation | Declarative validation (`hx-validate="required\|email"`), optimistic cell transactions with undo/redo (`Ctrl+Z`). |
-| **🌊 Vibe** | `htmx-vibe.ts` | `htmx-vibe.js` | 5.87 KB | Damped harmonic oscillator kinematics: $m \ddot{x} + c \dot{x} + kx = 0$ | FLIP layout animation engine, spring physics solver (`SpringSolver`), stagger sequences, scroll triggers, `hx-component` & `hx-blips`. |
+| **🌊 Vibe** | `htmx-vibe.ts` | `htmx-vibe.js` | 6.98 KB | Damped harmonic oscillator kinematics & GPU CSS-var shaders | FLIP layout animations, spring physics (`SpringSolver`), `.vss` Glass/Neo/Clay/Obsidian pointer shaders (`hx-vss`, `hx-vibe="spotlight tilt ripple"`), `$sheet`, `hx-component`. |
 | **📋 Grid** | `htmx-grid.ts` | `htmx-grid.js` | 9.88 KB | Frozen-pane offset math over virtualized column indices | Enterprise data grid & MetaGrid: column resize, drag reorder, pinned columns, CSV export, `.fx` policy URLs & `.mx` data sources. |
 | **🧬 Sim** | `htmx-sim.ts` | `htmx-sim.js` | 4.74 KB | Particle physics, Boids Reynolds rules, 2D Barnes-Hut gravity | Swarm intelligence flocking, N-Body orbital dynamics, elastic momentum, 23/3 Conway Life, slime mould sensors. |
 | **♿ A11y** | `htmx-a11y.ts` | `htmx-a11y.js` | 2.35 KB | WAI-ARIA roving coordinate space navigation | Modal focus trapping (`hx-trap-focus`), roving tabindex, 2D matrix navigation, Excel range selection. |
@@ -135,9 +136,9 @@ To ensure AI coding models never treat Hyperstack as a TypeScript SPA framework 
 
 ## ⚡ Verified Performance & Automated Benchmarks
 
-Hyperstack includes an automated, reproducible benchmark suite (`bun run benchmark`) measuring real runtime throughput and payload efficiency. Full table, methodology and variance notes: [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
+Hyperstack includes an automated, reproducible benchmark suite (`bun run benchmark`) measuring real runtime throughput and payload efficiency. Full table, methodology and variance notes: [docs/BENCHMARKS.mx](docs/BENCHMARKS.mx).
 
-- **Complete 13-Engine Suite**: **236,247 B raw / 81,773 B (79.86 KiB) gzipped** — smaller than a minimal Next.js (~90+ KB) or TanStack Start (~100–116+ KB) runtime before adding grid, formula, or offline libraries.
+- **Complete 13-Engine Suite**: **240,812 B raw / 83,159 B (81.21 KiB) gzipped** — smaller than a minimal Next.js (~90+ KB) or TanStack Start (~100–116+ KB) runtime before adding grid, formula, or offline libraries.
 - **Atomic 2D Sparse Matrix**: **427,000+ cell writes / second** in $O(1)$ coordinate space.
 - **In-Memory Columnar Search**: **0.146 ms query latency** across 10,000 rows.
 - **DAG Topological Solver**: **0.15 ms cascade resolution** across 500-level formula dependencies.
@@ -153,7 +154,7 @@ Hyperstack includes an automated, reproducible benchmark suite (`bun run benchma
 | Capability / Criterion | **Hyperstack (`hyperstackhtmx`)** | **TanStack Start** | **Next.js (React)** | **SolidStart** |
 |---|---|---|---|---|
 | **Client Build Pipeline** | **None for app users** — drop in vendored `<script>` tags | Vite / Rolldown + 5-phase RSC pipeline + route tree gen | Webpack / Turbopack + RSC bundler | Vinxi / Vite + Nitro |
-| **Core Runtime Footprint** | **79.86 KiB gzip** (all 13 core engines combined; 34.37 KiB starter w/ HTMX 4 + Bolt) | ~100–116 KB+ gzip minimal React Start app | ~90 KB+ gzip React + Next runtime | ~15–25 KB gzip core, grows with kits |
+| **Core Runtime Footprint** | **81.21 KiB gzip** (all 13 core engines combined; 34.61 KiB starter w/ HTMX 4 + Bolt) | ~100–116 KB+ gzip minimal React Start app | ~90 KB+ gzip React + Next runtime | ~15–25 KB gzip core, grows with kits |
 | **State & Reactivity Model** | Server HTML + fine-grained `HxBolt` signals (`hx-state`) | Client VDOM + TanStack Query/Router/Store | React VDOM + RSC + client hooks | Fine-grained signals + client hydration |
 | **High-Density Data & Formulas** | Built-in `HxVirtual` (2D), `HxFlash` (ColumnStore), `HxCalc` (DAG), `<meta-grid>` | Headless TanStack Table + Virtual (BYO markup & formula engine) | Bring your own (AG Grid / TanStack) | Bring your own |
 | **Real-Time Streaming** | Declarative `hy-hook` (SSE + `BroadcastChannel` + binary helpers) | Custom SSE/WS + Query invalidation | Custom WS/SSE or RSC streaming | Custom WS/SSE |
@@ -272,11 +273,12 @@ func main() {
 
 ## 📖 Specifications & Guides
 
-- [🔌 **Backend Wire Protocol Specification**](docs/BACKEND_SPEC.md): Copy-paste server implementations for Go, Rust, Python, and .NET.
-- [🛡️ **Security & Hostile-Input Defense**](docs/SECURITY.md): CSP Level 3 headers, anti-CSRF token docking, and OOB injection mitigation.
-- [🤖 **Machine-Actionable `@diag` Protocol**](docs/DIAGNOSTICS.md): Self-healing diagnostics, SARIF 2.1.0 schema, and error codes.
-- [📊 **Official Benchmark Suite**](docs/BENCHMARKS.md): Measured bundle footprints and core algorithmic throughput.
-- [📜 **Release Notes & Changelog**](CHANGELOG.md): Version history and upgrades.
+- [🔌 **Backend Wire Protocol Specification**](docs/BACKEND_SPEC.mx): Copy-paste server implementations for Go, Rust, Python, and .NET.
+- [🛡️ **Security & Hostile-Input Defense**](docs/SECURITY.mx): CSP Level 3 headers, anti-CSRF token docking, and OOB injection mitigation.
+- [🤖 **Machine-Actionable `@diag` Protocol**](docs/DIAGNOSTICS.mx): Self-healing diagnostics, SARIF 2.1.0 schema, and error codes.
+- [📊 **Official Benchmark Suite**](docs/BENCHMARKS.mx): Measured bundle footprints and core algorithmic throughput.
+- [🎨 **Vibe UIKit & `.vss` Morphism Studio**](https://www.hyperstackhtmx.org/vibe/uikit/): Interactive Glass / Neo / Clay / Obsidian studio + [`styles/tailwind.vss`](styles/tailwind.vss).
+- [📜 **Release Notes & Changelog**](CHANGELOG.mx): Version history and upgrades.
 - [🔒 **Release Checksums**](CHECKSUMS.sha256): Cryptographic verification hashes for all shipped micro-engines (13/13 verified).
 
 ---
@@ -396,7 +398,7 @@ bun run scripts/verify-checksums.ts
 ### 🧭 Core Principles
 1. **Zero Virtual DOM**: HTML elements are the primary components; the server remains the single source of truth.
 2. **Native HTMX 4 Core**: Modern fetch pipeline, strict CSP Level 3 enforcement, and zero-eval reactivity.
-3. **Lean & Hyperreactive**: All 13 core micro-engines together weigh **79.86 KiB gzipped (`81,773 B`)** — smaller than a typical React hydration runtime.
+3. **Lean & Hyperreactive**: All 13 core micro-engines together weigh **81.21 KiB gzipped (`83,159 B`)** — smaller than a typical React hydration runtime.
 4. **Deterministic Structure**: Predictable declarative attributes (`hx-state`, `hx-action`, `hx-text`, `hx-show`, `hy-hook`, `@diag`) make UI easily inspectable and maintainable.
 5. **Backend Freedom**: First-class support for Go, Rust, Python, .NET, PHP, and Bun with zero client build toolchains.
 

@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./vss-generated.css";
 @source "../../views";
 @source "../../demos.ts";
 @source "../../server.ts";

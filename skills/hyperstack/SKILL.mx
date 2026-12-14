@@ -1,0 +1,42 @@
+@meta
+name: hyperstack
+version: 1.2.1
+license: MIT
+author: Hyperlibs Engineering
+canonicalTwin: skills/hyperstack/SKILL.md
+
+# Hyperstack Agent Skill Specification (`.mx`)
+
+`hyperstackhtmx` is a hyperreactive HTML + HTMX 4 full-stack framework with `.mx` schemas/docs, `.fx` policies, `.vss` Morphism stylesheets (`styles/tailwind.vss`), and optional Go backend (`go/hyperstack` + `go/components`).
+
+## Core Directives & UIKit | @model SkillDirectiveQuickRef
+
+| directive | engine | purpose | example |
+| --- | --- | --- | --- |
+| `hx-state` | `htmx-bolt.js` | Reactive state (`application/json` or `text/mx`) | `<script type="text/mx" hx-state>` |
+| `hx-action` | `htmx-bolt.js` | Event action with `$toast`, `$sound`, `$sheet`, `$theme` | `hx-action="count++; $toast('Saved')"` |
+| `hx-vss` | `htmx-vibe.js` | Apply `.vss` morphism surfaces & shaders | `hx-vss="glass spotlight ripple"` |
+| `hx-vibe` | `htmx-vibe.js` | GPU cursor spotlight, 3D tilt, ripple, FLIP | `hx-vibe="spotlight tilt ripple"` |
+| `hy-hook` | `hy-hook.js` | SSE + BroadcastChannel cross-tab webhook swaps | `hy-hook="orders:update" hy-topic="orders"` |
+| `hx-users` | `hx-users.js` | Sync Go `/auth/*` session & beacon telemetry (`hx-users.fx`) | `hx-users` |
+| `hx-flash-src` | `htmx-flash.js` | 0ms fuzzy search ingesting JSON or `text/mx` | `hx-flash-src="/api/stock.mx"` |
+| `hx-grid` | `htmx-grid.js` | Enterprise virtualized grid + `.fx`/`.mx` ingestion | `hx-grid-src="/api/rows.mx"` |
+| `hx-offline` | `htmx-offline.js` | IndexedDB SWR GET cache + FIFO replay queue | `hx-cache="swr:60s"` |
+
+## Surface Style Classes (`styles/hyperstack.vss` + `styles/tailwind.vss`) | @model VssClassRef
+
+| class_name | visual_effect | primary_use |
+| --- | --- | --- |
+| `vss-aurora` / `vss-aurora-fixed` | Drifting 3-orb radial blur gradient canvas | App/viewport ambient backdrop |
+| `vss-glass` / `vss-glass-heavy` | Translucent `blur()` + `inset 0 1px` specular rim | Cards, nav bars, pill containers |
+| `vss-neo` / `vss-neo-inset` | Extruded soft-UI shadows & carved inputs | Tactile controls, hardware dials |
+| `vss-clay` | Inflated 3D pastel/vivid pill surface via `color-mix()` | KPI tiles, status badges |
+| `vss-obsidian` | Dark hairline instrument glass panel | ERPs, telemetry, DevTools |
+| `vss-tile` | Chromatic interactive gradient tile (`--c`) + cursor glare | Action grids, Hospital Call decks |
+| `vss-sheet` | Spring-animated `<dialog>` bottom sheet | Modal pickers & quick forms |
+| `vss-ring-overlay` | Full-screen alert backdrop + concentric `vss-pr` rings | Ward paging & escalation alerts |
+
+## Anti-Hallucination & Error Recovery
+- Never emit React, JSX, `useState`, `node_modules`, Shadcn, or `eval()`.
+- Validate HTML contracts with `bun run check:contracts` against `/schema/hyperstack.mx`.
+- Interactive UIKit & multi-device simulator: `/vibe/uikit/`, Tailwind spec: `/styles/tailwind.vss`.

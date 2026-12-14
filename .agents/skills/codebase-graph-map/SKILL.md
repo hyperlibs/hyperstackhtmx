@@ -12,7 +12,8 @@ Use this architectural map to trace blast radius before modifying any subsystem:
 ## Core Graph Edges
 - **Client Runtime Kernels (`src/*.ts` -> `public/*.js` + `dist/*.js`)**:
   - Core Engine Hub: `src/index.ts` -> exports 15 runtime modules (13 frozen core engines + `hy-hook` + `hx-users`), compiled individually to IIFE via `package.json` `build:engines` and ESM to `dist/index.mjs`.
-  - Freeze-Guarded Core 13: `public/htmx-*.js` + `public/appz.js` -> checked byte-for-byte by `tests/benchmarks.test.ts` against `docs/BENCHMARKS.md`, `CHECKSUMS.sha256`, `README.md`, and `llms.txt` (`<350KB` ceiling in `.github/workflows/ci.yml`).
+  - Freeze-Guarded Core 13: `public/htmx-*.js` + `public/appz.js` -> checked byte-for-byte by `tests/benchmarks.test.ts` against `docs/BENCHMARKS.mx`, `CHECKSUMS.sha256`, `README.md`, and `llms.txt` (`<350KB` ceiling in `.github/workflows/ci.yml`).
+  - Style & UIKit Pipeline: `styles/hyperstack.vss` + `styles/tailwind.vss` -> compiled by `src/vss-compiler.ts` into `public/styles/vss-generated.css` + `public/styles/output.css`; `/vibe/uikit/` showcase + `go/components/vibe_uikit.go`.
   - Extensions: `src/hy-hook.ts` -> `public/hy-hook.js`; `src/hx-users.ts` + `src/hx-users.fx` -> `public/hx-users.js` + `public/hx-users.fx` (copied via `scripts/postbuild.ts`).
 - **Schema & Static Contract Validator**:
   - Canonical truth: `schema/hyperstack.mx` -> projected to `schema/hyperstack.json` (`bun run scripts/check-contracts.ts --sync-json`).

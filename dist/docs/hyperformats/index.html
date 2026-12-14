@@ -33,7 +33,7 @@
           <span class="font-bold text-lg tracking-tight">hyperstackhtmx</span>
         </a>
       </div>
-      <div class="flex-1 p-3 overflow-y-auto"><div class="mb-4 space-y-1"><a href="/docs/components/" class="block rounded-md px-3 py-1.5 text-sm text-foreground font-medium hover:bg-accent/50 transition-colors">Overview &amp; Benchmark (vs Shadcn)</a><a href="/docs/vs-tanstack/" class="block rounded-md px-3 py-1.5 text-sm text-foreground font-medium hover:bg-accent/50 transition-colors">Capabilities: vs TanStack</a><a href="/docs/hyperformats/" class="block rounded-md px-3 py-1.5 text-sm bg-accent font-semibold text-accent-foreground transition-colors">Hyperformats: .fx &amp; .mx Guide</a></div><div class="mb-6"><h4 class="mb-2 px-3 text-sm font-semibold tracking-tight">Getting Started</h4><div class="space-y-1"><a href="/docs/components/introduction/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Introduction</a>
+      <div class="flex-1 p-3 overflow-y-auto"><div class="mb-4 space-y-1"><a href="/docs/components/" class="block rounded-md px-3 py-1.5 text-sm text-foreground font-medium hover:bg-accent/50 transition-colors">Overview &amp; Benchmark (vs Shadcn)</a><a href="/docs/vs-tanstack/" class="block rounded-md px-3 py-1.5 text-sm text-foreground font-medium hover:bg-accent/50 transition-colors">Capabilities: vs TanStack</a><a href="/docs/hyperformats/" class="block rounded-md px-3 py-1.5 text-sm bg-accent font-semibold text-accent-foreground transition-colors">Hyperformats: .fx, .mx &amp; .vss</a><a href="/vibe/uikit/" class="block rounded-md px-3 py-1.5 text-sm text-indigo-600 font-semibold hover:bg-accent/50 transition-colors">✨ Vibe UIKit Studio</a></div><div class="mb-6"><h4 class="mb-2 px-3 text-sm font-semibold tracking-tight">Getting Started</h4><div class="space-y-1"><a href="/docs/components/introduction/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Introduction</a>
 <a href="/docs/components/installation/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Installation</a>
 <a href="/docs/components/atomic-precision/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Atomic Precision</a>
 <a href="/docs/components/rosetta-stone/" class="block rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors">Rosetta Stone</a>
@@ -220,8 +220,11 @@
         ZERO USER .js / .ts
       </span>
       <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-sky-50 text-sky-800 border border-sky-200">
-        .fx + .mx + Go Native
+        .fx + .mx + .vss + Go Native
       </span>
+      <a href="/vibe/uikit/" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-violet-50 text-violet-700 border border-violet-200 hover:bg-violet-100">
+        ✨ Vibe UIKit Studio (/vibe/uikit/)
+      </a>
     </div>
 
     <div class="space-y-2">
@@ -538,16 +541,16 @@ pane1:
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
       <div class="rounded-xl border border-border bg-white p-4 shadow-sm space-y-1.5">
-        <div class="font-bold text-sm text-foreground">Declarative State &amp; Schemas (<code class="font-mono">.mx</code>)</div>
-        <p class="text-muted-foreground leading-relaxed"><code class="font-mono">&lt;script type="text/mx" hx-state&gt;</code> seeds signals directly from key-value and pipe-table syntax, while <code class="font-mono">schema/hyperstack.mx</code> validates 174 attributes &amp; 23 custom elements via <code class="font-mono">check:contracts</code> and exports JSON Schema on demand.</p>
+        <div class="font-bold text-sm text-foreground">Declarative State &amp; Docs (<code class="font-mono">.mx</code>)</div>
+        <p class="text-muted-foreground leading-relaxed"><code class="font-mono">&lt;script type="text/mx" hx-state&gt;</code> seeds signals directly from key-value and pipe-table syntax, <code class="font-mono">docs/*.mx</code> replaces markdown knowledge files with structured tables, and <code class="font-mono">schema/hyperstack.mx</code> validates 177 attributes &amp; 23 custom elements via <code class="font-mono">check:contracts</code>.</p>
       </div>
       <div class="rounded-xl border border-border bg-white p-4 shadow-sm space-y-1.5">
         <div class="font-bold text-sm text-foreground">Zero-Eval Behavior Policies (<code class="font-mono">.fx</code>)</div>
         <p class="text-muted-foreground leading-relaxed"><code class="font-mono">hx-users.fx</code> governs telemetry batching, DNT respect, and PII redaction; <code class="font-mono">hx-fx</code> configures <code class="font-mono">&lt;meta-grid&gt;</code> panes, pagination, and keyboard interaction modes via inline or remote <code class="font-mono">.fx</code> files.</p>
       </div>
       <div class="rounded-xl border border-border bg-white p-4 shadow-sm space-y-1.5">
-        <div class="font-bold text-sm text-foreground">Go Full-Stack <code class="font-mono">text/mx</code> + Single Binary</div>
-        <p class="text-muted-foreground leading-relaxed"><code class="font-mono">go/hyperstack</code> emits <code class="font-mono">text/mx</code> tables via <code class="font-mono">FormatMxResponse()</code>, negotiates <code class="font-mono">?format=json</code> automatically on <code class="font-mono">/_hs/routes</code>, and bundles HTML, <code class="font-mono">.mx</code>, and <code class="font-mono">.fx</code> inside <code class="font-mono">//go:embed</code>.</p>
+        <div class="font-bold text-sm text-foreground">Visual Style Script (<code class="font-mono">.vss</code> &amp; <code class="font-mono">tailwind.vss</code>)</div>
+        <p class="text-muted-foreground leading-relaxed">Combines <code class="font-mono">@model VssTokenTable</code> / <code class="font-mono">VssSurfaceTable</code> with <code class="font-mono">@fx</code> pointer shaders into Glassmorphism (<code class="font-mono">vss-glass</code>), Neomorphism (<code class="font-mono">vss-neo</code>), Claymorphism (<code class="font-mono">vss-clay</code>), Obsidian HUD (<code class="font-mono">vss-obsidian</code>), and Tailwind v4 <code class="font-mono">@theme</code> tokens. Preview in <a href="/vibe/uikit/" class="underline text-indigo-700 font-semibold">/vibe/uikit/</a> or inspect <a href="/styles/tailwind.vss" class="underline text-indigo-700 font-semibold">/styles/tailwind.vss</a>.</p>
       </div>
     </div>
   </div>

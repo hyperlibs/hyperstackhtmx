@@ -1,0 +1,15 @@
+@meta
+name: codebase-graph-map
+canonicalTwin: .agents/skills/codebase-graph-map/SKILL.md
+
+# Hyperstack Codebase Dependency & Impact Map
+
+## Core Graph Edges | @model CodebaseEdge
+
+| layer | entrypoint | downstream_targets | guard |
+| --- | --- | --- | --- |
+| Client Kernels | `src/*.ts`, `src/index.ts` | `public/*.js`, `dist/index.mjs` | `tests/benchmarks.test.ts` + `CHECKSUMS.sha256` (`<350KB` CI ceiling) |
+| Style Pipeline | `styles/hyperstack.vss`, `styles/tailwind.vss`, `src/vss-compiler.ts` | `public/styles/vss-generated.css`, `public/styles/output.css`, `dist/styles/` | `bun run build:css` + `tests/vss.test.ts` |
+| Contracts & Docs | `schema/hyperstack.mx`, `docs/*.mx`, `llms.txt` | `schema/hyperstack.json`, `public/llms.txt`, `dist/llms.txt` | `bun run check:contracts` |
+| Go Full-Stack SDK | `go/hyperstack/*.go`, `go/components/*.go` | `server.go` (`//go:embed public views schema`) | `go vet`, `go test`, `go build` |
+| Dual Dev + Static | `server.ts`, `server.go`, `scripts/build-static.ts` | `./dist` (Cloudflare Worker + `worker.ts`) | Trailing slash parity across routes (`/vibe/uikit`, `/docs/hyperformats`) |

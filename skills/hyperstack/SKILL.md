@@ -89,6 +89,7 @@ Available inside all `hx-action` and `hx-effect` scopes:
 | `hx-vibe-flip` | First-Last-Invert-Play smooth DOM layout transitions. |
 | `hx-vibe-stagger="50ms"` | Cascading entrance animation for child lists. |
 | `hx-vibe-view` | View transitions API wrapper. |
+| `hx-vss`, `hx-vibe` | Declarative `.vss` Morphism surface (`glass`, `neo`, `clay`, `obsidian`, `tile`, `aurora`) + GPU cursor shaders (`spotlight`, `tilt`, `ripple`), `$sheet()`, `$theme()`. |
 
 ### 2.6 Accessibility & Focus (`htmx-a11y.js`)
 
@@ -218,7 +219,9 @@ When generating code for Hyperstack:
 - **Live Documentation & Demo Hub**: [https://www.hyperstackhtmx.org/](https://www.hyperstackhtmx.org/)
 - **Interactive Component Gallery**: [https://www.hyperstackhtmx.org/demo/](https://www.hyperstackhtmx.org/demo/)
 - **GitHub Repository**: [https://github.com/hyperlibs/hyperstackhtmx](https://github.com/hyperlibs/hyperstackhtmx)
-- **Hyperformats Spec (`.fx` & `.mx`)**: [https://www.hyperstackhtmx.org/docs/hyperformats/](https://www.hyperstackhtmx.org/docs/hyperformats/)
+- **Hyperformats Spec (`.fx`, `.mx` & `.vss`)**: [https://www.hyperstackhtmx.org/docs/hyperformats/](https://www.hyperstackhtmx.org/docs/hyperformats/)
+- **Vibe UIKit & All-Device Morphism Studio**: [https://www.hyperstackhtmx.org/vibe/uikit/](https://www.hyperstackhtmx.org/vibe/uikit/)
+- **Visual Style Scripts**: `/styles/hyperstack.vss` and Tailwind v4 bridge `/styles/tailwind.vss`
 - **Attribute Schema**: `/schema/hyperstack.mx` (synced JSON: `/schema/hyperstack.json`)
-- **Benchmarks**: `/docs/BENCHMARKS.md`
-- **Security Policy**: `/docs/SECURITY.md`
+- **Benchmarks**: `/docs/BENCHMARKS.mx`
+- **Security Policy**: `/docs/SECURITY.mx`

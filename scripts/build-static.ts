@@ -54,7 +54,8 @@ function buildSidebar(active: string): string {
   const isHyperformats = active === "__hyperformats__";
   let html = `<div class="mb-4 space-y-1"><a href="/docs/components/" class="block rounded-md px-3 py-1.5 text-sm ${isOverview ? 'bg-accent font-semibold text-accent-foreground' : 'text-foreground font-medium hover:bg-accent/50'} transition-colors">Overview &amp; Benchmark (vs Shadcn)</a>`;
   html += `<a href="/docs/vs-tanstack/" class="block rounded-md px-3 py-1.5 text-sm ${isVsTanstack ? 'bg-accent font-semibold text-accent-foreground' : 'text-foreground font-medium hover:bg-accent/50'} transition-colors">Capabilities: vs TanStack</a>`;
-  html += `<a href="/docs/hyperformats/" class="block rounded-md px-3 py-1.5 text-sm ${isHyperformats ? 'bg-accent font-semibold text-accent-foreground' : 'text-foreground font-medium hover:bg-accent/50'} transition-colors">Hyperformats: .fx &amp; .mx Guide</a></div>`;
+  html += `<a href="/docs/hyperformats/" class="block rounded-md px-3 py-1.5 text-sm ${isHyperformats ? 'bg-accent font-semibold text-accent-foreground' : 'text-foreground font-medium hover:bg-accent/50'} transition-colors">Hyperformats: .fx, .mx &amp; .vss</a>`;
+  html += `<a href="/vibe/uikit/" class="block rounded-md px-3 py-1.5 text-sm text-indigo-600 font-semibold hover:bg-accent/50 transition-colors">✨ Vibe UIKit Studio</a></div>`;
   html += `<div class="mb-6"><h4 class="mb-2 px-3 text-sm font-semibold tracking-tight">Getting Started</h4><div class="space-y-1">`;
   html += GETTING_STARTED.map(c => {
     const isActive = c === active;
@@ -212,6 +213,13 @@ const mobileHtml = fs.readFileSync(path.join(__dirname, "..", "views", "app-mobi
 writePage("demo/mobile/index.html", mobileHtml);
 writePage("app/mobile/index.html", mobileHtml);
 writePage("mobile/index.html", mobileHtml);
+
+const vibeUikitPath = path.join(__dirname, "..", "views", "vibe-uikit.html");
+if (fs.existsSync(vibeUikitPath)) {
+  const vibeUikitHtml = fs.readFileSync(vibeUikitPath, "utf8");
+  writePage("vibe/uikit/index.html", vibeUikitHtml);
+  writePage("uikit/index.html", vibeUikitHtml);
+}
 
 const dicomHtml = fs.readFileSync(path.join(__dirname, "..", "views", "app-dicom.html"), "utf8");
 writePage("demo/dicom/index.html", dicomHtml);

@@ -1,0 +1,26 @@
+@vss tailwind-v4 1.0
+@meta
+engine: hyperstackhtmx-vibe
+target: tailwindcss-v4
+communitySpec: true
+zeroEval: true
+canonicalRoute: /styles/tailwind.vss
+
+## Tailwind v4 @theme Bridge Tokens | @model VssTailwindTheme
+| themeVar | value |
+| --- | --- |
+| --color-vss-ink | var(--vss-tx) |
+| --color-vss-muted | var(--vss-mu) |
+| --color-vss-glass | var(--vss-gl) |
+| --color-vss-glass-elevated | var(--vss-gl2) |
+| --color-vss-border | var(--vss-bd) |
+| --color-vss-accent | var(--vss-c) |
+| --shadow-vss-glass | var(--vss-sh) |
+| --radius-vss-card | 20px |
+| --radius-vss-tile | 26px |
+
+@fx tailwind.interop {
+  importOrder: vss-before-utilities
+  composeWith: vss-glass, vss-neo, vss-clay, vss-obsidian, vss-tile, vss-aurora, vss-pill-tabs, vss-sheet
+  pointerShader: htmx-vibe.js
+}

@@ -136,7 +136,7 @@ const checksumLines = engines.map(rel => {
 fs.writeFileSync(path.join(rootDir, "CHECKSUMS.sha256"), checksumLines.join("\n") + "\n");
 console.log(`  ✓ CHECKSUMS.sha256 synchronized.`);
 
-// 9. Sync docs/BENCHMARKS.md, README.md, and llms.txt footprints
+// 9. Sync docs/BENCHMARKS.mx, README.md, README.mx, and llms.txt footprints
 const sizes: Record<string, { raw: number; gzip: number }> = {};
 let totalRaw = 0;
 let totalGzip = 0;
@@ -150,8 +150,8 @@ for (const rel of engines) {
   totalGzip += gz;
 }
 
-// Update docs/BENCHMARKS.md table
-const benchPath = path.join(rootDir, "docs", "BENCHMARKS.md");
+// Update docs/BENCHMARKS.mx table
+const benchPath = path.join(rootDir, "docs", "BENCHMARKS.mx");
 if (fs.existsSync(benchPath)) {
   let doc = fs.readFileSync(benchPath, "utf8");
   for (const [file, sz] of Object.entries(sizes)) {
@@ -168,27 +168,29 @@ if (fs.existsSync(benchPath)) {
   );
   doc = doc.replace(/current total is \*\*[\d,]+ B\*\*/, `current total is **${totalRawFmt}**`);
   fs.writeFileSync(benchPath, doc);
-  console.log(`  ✓ docs/BENCHMARKS.md footprint table synchronized.`);
+  console.log(`  ✓ docs/BENCHMARKS.mx footprint table synchronized.`);
 }
 
-// Update README.md sizes
-const readmePath = path.join(rootDir, "README.md");
-if (fs.existsSync(readmePath)) {
-  let readme = fs.readFileSync(readmePath, "utf8");
-  for (const [file, sz] of Object.entries(sizes)) {
-    const kb = (Math.round((sz.gzip / 1024) * 100) / 100).toFixed(2);
-    const re = new RegExp(`(\\|\\s*\\*\\*[^|]*\\*\\*\\s*\\|\\s*\`[^\`]+\`\\s*\\|\\s*\`${file.replace(".", "\\.")}\`\\s*\\|\\s*)([\\d.]+ KB)(\\s*\\|)`, "g");
-    readme = readme.replace(re, `$1${kb} KB$3`);
+// Update README.md and README.mx sizes
+for (const readmeFile of ["README.md", "README.mx"]) {
+  const readmePath = path.join(rootDir, readmeFile);
+  if (fs.existsSync(readmePath)) {
+    let readme = fs.readFileSync(readmePath, "utf8");
+    for (const [file, sz] of Object.entries(sizes)) {
+      const kb = (Math.round((sz.gzip / 1024) * 100) / 100).toFixed(2);
+      const re = new RegExp(`(\\|\\s*\\*\\*[^|]*\\*\\*\\s*\\|\\s*\`[^\`]+\`\\s*\\|\\s*\`${file.replace(".", "\\.")}\`\\s*\\|\\s*)([\\d.]+ KB)(\\s*\\|)`, "g");
+      readme = readme.replace(re, `$1${kb} KB$3`);
+    }
+    const totalRawFmt = totalRaw.toLocaleString("en-US") + " B";
+    const totalGzipFmt = totalGzip.toLocaleString("en-US") + " B";
+    readme = readme.replace(
+      /\*\*Complete 13-Engine Suite\*\*:\s*\*\*[\d,]+ B raw \/ [\d,]+ B gzipped\*\*/,
+      `**Complete 13-Engine Suite**: **${totalRawFmt} raw / ${totalGzipFmt} gzipped**`
+    );
+    readme = readme.replace(/badge\/release-v\d+\.\d+\.\d+-blue/, `badge/release-v${nextVersion}-blue`);
+    fs.writeFileSync(readmePath, readme);
+    console.log(`  ✓ ${readmeFile} sizes synchronized.`);
   }
-  const totalRawFmt = totalRaw.toLocaleString("en-US") + " B";
-  const totalGzipFmt = totalGzip.toLocaleString("en-US") + " B";
-  readme = readme.replace(
-    /\*\*Complete 13-Engine Suite\*\*:\s*\*\*[\d,]+ B raw \/ [\d,]+ B gzipped\*\*/,
-    `**Complete 13-Engine Suite**: **${totalRawFmt} raw / ${totalGzipFmt} gzipped**`
-  );
-  readme = readme.replace(/badge\/release-v\d+\.\d+\.\d+-blue/, `badge/release-v${nextVersion}-blue`);
-  fs.writeFileSync(readmePath, readme);
-  console.log(`  ✓ README.md sizes synchronized.`);
 }
 
 // Update llms.txt sizes

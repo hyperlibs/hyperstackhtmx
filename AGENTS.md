@@ -23,9 +23,9 @@
 
 ### 🤖 AI-Agent Application Boundary (Do Not Confuse Hyperstack With a TS Framework)
 - **Apps built ON Hyperstack contain ZERO `.ts` files, ZERO `.jsx/.tsx` files, ZERO external component libraries, and ZERO JS build tools.**
-- AI agents building applications author **Go (hybrid Hyperstack + Go backend, or Python / PHP / .NET / Rust / Flutter / Swift) + HTML (`hx-*`) + `.mx` + `.fx`** — never TypeScript SPA components.
+- AI agents building applications author **Go (hybrid Hyperstack + Go backend, or Python / PHP / .NET / Rust / Flutter / Swift) + HTML (`hx-*`) + `.mx` + `.fx` + `.vss` (`tailwind.vss`)** — never TypeScript SPA components.
 - `.ts` in [`src/`](src/) is strictly reserved for **Core Runtime Kernel maintainers** when `.fx` / HTML cannot express low-level browser APIs (`Proxy` signals, `IndexedDB`, `navigator.locks`, `BroadcastChannel`, `EventSource`, `requestAnimationFrame` loops, Canvas/WebGL, Service Worker, or DOM hardware bridges).
-- **`.mx` First vs `.json`**: Default to `.mx` for schemas (`schema/hyperstack.mx`), contracts, inline `<script type="text/mx" hx-state>`, and tabular configs. Use `.json` strictly where browser specs or external tooling explicitly mandate JSON (`package.json`, `tsconfig.json`, PWA `manifest.json`, extension `manifest.json`, external SARIF/JSON-API interop).
+- **`.mx` First vs `.json` & `.md`**: Default to `.mx` for schemas (`schema/hyperstack.mx`), documentation (`docs/*.mx`, `CHANGELOG.mx`, `releases/README.mx`, `AGENTS.mx`, `README.mx`, `SKILL.mx`), inline `<script type="text/mx" hx-state>`, and tabular configs. Retain `.json` or `.md` strictly where browsers, GitHub, or external tooling explicitly mandate the filename (`package.json`, `tsconfig.json`, PWA `manifest.json`, extension `manifest.json`, `AGENTS.md`, `SKILL.md`, `README.md`, `SECURITY.md`).
 - **Predefined Hybrid Full-Stack Architecture**: **Go (`go/hyperstack` + `go/components`)** is Hyperstack's predefined, integrated backend for routing, auth/RBAC, CSRF, SSE, and `//go:embed` single-binary serving (forming a hybrid **Hyperstack + Go** full-stack model, yet 100% bypassable by Python, PHP, .NET, Rust, Flutter, or Swift).
 - **Post-2028 Non-Chromium Guardrail (Internal Only — Not Public Docs)**: Keep all core engines zero-`eval`, free of Chromium-only private APIs, and Web-standard / CDP compatible so Hyperstack runs cleanly on future Rust/WASM edge browser targets such as Cloudflare Kitesurf.
 
@@ -103,7 +103,7 @@ All servers (`server.ts` and `server.go`) **MUST normalize pathnames by trimming
 Before reporting any task as completed:
 1. **Typecheck**: Run `bun run typecheck` (`tsc --noEmit` must exit 0).
 2. **Build all engines & static site**: Run `bun run build` (all micro-engines, `dist/index.mjs`, CSS, and static pages must compile cleanly).
-3. **Run all test suites**: Run `bun test tests/` (must achieve **100% pass rate**, including `tests/benchmarks.test.ts` doc-vs-artifact drift checks).
+3. **Run all test suites**: Run `bun test tests/` (must achieve **100% pass rate**, including `tests/benchmarks.test.ts` doc-vs-artifact drift checks against `docs/BENCHMARKS.mx`).
 4. **Verify Go compilation**: Run `go build -o hyperstack-server.exe server.go` and `go build ./...` in `go/`.
 5. **Test live endpoints**: Never assume localhost works; test with `bun -e "fetch(...)"` or automated HTTP checks.
 6. **Sync repository**: Commit with conventional commit messages and push to `master` and `main`.
@@ -131,7 +131,7 @@ Hyperstack is strictly a **hyperlanguage framework, performance runtime, and fou
 To prevent documentation drift and unverified claims across releases:
 1. **Version & Metrics Single Source**:
    - Package version comes from `package.json`. Never leave stale release badges in `README.md`, `views/components/introduction.html`, or `schema/hyperstack.json`.
-   - Bundle sizes and algorithmic throughput numbers MUST come exclusively from `docs/BENCHMARKS.md` (enforced by `tests/benchmarks.test.ts`). Never maintain duplicate benchmark files or quote unmeasured numbers.
+   - Bundle sizes and algorithmic throughput numbers MUST come exclusively from `docs/BENCHMARKS.mx` (enforced by `tests/benchmarks.test.ts`). Never maintain duplicate benchmark files or quote unmeasured numbers.
    - Whenever `llms.txt` is edited, mirror it identically to `public/llms.txt` and `dist/llms.txt`.
 2. **Zero External CDN Leaks**:
    - Shipped views, layouts, and quickstart docs MUST use vendored `/vendor/htmx.min.js` and compiled `/styles.css` — never `unpkg.com` or `cdn.tailwindcss.com` in production paths.

@@ -1,0 +1,55 @@
+@meta
+title: Master Architectural Roadmap & Agentic AI Learning Wiki
+scope: architecture-wiki
+ecosystem: hyperstackhtmx, htmfx, hmlr, .mx, .fx, .vss
+
+# Master Architectural Roadmap: `hyperstackhtmx`, `htmFX`, `.fx`, `.mx`, `.vss` & `HMLR`
+
+Establishes the triad repository boundary, token-economy rationale, format governance, and comparative architecture guide.
+
+---
+
+## 1. Triad Multi-Repository Architecture
+
+```text
+github.com/hyperlibs/
+├── hyperstackhtmx   - Reactive Hypermedia Core (see docs/BENCHMARKS.mx)
+│   ├── HTMX 4 Core, 13 Micro-Engines, Hy-Hook, Hx-Users, 167 Components
+│   └── .vss Morphism UIKit (Glass, Neo, Clay, Obsidian) + Go Fullstack SDK
+├── htmFX            - Declarative 3D & Volumetric Physics Extension
+│   └── <hx-viewport>, <hx-mesh>, 3denv/3datmos/3dcamera macros
+└── HMLR             - HyperMedia Language Runtime (.fx/.mx Wasm VM & @diag)
+```
+
+---
+
+## 2. Language & Format Governance | @model FormatGovernance
+
+| format | replaces | scope | exception_rule |
+| --- | --- | --- | --- |
+| `.mx` | `.json` / `.toml` / `.yaml` / `.md` | Schemas, data tables, diagnostics, structured docs | External specs requiring JSON (`package.json`, `manifest.json`) or host-discovered markdown (`AGENTS.md`, `SKILL.md`, `README.md`) |
+| `.fx` | App `.js` / `.ts` | Declarative client policies, grid behaviors, flows | Kernel-only `src/*.ts` bridging low-level Web APIs |
+| `.vss` | Flat custom `.css` | Adaptive dark/light morphism tokens, surfaces, GPU shader vars | Compiles into standard CSS / Tailwind v4 `@theme` + `@layer components` |
+
+---
+
+## 3. Core Architecture Modules
+
+- **Module 1 — State & Reactivity (`hx-state` vs React hooks)**: Fine-grained signal proxy directly on DOM nodes; zero hook ordering rules or SSR/CSR hydration drift.
+- **Module 2 — Tabular Density (`.mx` Matrix vs JSON)**: Declares `@model` columns once and streams pipe-delimited rows, cutting object-key token duplication cleanly (`docs/BENCHMARKS.mx`).
+- **Module 3 — Flat Spatial Coordinates (`@3d` / `@pin`)**: Addresses 2D/3D planes with explicit coordinates & layer indices (`level="0..9"`), avoiding tag-nesting & z-index collisions.
+- **Module 4 — Native `.mx` Diagnostics (`@diag`)**: Compact `code` / `file_pos` / `culprit` / `fix` payloads (`docs/DIAGNOSTICS.mx`) for deterministic single-pass AI self-repair.
+- **Module 5 — `.vss` Morphism Styling (`styles/hyperstack.vss`, `styles/tailwind.vss`)**: Compiles multi-layer frosted glass, extruded neomorphism, 3D clay, obsidian HUD, and pointer CSS-var shaders cleanly into `/styles.css` with live preview at `/vibe/uikit/`.
+
+---
+
+## 4. Verification Summary | @model ArchComparison
+
+| Metric / Dimension | React / Next.js SPA | hyperstackhtmx + `.mx` / `.vss` | Impact |
+| --- | --- | --- | --- |
+| **Client Runtime Footprint** | ~100-130+ KiB baseline before UI/table kits | **See `docs/BENCHMARKS.mx` (13 engines + `hy-hook` + `hx-users`)** | Self-contained suite |
+| **Build Tool Overhead** | `node_modules` + bundler pipeline | **0 MB client build in end-user apps** | Zero config rot |
+| **Hydration Error Rate** | Common (SSR/CSR mismatch) | **Zero client hydration phase** | Direct HTML swaps |
+| **Static Contract Checks** | TS boilerplate | **`bun run check:contracts` + `@diag`** | Pre-runtime guard |
+
+*(Implemented capabilities vs in-progress items are tracked in [docs/IMPLEMENTATION_STATUS.mx](IMPLEMENTATION_STATUS.mx).)*

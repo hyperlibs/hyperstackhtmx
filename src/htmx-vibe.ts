@@ -46,6 +46,142 @@ export class SpringSolver {
 // -----------------------------------------------------------------------------
 // 3D Tilt & Specular Glare (`hx-vibe-tilt`, `hx-vlt-glare`)
 // -----------------------------------------------------------------------------
+export function setVssTheme(theme: 'light' | 'dark' | 'auto', root?: HTMLElement | null): void {
+  if (typeof document === 'undefined' && !root) return;
+  const target = root || document.documentElement;
+  if (!target) return;
+  if (theme === 'auto') {
+    target.removeAttribute('data-theme');
+    target.removeAttribute('data-vss-theme');
+  } else {
+    target.setAttribute('data-theme', theme);
+    target.setAttribute('data-vss-theme', theme);
+  }
+  target.dispatchEvent(new CustomEvent('hx-vibe:theme', { bubbles: true, detail: { theme } }));
+}
+
+export function openVssSheet(target: string | HTMLElement | null): void {
+  if (typeof document === 'undefined') return;
+  const el = typeof target === 'string' ? document.querySelector(target) : target;
+  if (!el) return;
+  if (typeof (el as any).showModal === 'function') {
+    try {
+      if (!(el as HTMLDialogElement).open) (el as HTMLDialogElement).showModal();
+    } catch {
+      el.setAttribute('open', '');
+    }
+  } else {
+    el.setAttribute('open', '');
+  }
+}
+
+export function closeVssSheet(target: string | HTMLElement | null): void {
+  if (typeof document === 'undefined') return;
+  const el = typeof target === 'string' ? document.querySelector(target) : target;
+  if (!el) return;
+  if (typeof (el as any).close === 'function') {
+    try { (el as HTMLDialogElement).close(); } catch { el.removeAttribute('open'); }
+  } else {
+    el.removeAttribute('open');
+  }
+}
+
+export function initVssShader(
+  el: HTMLElement,
+  opts: { spotlight?: boolean; tilt?: boolean; ripple?: boolean; maxTiltDeg?: number } = {}
+): void {
+  const wantSpot = !!opts.spotlight;
+  const wantTilt = !!opts.tilt;
+  const wantRipple = !!opts.ripple;
+
+  if (wantSpot && !el.classList.contains('vss-tile')) {
+    el.classList.add('vss-spotlight');
+  }
+
+  if ((wantSpot || wantTilt) && !(el as any)._hasVssPointer) {
+    (el as any)._hasVssPointer = true;
+    const deg = opts.maxTiltDeg ?? parseFloat(el.getAttribute('hx-vibe-tilt') || '10');
+    el.addEventListener('pointermove', (e: PointerEvent) => {
+      const r = el.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      const x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+      const y = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+      if (wantSpot) {
+        el.style.setProperty('--vss-mx', `${(x * 100).toFixed(1)}%`);
+        el.style.setProperty('--vss-my', `${(y * 100).toFixed(1)}%`);
+      }
+      if (wantTilt && e.pointerType !== 'touch') {
+        el.style.setProperty('--vss-rx', `${((0.5 - y) * deg).toFixed(2)}deg`);
+        el.style.setProperty('--vss-ry', `${((x - 0.5) * deg).toFixed(2)}deg`);
+      }
+    });
+    if (wantTilt) {
+      el.addEventListener('pointerleave', () => {
+        el.style.setProperty('--vss-rx', '0deg');
+        el.style.setProperty('--vss-ry', '0deg');
+      });
+    }
+  }
+
+  if (wantRipple && !(el as any)._hasVssRipple) {
+    (el as any)._hasVssRipple = true;
+    if (!el.style.position) el.style.position = 'relative';
+    if (!el.style.overflow) el.style.overflow = 'hidden';
+    el.addEventListener('pointerdown', (e: PointerEvent) => {
+      const r = el.getBoundingClientRect();
+      const rip = document.createElement('span');
+      rip.className = 'vss-rip';
+      rip.style.left = `${(e.clientX - r.left).toFixed(1)}px`;
+      rip.style.top = `${(e.clientY - r.top).toFixed(1)}px`;
+      el.appendChild(rip);
+      setTimeout(() => { rip.remove(); }, 650);
+      if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+        try { navigator.vibrate(12); } catch {}
+      }
+    });
+  }
+}
+
+const VSS_SURFACE_CLASSES = new Set([
+  'canvas', 'aurora', 'aurora-fixed', 'glass', 'glass-heavy', 'neo', 'neo-inset',
+  'clay', 'obsidian', 'tile', 'pill-tabs', 'tab', 'btn', 'btn-pri', 'sheet',
+  'input', 'chip', 'call-accent', 'ring-overlay', 'ring-card'
+]);
+
+export function initVssAttribute(el: HTMLElement): void {
+  const raw = el.getAttribute('hx-vss') || '';
+  if (!raw.trim()) return;
+  const tokens = raw.split(/[\s,]+/).filter(Boolean);
+  let spotlight = el.hasAttribute('hx-vibe-spotlight');
+  let tilt = el.hasAttribute('hx-vibe-tilt');
+  let ripple = el.hasAttribute('hx-vibe-ripple');
+
+  for (const tok of tokens) {
+    if (VSS_SURFACE_CLASSES.has(tok)) {
+      el.classList.add(`vss-${tok}`);
+      if (tok === 'tile') spotlight = true;
+    } else if (tok === 'spotlight') {
+      spotlight = true;
+    } else if (tok === 'tilt') {
+      tilt = true;
+    } else if (tok === 'ripple') {
+      ripple = true;
+    } else if (tok === 'dark' || tok === 'light') {
+      el.setAttribute('data-vss-theme', tok);
+    } else if (tok.startsWith('c:') || tok.startsWith('accent:')) {
+      const color = tok.slice(tok.indexOf(':') + 1).trim();
+      if (color) {
+        el.style.setProperty('--c', color);
+        el.style.setProperty('--vss-c', color);
+      }
+    }
+  }
+
+  if (spotlight || tilt || ripple) {
+    initVssShader(el, { spotlight, tilt, ripple });
+  }
+}
+
 export function init3DTilt(el: HTMLElement): void {
   if ((el as any)._hasTilt) return;
   (el as any)._hasTilt = true;
@@ -569,12 +705,28 @@ export function initVibe(root: HTMLElement | Document): void {
   const splitEls = (root.querySelectorAll ? root.querySelectorAll('[hx-vibe-split]') : []) as NodeListOf<HTMLElement>;
   splitEls.forEach(initSplitText);
 
-  // Unified `hx-vibe` decorative & kinetic scopes (`pageflip`, `aura`, `shine`)
+  // Unified `hx-vibe` decorative & kinetic scopes (`pageflip`, `aura`, `shine`, `spotlight`, `tilt`, `ripple`)
   root.querySelectorAll?.('[hx-vibe]').forEach((el: any) => {
     const v = el.getAttribute('hx-vibe') || '';
     if (v.includes('pageflip')) initPageFlip(el);
     if (v.includes('aura')) el.classList.add('shadow-[0_0_24px_rgba(99,102,241,0.35)]');
     if (v.includes('shine')) el.classList.add('ring-1', 'ring-indigo-400/50');
+    const spot = v.includes('spotlight');
+    const tilt = v.includes('tilt');
+    const rip = v.includes('ripple');
+    if (spot || tilt || rip) {
+      initVssShader(el, { spotlight: spot, tilt, ripple: rip });
+    }
+  });
+
+  // Declarative .vss surface + shader bindings
+  root.querySelectorAll?.('[hx-vss]').forEach((el: any) => initVssAttribute(el));
+  root.querySelectorAll?.('[hx-vibe-spotlight], [hx-vibe-ripple]').forEach((el: any) => {
+    initVssShader(el, {
+      spotlight: el.hasAttribute('hx-vibe-spotlight'),
+      tilt: el.hasAttribute('hx-vibe-tilt'),
+      ripple: el.hasAttribute('hx-vibe-ripple'),
+    });
   });
 
   // New HxVibe Primitives
@@ -598,6 +750,11 @@ export const HxVibe = {
   flip,
   SpringSolver,
   init3DTilt,
+  initVssShader,
+  initVssAttribute,
+  setTheme: setVssTheme,
+  openSheet: openVssSheet,
+  closeSheet: closeVssSheet,
   initMagnetic,
   initSplitText,
   initPageFlip,
@@ -628,6 +785,11 @@ if (typeof window !== 'undefined') {
       }
     });
   }
+
+  document.addEventListener('htmx:after:process', (ev: any) => {
+    const elt = ev?.detail?.elt || ev?.target;
+    if (elt && elt instanceof HTMLElement) initVibe(elt);
+  });
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {

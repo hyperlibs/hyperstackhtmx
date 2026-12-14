@@ -50,7 +50,8 @@ function buildSidebar(active: string): string {
   const isHyperformats = active === "__hyperformats__";
   let html = `<div class="mb-4 space-y-1"><a href="/docs/components" class="block rounded-md px-3 py-1.5 text-sm ${isOverview ? 'bg-accent font-semibold text-accent-foreground' : 'text-foreground font-medium hover:bg-accent/50'} transition-colors">Overview &amp; Benchmark (vs Shadcn)</a>`;
   html += `<a href="/docs/vs-tanstack" class="block rounded-md px-3 py-1.5 text-sm ${isVsTanstack ? 'bg-accent font-semibold text-accent-foreground' : 'text-foreground font-medium hover:bg-accent/50'} transition-colors">Capabilities: vs TanStack</a>`;
-  html += `<a href="/docs/hyperformats" class="block rounded-md px-3 py-1.5 text-sm ${isHyperformats ? 'bg-accent font-semibold text-accent-foreground' : 'text-foreground font-medium hover:bg-accent/50'} transition-colors">Hyperformats: .fx &amp; .mx Guide</a></div>`;
+  html += `<a href="/docs/hyperformats" class="block rounded-md px-3 py-1.5 text-sm ${isHyperformats ? 'bg-accent font-semibold text-accent-foreground' : 'text-foreground font-medium hover:bg-accent/50'} transition-colors">Hyperformats: .fx, .mx &amp; .vss</a>`;
+  html += `<a href="/vibe/uikit" class="block rounded-md px-3 py-1.5 text-sm text-indigo-600 font-semibold hover:bg-accent/50 transition-colors">✨ Vibe UIKit Studio</a></div>`;
   html += `<div class="mb-6"><h4 class="mb-2 px-3 text-sm font-semibold tracking-tight">Getting Started</h4><div class="space-y-1">`;
   html += GETTING_STARTED.map(c => {
     const isActive = c === active;
@@ -554,6 +555,10 @@ const server = Bun.serve({
       return new Response(Bun.file("views/app-mobile.html"), { headers: { "Content-Type": "text/html; charset=utf-8" } });
     }
 
+    if (url.pathname === "/vibe/uikit" || url.pathname === "/uikit") {
+      return new Response(Bun.file("views/vibe-uikit.html"), { headers: { "Content-Type": "text/html; charset=utf-8" } });
+    }
+
     // Distinct URLs for Bio App, Tabs & Deep-link Control
     if (url.pathname === "/app/bio" || url.pathname === "/demo/bio" || url.pathname === "/bio" || url.pathname === "/app-bio" || url.pathname.startsWith("/bio/") || url.pathname.startsWith("/demo/bio/")) {
       return new Response(Bun.file("views/app-bio.html"), { headers: { "Content-Type": "text/html; charset=utf-8" } });
@@ -769,7 +774,7 @@ const server = Bun.serve({
       if (url.pathname.endsWith(".js")) contentType = "application/javascript";
       else if (url.pathname.endsWith(".css")) contentType = "text/css";
       else if (url.pathname.endsWith(".json")) contentType = "application/json";
-      else if (url.pathname.endsWith(".fx") || url.pathname.endsWith(".mx") || url.pathname.endsWith(".txt")) contentType = "text/plain; charset=utf-8";
+      else if (url.pathname.endsWith(".fx") || url.pathname.endsWith(".mx") || url.pathname.endsWith(".vss") || url.pathname.endsWith(".txt")) contentType = "text/plain; charset=utf-8";
       else if (url.pathname.endsWith(".html")) contentType = "text/html; charset=utf-8";
       else if (url.pathname.endsWith(".png")) contentType = "image/png";
       else if (url.pathname.endsWith(".svg")) contentType = "image/svg+xml";

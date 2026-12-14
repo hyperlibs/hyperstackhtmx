@@ -289,11 +289,27 @@ tab: overview
             return new Response(Bun.file(overview), { headers: { "Content-Type": "text/html; charset=utf-8" } });
           }
         }
+        if (url.pathname === "/vibe/uikit" || url.pathname === "/vibe/uikit/") {
+          const uikitView = path.join(process.cwd(), "views", "vibe-uikit.html");
+          if (existsSync(uikitView)) {
+            return new Response(Bun.file(uikitView), { headers: { "Content-Type": "text/html; charset=utf-8" } });
+          }
+        }
+        if (url.pathname === "/styles.css") {
+          const outCss = path.join(process.cwd(), "public", "styles", "output.css");
+          if (existsSync(outCss)) {
+            return new Response(Bun.file(outCss), { headers: { "Content-Type": "text/css; charset=utf-8" } });
+          }
+        }
 
         if (url.pathname.startsWith("/")) {
           const filePath = path.join(process.cwd(), "public", url.pathname);
           if (existsSync(filePath)) {
-            const type = url.pathname.endsWith(".js") ? "application/javascript" : "text/plain";
+            const type = url.pathname.endsWith(".js")
+              ? "application/javascript"
+              : url.pathname.endsWith(".css")
+              ? "text/css"
+              : "text/plain";
             return new Response(Bun.file(filePath), { headers: { "Content-Type": type } });
           }
         }
@@ -638,6 +654,66 @@ tab: overview
       expect(mxGridOk.firstItem).toBe("Aspirin | 75mg");
       expect(mxGridOk.mgMode).toBe("metagrid-ext");
       expect(mxGridOk.mgPageSize).toBe(12);
+    } finally {
+      cdp.close();
+    }
+  });
+
+  test("12. /vibe/uikit/ switches viewports, morphism surfaces, themes, GPU pointer vars, and bottom sheet", async () => {
+    const cdp = await newSession();
+    try {
+      await cdp.goto(`${baseUrl}/vibe/uikit/`);
+      await cdp.waitFor(() => document.querySelectorAll('[hx-vibe="spotlight tilt ripple"].vss-tile').length === 9);
+
+      const uikitCheck = await cdp.eval(async () => {
+        const tick = () => new Promise((r) => setTimeout(r, 25));
+        const frame = document.getElementById("uikit-device-frame") as HTMLElement;
+        const card = document.querySelector("[data-surface-target]") as HTMLElement;
+
+        (document.querySelector('[data-device-btn="tab-p"]') as HTMLElement).click();
+        await tick();
+        const tabClass = frame.className;
+
+        (document.querySelector('[data-surface-btn="neo"]') as HTMLElement).click();
+        await tick();
+        const hasNeo = card.classList.contains("vss-neo");
+
+        (document.querySelector('[data-uikit-theme="light"]') as HTMLElement).click();
+        await tick();
+        const themeAfter = document.documentElement.getAttribute("data-theme");
+
+        const firstTile = document.querySelector('[hx-vibe="spotlight tilt ripple"].vss-tile') as HTMLElement;
+        const rect = firstTile.getBoundingClientRect();
+        firstTile.dispatchEvent(new PointerEvent("pointermove", {
+          bubbles: true,
+          clientX: rect.left + rect.width * 0.75,
+          clientY: rect.top + rect.height * 0.25,
+          pointerType: "mouse",
+        }));
+        const spotX = firstTile.style.getPropertyValue("--vss-mx");
+        const tiltY = firstTile.style.getPropertyValue("--vss-ry");
+
+        firstTile.dispatchEvent(new PointerEvent("pointerdown", {
+          bubbles: true,
+          clientX: rect.left + rect.width * 0.5,
+          clientY: rect.top + rect.height * 0.5,
+        }));
+        const hasRip = firstTile.querySelectorAll(".vss-rip").length >= 1;
+
+        firstTile.click();
+        await tick();
+        const sheetOpen = (document.getElementById("uikit-call-sheet") as HTMLDialogElement).open;
+
+        return { tabClass, hasNeo, themeAfter, spotX, tiltY, hasRip, sheetOpen };
+      });
+
+      expect(uikitCheck.tabClass).toContain("max-w-[820px]");
+      expect(uikitCheck.hasNeo).toBe(true);
+      expect(uikitCheck.themeAfter).toBe("light");
+      expect(uikitCheck.spotX).toMatch(/^\d+\.\d%$/);
+      expect(uikitCheck.tiltY).toMatch(/deg$/);
+      expect(uikitCheck.hasRip).toBe(true);
+      expect(uikitCheck.sheetOpen).toBe(true);
     } finally {
       cdp.close();
     }

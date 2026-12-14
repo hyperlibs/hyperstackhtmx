@@ -1,0 +1,15 @@
+@meta
+name: grammar-spec-guard
+canonicalTwin: .agents/skills/grammar-spec-guard/SKILL.md
+
+# Grammar & Spec Synchronization Guard
+
+## Five Synchronized Layers | @model GrammarSyncLayer
+
+| layer | target_files | requirement |
+| --- | --- | --- |
+| 1. Runtime & Typo Guard | `src/*.ts`, `src/htmx-bolt.ts` (`KNOWN_ATTRIBUTES`) | Implement DOM scanner (`htmx.registerExtension`), register `hx-*`, verify 0 `eval()` / `new Function()` |
+| 2. Canonical Schema | `schema/hyperstack.mx`, `schema/hyperstack.json` | Add `@model DirectiveSpec` / `ElementSpec` rows and run `--sync-json` |
+| 3. Contract Linter & Types | `scripts/check-contracts.ts`, `src/types.d.ts`, `src/index.ts` | Keep prefixes, TypeScript interfaces, and exports aligned |
+| 4. Regression Tests | `tests/*.test.ts`, `go/components/*_test.go` | Cover valid parsing, CSS/output artifacts, and `@diag` error codes |
+| 5. Agent & User Docs | `llms.txt`, `README.mx`, `README.md`, `docs/*.mx`, `views/` | Only document verified runtime flags and outputs |

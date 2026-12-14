@@ -3,7 +3,7 @@ import { readFileSync, readdirSync, existsSync } from 'fs';
 import { gzipSync } from 'zlib';
 
 /**
- * Keeps docs/BENCHMARKS.md honest.
+ * Keeps docs/BENCHMARKS.mx honest.
  *
  * The footprint table in §1 drifted ~21 KB out of date once (htmx-bolt.js was
  * documented at 85.84 KB while the shipped artifact was 107,637 B), so these
@@ -13,7 +13,7 @@ import { gzipSync } from 'zlib';
  * because zlib output can shift a few bytes across Bun/zlib versions.
  */
 
-const DOC_PATH = 'docs/BENCHMARKS.md';
+const DOC_PATH = 'docs/BENCHMARKS.mx';
 const GZIP_TOLERANCE = 0.05;
 
 const doc = readFileSync(DOC_PATH, 'utf-8');
@@ -51,7 +51,7 @@ function parseIntCell(label: string): number {
   return Number(m[1].replace(/,/g, ''));
 }
 
-describe('BENCHMARKS.md footprint table matches shipped bundles', () => {
+describe('BENCHMARKS.mx footprint table matches shipped bundles', () => {
   test('1. every shipped engine appears in the published table', () => {
     const documented = parseEngineRows().map((r) => r.file);
     const shipped = shippedEngines();
@@ -65,8 +65,8 @@ describe('BENCHMARKS.md footprint table matches shipped bundles', () => {
       const actual = readFileSync('public/' + row.file).length;
       if (actual !== row.raw) {
         throw new Error(
-          `${row.file} is ${actual} B but docs/BENCHMARKS.md publishes ${row.raw} B. ` +
-          'Rebuild and refresh section 1 of docs/BENCHMARKS.md, README.md and llms.txt with the measured sizes.',
+          `${row.file} is ${actual} B but docs/BENCHMARKS.mx publishes ${row.raw} B. ` +
+          'Rebuild and refresh section 1 of docs/BENCHMARKS.mx, README.md/README.mx and llms.txt with the measured sizes.',
         );
       }
     }
@@ -104,17 +104,19 @@ describe('BENCHMARKS.md footprint table matches shipped bundles', () => {
     expect(listed.length).toBe(shippedEngines().length);
   });
 
-  test('6. the README engine table agrees with the published footprint table', () => {
-    const readme = readFileSync('README.md', 'utf-8');
-    const re = /^\|\s*\*\*[^|]*\*\*\s*\|\s*`[^`]+`\s*\|\s*`([\w.-]+\.js)`\s*\|\s*([\d.]+) KB\s*\|/gm;
-    const rows = [...readme.matchAll(re)].map((m) => ({ file: m[1], gzipKb: Number(m[2]) }));
+  test('6. the README.md and README.mx engine tables agree with the published footprint table', () => {
     const published = parseEngineRows();
-    expect(rows.length).toBe(published.length);
-    for (const row of rows) {
-      const doc = published.find((p) => p.file === row.file);
-      expect(doc).toBeTruthy();
-      const expected = Math.round((doc!.gzip / 1024) * 100) / 100;
-      expect(row.gzipKb).toBe(expected);
+    const re = /^\|\s*\*\*[^|]*\*\*\s*\|\s*`[^`]+`\s*\|\s*`([\w.-]+\.js)`\s*\|\s*([\d.]+) KB\s*\|/gm;
+    for (const file of ['README.md', 'README.mx']) {
+      const content = readFileSync(file, 'utf-8');
+      const rows = [...content.matchAll(re)].map((m) => ({ file: m[1], gzipKb: Number(m[2]) }));
+      expect(rows.length).toBe(published.length);
+      for (const row of rows) {
+        const docRow = published.find((p) => p.file === row.file);
+        expect(docRow).toBeTruthy();
+        const expected = Math.round((docRow!.gzip / 1024) * 100) / 100;
+        expect(row.gzipKb).toBe(expected);
+      }
     }
   });
 

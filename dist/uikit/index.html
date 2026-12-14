@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Vibe UIKit — Morphism &amp; All-Device Studio | hyperstackhtmx</title>
+  <script src="/vendor/htmx.min.js"></script>
+  <script src="/htmx-bolt.js"></script>
+  <script src="/htmx-vibe.js"></script>
+  <script src="/appz.js"></script>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="vss-canvas vss-aurora-fixed min-h-dvh antialiased">
+  <div id="uikit-root"
+       hx-ext="reactive"
+       class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-6">
+    <script type="application/json" hx-state>
+      {
+        "theme": "dark",
+        "surface": "glass",
+        "device": "mob-p",
+        "bezel": true,
+        "callTab": "calls",
+        "selectedCodeLabel": "Code blue",
+        "selectedCodeColor": "#1d4ed8",
+        "roomInput": "Room 208",
+        "ringing": false,
+        "ringTitle": "Code blue",
+        "ringRoom": "ICU Bed 4",
+        "ringFrom": "Nurse Station · Triage",
+        "codeTab": "html",
+        "activeCalls": [
+          { "id": "c1", "label": "Nurse call", "color": "#0f766e", "room": "Room 208", "from": "Ward B", "acks": 2 },
+          { "id": "c2", "label": "Pharmacy call", "color": "#15803d", "room": "ICU Bed 4", "from": "Dr. Patel", "acks": 1 }
+        ]
+      }
+    </script>
+
+    <!-- Top Navigation Bar -->
+    <header class="vss-glass px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="/" class="flex items-center gap-2 font-bold tracking-tight text-base">
+          <span class="w-8 h-8 rounded-xl vss-tile flex items-center justify-center font-black text-sm" style="--c:#6366f1;--vss-c:#6366f1">H</span>
+          <span>hyperstackhtmx</span>
+        </a>
+        <span class="text-xs font-mono px-2.5 py-0.5 rounded-full border border-white/25 bg-white/10 font-bold">/vibe/uikit</span>
+      </div>
+
+      <nav class="flex flex-wrap items-center gap-3 text-xs font-medium">
+        <a href="/docs/hyperformats/" class="vss-chip hover:opacity-80">Formats (.vss/.fx/.mx)</a>
+        <a href="/styles/tailwind.vss" target="_blank" class="vss-chip hover:opacity-80">tailwind.vss</a>
+        <a href="/styles/hyperstack.vss" target="_blank" class="vss-chip hover:opacity-80">hyperstack.vss</a>
+        <a href="/demo/" class="vss-chip hover:opacity-80">Demos Hub</a>
+        <a href="/docs/components/" class="vss-chip hover:opacity-80">167 Components</a>
+      </nav>
+    </header>
+
+    <!-- Studio Hero & Controls -->
+    <section class="vss-glass p-6 space-y-5">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="space-y-1.5 max-w-3xl">
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
+            Vibe UIKit — Agency-Grade Morphism &amp; All-Device Studio
+          </h1>
+          <p class="text-sm opacity-80 leading-relaxed">
+            Zero React. Zero external component kits. Compiled from <code class="font-mono">styles/hyperstack.vss</code> + <code class="font-mono">styles/tailwind.vss</code> into static CSS variables + GPU pointer shaders (<code class="font-mono">htmx-vibe.js</code>) with 1:1 Go DSL parity (<code class="font-mono">go/components/vibe_uikit.go</code>).
+          </p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="vss-pill-tabs">
+            <button type="button" class="vss-tab text-xs"
+                    hx-action="$theme('dark'); theme = 'dark'"
+                    hx-class="{ 'active': theme === 'dark' }"
+                    data-uikit-theme="dark">Dark Mesh</button>
+            <button type="button" class="vss-tab text-xs"
+                    hx-action="$theme('light'); theme = 'light'"
+                    hx-class="{ 'active': theme === 'light' }"
+                    data-uikit-theme="light">Light Mesh</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Morphism Family + Viewport Matrix Controls -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-2 border-t border-white/15">
+        <div class="space-y-2">
+          <div class="text-[11px] font-mono uppercase tracking-wider opacity-75">Surface Morphism Family</div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="vss-btn text-xs" hx-action="surface = 'glass'" hx-class="{ 'vss-btn-pri': surface === 'glass' }" data-surface-btn="glass">Glassmorphism</button>
+            <button type="button" class="vss-btn text-xs" hx-action="surface = 'neo'" hx-class="{ 'vss-btn-pri': surface === 'neo' }" data-surface-btn="neo">Neomorphism</button>
+            <button type="button" class="vss-btn text-xs" hx-action="surface = 'clay'" hx-class="{ 'vss-btn-pri': surface === 'clay' }" data-surface-btn="clay">Claymorphism</button>
+            <button type="button" class="vss-btn text-xs" hx-action="surface = 'obsidian'" hx-class="{ 'vss-btn-pri': surface === 'obsidian' }" data-surface-btn="obsidian">Obsidian HUD</button>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-[11px] font-mono uppercase tracking-wider opacity-75">All-Device Viewport Compatibility</div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" class="vss-btn text-xs" hx-action="device = 'mob-p'" hx-class="{ 'vss-btn-pri': device === 'mob-p' }" data-device-btn="mob-p">Mob-P (390px)</button>
+            <button type="button" class="vss-btn text-xs" hx-action="device = 'mob-h'" hx-class="{ 'vss-btn-pri': device === 'mob-h' }" data-device-btn="mob-h">Mob-H (780px)</button>
+            <button type="button" class="vss-btn text-xs" hx-action="device = 'tab-p'" hx-class="{ 'vss-btn-pri': device === 'tab-p' }" data-device-btn="tab-p">Tab-P (820px)</button>
+            <button type="button" class="vss-btn text-xs" hx-action="device = 'os-h'" hx-class="{ 'vss-btn-pri': device === 'os-h' }" data-device-btn="os-h">OS-H (1024px)</button>
+            <button type="button" class="vss-btn text-xs" hx-action="device = 'desktop'" hx-class="{ 'vss-btn-pri': device === 'desktop' }" data-device-btn="desktop">Desktop (100%)</button>
+            <button type="button" class="vss-chip text-xs" hx-action="bezel = !bezel">
+              <span hx-text="bezel ? 'Safe-Area Bezel: ON' : 'Safe-Area Bezel: OFF'">Safe-Area Bezel: ON</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- All-Device Live Stage + Hospital Call Flagship Proof -->
+    <section class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-bold tracking-tight">Live Device Preview — Interactive Hospital Call Deck (.vss + HTMX 4)</h2>
+          <p class="text-xs opacity-75">Hover tiles for real-time radial spotlight + 3D perspective tilt, tap for ripple feedback, open the spring bottom sheet, or test full-screen radar pulsing alert.</p>
+        </div>
+        <button type="button" class="vss-btn vss-btn-pri text-xs"
+                hx-action="ringTitle = 'Code blue'; ringRoom = 'ICU Bed 4'; ringFrom = 'Nurse Station · Live Test'; ringing = true; $sound('ping')">
+          Trigger Radar Alert Ring
+        </button>
+      </div>
+
+      <!-- Simulated Responsive Viewport Wrapper -->
+      <div class="flex justify-center py-2">
+        <div id="uikit-device-frame"
+             hx-class="{
+               'max-w-[390px]': device === 'mob-p',
+               'max-w-[780px]': device === 'mob-h',
+               'max-w-[820px]': device === 'tab-p',
+               'max-w-[1024px]': device === 'os-h',
+               'max-w-full': device === 'desktop',
+               'rounded-[36px] p-3 border-2 border-white/25 shadow-2xl': bezel,
+               'rounded-2xl': !bezel
+             }"
+             class="w-full max-w-[390px] vss-aurora transition-all duration-300 mx-auto">
+
+          <!-- Optional Device Status Strip -->
+          <div hx-show="bezel" class="flex items-center justify-between px-4 py-1.5 text-[11px] font-mono opacity-80">
+            <span>09:41 · AppzOS</span>
+            <span class="px-3 py-0.5 rounded-full bg-black/40 border border-white/20 text-[10px]" hx-text="device.toUpperCase()">MOB-P</span>
+            <span>5G • 98%</span>
+          </div>
+
+          <!-- Inner Hospital Call App Shell -->
+          <app-shellui class="block p-3 sm:p-4 space-y-4">
+            <header class="flex items-center justify-between gap-3">
+              <div>
+                <div class="text-lg font-bold leading-tight">Hospital Call</div>
+                <div class="text-xs opacity-70">Ward 4B · Staff Paging</div>
+              </div>
+              <nav class="vss-pill-tabs">
+                <button type="button" class="vss-tab text-xs" hx-action="callTab = 'calls'" hx-class="{ 'active': callTab === 'calls' }">Calls</button>
+                <button type="button" class="vss-tab text-xs" hx-action="callTab = 'admin'" hx-class="{ 'active': callTab === 'admin' }">Admin</button>
+              </nav>
+            </header>
+
+            <!-- Calls Tab -->
+            <div hx-show="callTab === 'calls'" class="space-y-4">
+              <div class="grid grid-cols-3 gap-2.5" style="perspective:900px">
+                <button type="button" class="vss-tile aspect-square flex flex-col justify-end items-start p-3 text-left cursor-pointer" style="--c:#0f766e;--vss-c:#0f766e"
+                        hx-vibe="spotlight tilt ripple"
+                        hx-action="selectedCodeLabel = 'Nurse call'; selectedCodeColor = '#0f766e'; $sheet('#uikit-call-sheet', true)">
+                  <span class="vss-icon-badge mb-auto"><svg viewBox="0 0 24 24" class="w-4 h-4 fill-white"><path d="M12 22a2 2 0 002-2h-4a2 2 0 002 2zm6-6v-5c0-3.1-1.6-5.6-4.5-6.3V4a1.5 1.5 0 00-3 0v.7C7.6 5.4 6 7.9 6 11v5l-2 2v1h16v-1z"/></svg></span>
+                  <small class="text-[11px] opacity-90 relative">Call</small>
+                  <b class="text-sm sm:text-base leading-tight relative">Nurse</b>
+                </button>
+
+                <button type="button" class="vss-tile aspect-square flex flex-col justify-end items-start p-3 text-left cursor-pointer" style="--c:#1d4ed8;--vss-c:#1d4ed8"
+                        hx-vibe="spotlight tilt ripple"
+                        hx-action="selectedCodeLabel = 'Code blue'; selectedCodeColor = '#1d4ed8'; $sheet('#uikit-call-sheet', true)">
+                  <span class="vss-icon-badge mb-auto"><svg viewBox="0 0 24 24" class="w-4 h-4 fill-white"><path d="M12 21s-7.5-4.8-9.4-9.6A5.4 5.4 0 0112 6.2a5.4 5.4 0 019.4 5.2C19.5 16.2 12 21 12 21z"/></svg></span>
+                  <small class="text-[11px] opacity-90 relative">Code</small>
+                  <b class="text-sm sm:text-base leading-tight relative">Blue</b>
+                </button>
+
+                <button type="button" class="vss-tile aspect-square flex flex-col justify-end items-start p-3 text-left cursor-pointer" style="--c:#b91c1c;--vss-c:#b91c1c"
+                        hx-vibe="spotlight tilt ripple"
+                        hx-action="selectedCodeLabel = 'Code red'; selectedCodeColor = '#b91c1c'; $sheet('#uikit-call-sheet', true)">
+                  <span class="vss-icon-badge mb-auto"><svg viewBox="0 0 24 24" class="w-4 h-4 fill-white"><path d="M12 2s5.5 4.2 5.5 9.6a5.5 5.5 0 01-11 0c0-2 .9-3.4 2-4.4 0 2 .9 3.2 2 3.2C10.5 7.6 10.6 4.6 12 2z"/></svg></span>
+                  <small class="text-[11px] opacity-90 relative">Code</small>
+                  <b class="text-sm sm:text-base leading-tight relative">Red</b>
+                </button>
+
+                <button type="button" class="vss-tile aspect-square flex flex-col justify-end items-start p-3 text-left cursor-pointer" style="--c:#78350f;--vss-c:#78350f"
+                        hx-vibe="spotlight tilt ripple"
+                        hx-action="selectedCodeLabel = 'Code brown'; selectedCodeColor = '#78350f'; $sheet('#uikit-call-sheet', true)">
+                  <span class="vss-icon-badge mb-auto"><svg viewBox="0 0 24 24" class="w-4 h-4 fill-white"><path d="M12 3s6.2 6.6 6.2 11.2a6.2 6.2 0 01-12.4 0C5.8 9.6 12 3 12 3z"/></svg></span>
+                  <small class="text-[11px] opacity-90 relative">Code</small>
+                  <b class="text-sm sm:text-base leading-tight relative">Brown</b>
+                </button>
+
+                <button type="button" class="vss-tile aspect-square flex flex-col justify-end items-start p-3 text-left cursor-pointer" style="--c:#be185d;--vss-c:#be185d"
+                        hx-vibe="spotlight tilt ripple"
+                        hx-action="selectedCodeLabel = 'Code pink'; selectedCodeColor = '#be185d'; $sheet('#uikit-call-sheet', true)">
+                  <span class="vss-icon-badge mb-auto"><svg viewBox="0 0 24 24" class="w-4 h-4 fill-white"><path d="M12 2l8 3v6c0 5-3.4 9-8 11-4.6-2-8-6-8-11V5z"/></svg></span>
+                  <small class="text-[11px] opacity-90 relative">Code</small>
+                  <b class="text-sm sm:text-base leading-tight relative">Pink</b>
+                </button>
+
+                <button type="button" class="vss-tile aspect-square flex flex-col justify-end items-start p-3 text-left cursor-pointer" style="--c:#6d28d9;--vss-c:#6d28d9"
+                        hx-vibe="spotlight tilt ripple"
+                        hx-action="selectedCodeLabel = 'Code purple'; selectedCodeColor = '#6d28d9'; $sheet('#uikit-call-sheet', true)">
+                  <span class="vss-icon-badge mb-auto"><svg viewBox="0 0 24 24" class="w-4 h-4 fill-white"><path d="M12 12a4.2 4.2 0 100-8.4 4.2 4.2 0 000 8.4zM3.5 21a8.5 8.5 0 0117 0z"/></svg></span>
+                  <small class="text-[11px] opacity-90 relative">Code</small>
+                  <b class="text-sm sm:text-base leading-tight relative">Purple</b>
+                </button>
+
+                <button type="button" class="vss-tile aspect-square flex flex-col justify-end items-start p-3 text-left cursor-pointer" style="--c:#a16207;--vss-c:#a16207"
+                        hx-vibe="spotlight tilt ripple"
+                        hx-action="selectedCodeLabel = 'House keeping'; selectedCodeColor = '#a16207'; $sheet('#uikit-call-sheet', true)">
+                  <span class="vss-icon-badge mb-auto"><svg viewBox="0 0 24 24" class="w-4 h-4 fill-white"><path d="M12 2l2.3 6.7L21 11l-6.7 2.3L12 20l-2.3-6.7L3 11l6.7-2.3z"/></svg></span>
+                  <small class="text-[11px] opacity-90 relative">Request</small>
+                  <b class="text-sm sm:text-base leading-tight relative">Housekeeping</b>
+                </button>
+
+                <button type="button" class="vss-tile aspect-square flex flex-col justify-end items-start p-3 text-left cursor-pointer" style="--c:#15803d;--vss-c:#15803d"
+                        hx-vibe="spotlight tilt ripple"
+                        hx-action="selectedCodeLabel = 'Pharmacy call'; selectedCodeColor = '#15803d'; $sheet('#uikit-call-sheet', true)">
+                  <span class="vss-icon-badge mb-auto"><svg viewBox="0 0 24 24" class="w-4 h-4 fill-white"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/></svg></span>
+                  <small class="text-[11px] opacity-90 relative">Call</small>
+                  <b class="text-sm sm:text-base leading-tight relative">Pharmacy</b>
+                </button>
+
+                <button type="button" class="vss-tile aspect-square flex flex-col justify-end items-start p-3 text-left cursor-pointer" style="--c:#334155;--vss-c:#334155"
+                        hx-vibe="spotlight tilt ripple"
+                        hx-action="selectedCodeLabel = 'Admin call'; selectedCodeColor = '#334155'; $sheet('#uikit-call-sheet', true)">
+                  <span class="vss-icon-badge mb-auto"><svg viewBox="0 0 24 24" class="w-4 h-4 fill-white"><path d="M9 3h6a1 1 0 011 1v2h4a1 1 0 011 1v12a1 1 0 01-1 1H4a1 1 0 01-1-1V7a1 1 0 011-1h4V4a1 1 0 011-1zm1 3h4V5h-4z"/></svg></span>
+                  <small class="text-[11px] opacity-90 relative">Call</small>
+                  <b class="text-sm sm:text-base leading-tight relative">Admin</b>
+                </button>
+              </div>
+
+              <!-- Active Calls Feed adapting cleanly to active Surface preset -->
+              <div class="space-y-2.5">
+                <div class="text-xs font-semibold opacity-75">Active Calls (Adapts to Surface Switcher)</div>
+
+                <div class="p-4 vss-call-accent transition-all"
+                     style="--c:#0f766e;--vss-c:#0f766e"
+                     hx-vibe="spotlight"
+                     hx-class="{
+                       'vss-glass': surface === 'glass',
+                       'vss-neo': surface === 'neo',
+                       'vss-clay': surface === 'clay',
+                       'vss-obsidian': surface === 'obsidian'
+                     }"
+                     data-surface-target>
+                  <div class="flex items-start justify-between gap-2 pl-2">
+                    <div>
+                      <div class="font-bold text-sm">Nurse call</div>
+                      <div class="text-xs opacity-80">Ward B · Room 208</div>
+                      <div class="text-[11px] opacity-65 mt-1">Just now · 2 responding</div>
+                    </div>
+                    <span class="vss-dot mt-1" style="--c:#0f766e"></span>
+                  </div>
+                  <div class="flex gap-2 mt-3 pl-2">
+                    <button type="button" class="vss-btn vss-btn-pri text-xs py-1.5 px-3 min-h-0" style="--vss-a:#0f766e;--vss-b:#14b8a6"
+                            hx-action="ringTitle = 'Nurse call'; ringRoom = 'Room 208'; ringFrom = 'Ward B'; ringing = true; $sound('click')">
+                      Inspect Ring
+                    </button>
+                    <button type="button" class="vss-btn text-xs py-1.5 px-3 min-h-0" hx-action="$toast('Resolved Room 208', 'success')">Resolve</button>
+                  </div>
+                </div>
+
+                <div class="p-4 vss-call-accent transition-all"
+                     style="--c:#1d4ed8;--vss-c:#1d4ed8"
+                     hx-vibe="spotlight"
+                     hx-class="{
+                       'vss-glass': surface === 'glass',
+                       'vss-neo': surface === 'neo',
+                       'vss-clay': surface === 'clay',
+                       'vss-obsidian': surface === 'obsidian'
+                     }">
+                  <div class="flex items-start justify-between gap-2 pl-2">
+                    <div>
+                      <div class="font-bold text-sm">Code blue</div>
+                      <div class="text-xs opacity-80">ICU Team · ICU Bed 4</div>
+                      <div class="text-[11px] opacity-65 mt-1">1 min ago · 4 responding</div>
+                    </div>
+                    <span class="vss-dot mt-1" style="--c:#1d4ed8"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Admin Tab -->
+            <div hx-show="callTab === 'admin'" class="space-y-3">
+              <div class="p-4 vss-glass space-y-2.5">
+                <div class="font-bold text-sm">Station Broadcast Channels</div>
+                <div class="flex items-center justify-between text-xs py-1">
+                  <span><span class="vss-dot mr-2" style="--c:#0f766e"></span>Nurse Call</span>
+                  <span class="vss-chip text-[11px]">Active</span>
+                </div>
+                <div class="flex items-center justify-between text-xs py-1">
+                  <span><span class="vss-dot mr-2" style="--c:#1d4ed8"></span>Code Blue</span>
+                  <span class="vss-chip text-[11px]">Priority 1</span>
+                </div>
+                <div class="flex items-center justify-between text-xs py-1">
+                  <span><span class="vss-dot mr-2" style="--c:#b91c1c"></span>Code Red</span>
+                  <span class="vss-chip text-[11px]">Escalation</span>
+                </div>
+              </div>
+            </div>
+          </app-shellui>
+        </div>
+      </div>
+    </section>
+
+    <!-- All 4 Morphism Surface Families Comparison -->
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="vss-glass p-5 space-y-3" hx-vibe="spotlight ripple">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-mono uppercase opacity-75">vss-glass</span>
+          <span class="vss-dot" style="--c:#38bdf8"></span>
+        </div>
+        <h3 class="font-bold text-base">Liquid Glassmorphism</h3>
+        <p class="text-xs opacity-80 leading-relaxed">Frosted <code class="font-mono">blur(22px) saturate(170%)</code> backdrop, top specular bevel highlight, and ambient radial sheen.</p>
+        <button type="button" class="vss-btn text-xs w-full">Frosted Action</button>
+      </div>
+
+      <div class="vss-neo p-5 space-y-3" style="--vss-c:#6366f1">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-mono uppercase opacity-75">vss-neo</span>
+          <span class="vss-dot" style="--c:#818cf8"></span>
+        </div>
+        <h3 class="font-bold text-base">Tactile Neomorphism</h3>
+        <p class="text-xs opacity-80 leading-relaxed">Dual opposing extrusion shadows that press smoothly into <code class="font-mono">vss-neo-inset</code> channels on interaction.</p>
+        <input type="text" readonly value="Tactile Inset Field" class="vss-neo-inset w-full px-3 py-2 text-xs outline-none">
+      </div>
+
+      <div class="vss-clay p-5 space-y-3" style="--c:#ec4899;--vss-c:#ec4899">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-mono uppercase opacity-75">vss-clay</span>
+          <span class="vss-dot" style="--c:#ec4899"></span>
+        </div>
+        <h3 class="font-bold text-base">3D Claymorphism</h3>
+        <p class="text-xs opacity-80 leading-relaxed">Inflated matte silhouette using <code class="font-mono">color-mix()</code> inner rim bounce and chromatic depth drop shadow.</p>
+        <div class="vss-pill-tabs w-full justify-between">
+          <span class="vss-tab active text-xs flex-1 text-center">KPI +24%</span>
+          <span class="vss-tab text-xs flex-1 text-center">Live</span>
+        </div>
+      </div>
+
+      <div class="vss-obsidian p-5 space-y-3 text-slate-100" hx-vibe="spotlight">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-mono uppercase text-indigo-300">vss-obsidian</span>
+          <span class="vss-dot" style="--c:#22c55e"></span>
+        </div>
+        <h3 class="font-bold text-base">Obsidian Spatial HUD</h3>
+        <p class="text-xs text-slate-300 leading-relaxed">High-contrast hairline obsidian bezel crafted for ERP terminals, SCADA controls, and surgical workstations.</p>
+        <button type="button" class="vss-btn vss-btn-pri text-xs w-full">Dispatch Telemetry</button>
+      </div>
+    </section>
+
+    <!-- Code Parity Section: HTML + .vss / Tailwind .vss / Go UIKit DSL -->
+    <section class="vss-glass p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold tracking-tight">Drop-In Authoring Across HTML, Tailwind CSS &amp; Go</h2>
+          <p class="text-xs opacity-75">Copy 1:1 equivalents with zero React, zero Shadcn, and zero Node bundlers in your end app.</p>
+        </div>
+        <div class="vss-pill-tabs">
+          <button type="button" class="vss-tab text-xs" hx-action="codeTab = 'html'" hx-class="{ 'active': codeTab === 'html' }">HTML + .vss</button>
+          <button type="button" class="vss-tab text-xs" hx-action="codeTab = 'tailwind'" hx-class="{ 'active': codeTab === 'tailwind' }">tailwind.vss</button>
+          <button type="button" class="vss-tab text-xs" hx-action="codeTab = 'go'" hx-class="{ 'active': codeTab === 'go' }">Go DSL Parity</button>
+        </div>
+      </div>
+
+      <pre hx-show="codeTab === 'html'" class="vss-obsidian p-4 text-xs font-mono text-slate-100 overflow-x-auto leading-relaxed">&lt;body class="vss-canvas vss-aurora-fixed"&gt;
+  &lt;div class="grid grid-cols-3 gap-3"&gt;
+    &lt;button class="vss-tile p-3" style="--c:#1d4ed8" hx-vibe="spotlight tilt ripple"
+            hx-get="/api/codes/code_blue/dialog" hx-target="#sheet"&gt;
+      &lt;small&gt;Code&lt;/small&gt;&lt;b&gt;Blue&lt;/b&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+  &lt;dialog id="sheet" class="vss-sheet"&gt;...&lt;/dialog&gt;
+&lt;/body&gt;</pre>
+
+      <pre hx-show="codeTab === 'tailwind'" class="vss-obsidian p-4 text-xs font-mono text-slate-100 overflow-x-auto leading-relaxed">/* 1. Include compiled /styles/tailwind.vss (or compile via src/vss-compiler.ts) */
+@import "tailwindcss";
+@import "./vss-generated.css"; /* generated from hyperstack.vss + tailwind.vss */
+
+/* 2. Compose Tailwind layout utilities directly with .vss morphism classes */
+&lt;div class="vss-glass vss-spotlight rounded-3xl p-6 grid md:grid-cols-3 gap-4" hx-vibe="spotlight"&gt;
+  &lt;div class="vss-clay p-4" style="--c:#ec4899"&gt;Ward Telemetry&lt;/div&gt;
+&lt;/div&gt;</pre>
+
+      <pre hx-show="codeTab === 'go'" class="vss-obsidian p-4 text-xs font-mono text-slate-100 overflow-x-auto leading-relaxed">page := components.VibeAppShell(components.VibeShellProps{
+  Title:  "Hospital Call",
+  Theme:  "dark",
+  Aurora: true,
+  Body:   components.VibeTileGrid(codes, 3),
+  Overlays: []components.Component{
+    components.VibeSheetDialog("code-dialog", dialogContent),
+    components.VibePulseOverlay(components.VibePulseOverlayProps{
+      ID: "ring", Title: "Code blue", Subtitle: "ICU Bed 4", Color: "#1d4ed8",
+    }),
+  },
+})</pre>
+    </section>
+
+    <!-- Native Spring Bottom-Sheet Dialog -->
+    <dialog id="uikit-call-sheet" class="vss-sheet">
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="vss-dot" hx-style="{ background: selectedCodeColor }"></span>
+            <h3 class="text-xl font-bold" hx-text="selectedCodeLabel">Code blue</h3>
+          </div>
+          <button type="button" class="vss-chip text-xs"
+                  hx-action="$sheet('#uikit-call-sheet', false)">Close</button>
+        </div>
+
+        <div class="space-y-2">
+          <label class="text-xs font-semibold uppercase tracking-wider opacity-75">Room or Location</label>
+          <input id="uikit-room-input" type="text" class="vss-input" hx-model="roomInput" placeholder="Room 208">
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            <button type="button" class="vss-chip text-xs" hx-action="roomInput = 'Room 208'">Room 208</button>
+            <button type="button" class="vss-chip text-xs" hx-action="roomInput = 'ICU Bed 4'">ICU Bed 4</button>
+            <button type="button" class="vss-chip text-xs" hx-action="roomInput = 'ER Bay 2'">ER Bay 2</button>
+            <button type="button" class="vss-chip text-xs" hx-action="roomInput = 'Trauma 1'">Trauma 1</button>
+          </div>
+        </div>
+
+        <div class="flex gap-2 pt-2">
+          <button type="button" class="vss-btn vss-btn-pri flex-1"
+                  hx-action="ringTitle = selectedCodeLabel; ringRoom = roomInput || 'Room 208'; ringFrom = 'Nurse Station'; ringing = true; $sheet('#uikit-call-sheet', false); $toast('Alert dispatched to ward', 'info'); $sound('ping')">
+            Send to everyone
+          </button>
+          <button type="button" class="vss-btn"
+                  hx-action="$sheet('#uikit-call-sheet', false)">
+            Cancel
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Fullscreen Pulsing Radar Alert Overlay -->
+    <div id="uikit-ring-overlay"
+         role="alertdialog"
+         aria-live="assertive"
+         class="vss-ring-overlay"
+         hx-class="{ 'on': ringing }"
+         hx-style="{ '--c': selectedCodeColor }">
+      <span class="vss-pr"></span>
+      <span class="vss-pr"></span>
+      <span class="vss-pr"></span>
+      <div class="vss-ring-card space-y-2">
+        <div class="text-xs font-mono uppercase tracking-widest opacity-80">Live Broadcast Alert</div>
+        <div class="text-4xl font-extrabold tracking-tight" hx-text="ringTitle">Code blue</div>
+        <div class="text-3xl font-bold font-mono" hx-text="ringRoom">ICU Bed 4</div>
+        <div class="text-sm opacity-90" hx-text="'from ' + ringFrom">from Nurse Station</div>
+      </div>
+      <div class="flex flex-col gap-2 w-full max-w-sm mt-3 relative">
+        <button type="button" class="vss-btn vss-btn-pri text-base font-bold" style="--vss-a:#ffffff;--vss-b:#e2e8f0;color:#0f172a"
+                hx-action="ringing = false; $toast('Marked responding', 'success'); $sound('success')">
+          I'm responding
+        </button>
+        <button type="button" class="vss-btn text-white text-base"
+                hx-action="ringing = false">
+          Silence
+        </button>
+        <button type="button" class="vss-btn text-white text-base"
+                hx-action="ringing = false; $toast('Call resolved', 'info')">
+          Resolve
+        </button>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

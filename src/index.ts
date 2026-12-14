@@ -10,7 +10,9 @@ export { HxBolt, HyperFX, SignalTracker, SparseMatrix, streamBatch, parseMicroDe
 export type { Channel } from './htmx-bolt';
 export { HxFlash, FlashDatabase, ColumnStore } from './htmx-flash';
 export { HxForm, defaultValidators, defaultMessages, validateInput, initForm, cellTransaction, cellTransactions } from './htmx-form';
-export { HxVibe, FlipManager, initVibe } from './htmx-vibe';
+export { HxVibe, FlipManager, initVibe, initVssShader, initVssAttribute, setVssTheme, openVssSheet, closeVssSheet } from './htmx-vibe';
+export { parseVss, compileVssToCss } from './vss-compiler';
+export type { VssMeta, VssTokenRow, VssSurfaceRow, VssFxRule, ParsedVss, CompileVssOptions } from './vss-compiler';
 export { HxA11y, trapFocus, initRovingTabindex, initMatrixNav, announce, initA11y } from './htmx-a11y';
 export { VirtualScroller, VirtualScroller2D, initVirtual } from './htmx-virtual';
 export { EnterpriseDataGrid, initGrids } from './htmx-grid';

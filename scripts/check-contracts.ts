@@ -209,7 +209,11 @@ function main() {
   const mxFiles = [
     ...collectFiles(path.join(ROOT, "schema"), ".mx"),
     ...collectFiles(path.join(ROOT, "docs"), ".mx"),
-    ...["hmlr.mx", "htmfx.mx", "scope.mx"].map(f => path.join(ROOT, f)).filter(p => fs.existsSync(p)),
+    ...collectFiles(path.join(ROOT, "skills"), ".mx"),
+    ...collectFiles(path.join(ROOT, ".agents"), ".mx"),
+    ...["hmlr.mx", "htmfx.mx", "scope.mx", "README.mx", "AGENTS.mx", "CHANGELOG.mx", "SECURITY.mx"]
+      .map(f => path.join(ROOT, f))
+      .filter(p => fs.existsSync(p)),
   ];
   for (const mf of mxFiles) {
     if (mf === schemaMxPath) continue;

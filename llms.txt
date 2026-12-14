@@ -1,5 +1,5 @@
 # hyperstackhtmx — Hyper Reactive Lean Framework Suite for Humans and AI Agents
-> A hyperreactive, lean hypermedia-first application suite. 79.86 KiB gzipped (`81,773 B`) for all 13 core micro-engines (plus `hy-hook.js` & `hx-users.js` extensions), zero Virtual DOM, zero Node/NPM build step required for app users. Format guide: `/docs/hyperformats/`.
+> A hyperreactive, lean hypermedia-first application suite. 81.21 KiB gzipped (`83,159 B`) for all 13 core micro-engines (plus `hy-hook.js` & `hx-users.js` extensions), zero Virtual DOM, zero Node/NPM build step required for app users. Format guide: `/docs/hyperformats/` • Morphism UIKit: `/vibe/uikit/` • Tailwind bridge: `/styles/tailwind.vss`.
 
 ## 🏛️ Core Philosophy
 1. **Hypermedia First**: HTML is the primary medium over the wire; the server remains the authoritative source of truth.
@@ -11,14 +11,14 @@
 
 ## ⚡ The 13 Micro-Engines
 
-> Sizes are the exact gzipped bytes of the shipped bundles (see `docs/BENCHMARKS.md`); `tests/benchmarks.test.ts` fails if this table drifts.
+> Sizes are the exact gzipped bytes of the shipped bundles (see `docs/BENCHMARKS.mx`); `tests/benchmarks.test.ts` fails if this table drifts.
 
 | Engine | Bundle | Size | Primary Capabilities |
 |---|---|---|---|
-| **HxBolt** | `htmx-bolt.js` | 21.14KB | Signal-based reactive state (`hx-state`), bindings (`hx-text`, `hx-show`, `hx-class`, `hx-style`), 2D sparse matrix (`HxBolt.matrix`), 60fps RAF stream throttle (`hx-stream-batch`). |
+| **HxBolt** | `htmx-bolt.js` | 21.38KB | Signal-based reactive state (`hx-state`), bindings (`hx-text`, `hx-show`, `hx-class`, `hx-style`), 2D sparse matrix (`HxBolt.matrix`), `$sheet`/`$theme` helpers, 60fps RAF stream throttle (`hx-stream-batch`). |
 | **HxFlash** | `htmx-flash.js` | 4.22KB | 0ms in-memory fuzzy search (`hx-flash-search`), JSON + `.mx` ingestion (`hx-flash-src`, `<template hx-flash-row>`), multi-column filters (`hx-flash-filter`), TypedArray ColumnStore (`HxFlash.createColumnStore`). |
 | **HxForm** | `htmx-form.js` | 3.88KB | Declarative validation pipes (`hx-validate`), multi-step wizard (`hx-wizard`), cascading fields (`hx-depends`), cell transactions (`cellTransaction`). |
-| **HxVibe** | `htmx-vibe.js` | 5.87KB | 60fps FLIP layout animation (`hx-vibe-flip`), 3D card tilt (`hx-vibe-card`), magnetic cursor snapping (`hx-vibe-magnetic`), physics shockwave (`hx-vpx-blast`), `hx-component` & `hx-blips`. |
+| **HxVibe** | `htmx-vibe.js` | 6.98KB | 60fps FLIP layout animation (`hx-vibe-flip`), GPU `.vss` cursor shaders (`--vss-mx/--vss-my/--vss-rx/--vss-ry`), `hx-vss` (`glass`/`neo`/`clay`/`obsidian`/`tile`/`aurora`), `hx-vibe="spotlight tilt ripple"`, `$sheet`/`$theme`, `hx-component` & `hx-blips`. |
 | **HxA11y** | `htmx-a11y.js` | 2.35KB | WAI-ARIA focus trapping (`hx-trap-focus`), roving tabindex (`hx-roving`), 2D matrix navigation (`hx-matrix-nav`, `Shift+Arrow` range selection). |
 | **HxVirtual** | `htmx-virtual.js` | 2.61KB | 1D & 2D bi-directional viewport windowing (`hx-virtual`, `hx-virtual-2d`), pinned sticky left/right columns (`hx-pinned-left`), 100k+ row recycling. |
 | **HxGrid** | `htmx-grid.js` | 9.88KB | Enterprise Data Grid (`<div hx-grid>`) & MetaGrid (`<meta-grid>`), inline/external `.fx` policy (`hx-fx`), `.mx`/JSON `hx-grid-src`, pagination, CSV export. |
@@ -79,6 +79,8 @@
 - `$focus(selector)`: Moves keyboard focus.
 - `$toggle('propertyName')`: Inverts boolean state.
 - `$undo()` / `$redo()`: State history travel.
+- `$sheet('#id', true|false)`: Open/close `<dialog class="vss-sheet">` bottom sheet modal cleanly.
+- `$theme('dark'|'light'|'auto')`: Switch adaptive `.vss` light/dark theme tokens.
 - `$exportCSV('#grid', 'data.csv')`: Client-side CSV download.
 
 ---
@@ -108,19 +110,13 @@
 </head>
 <body class="p-8 bg-background text-foreground">
 
-  <!-- Reactive Counter & Toast Card -->
-  <div class="max-w-md p-6 border rounded-xl bg-card shadow-sm space-y-4"
-       hx-state='{ "count": 0, "starred": false }'>
-    
-    <h2 class="text-xl font-bold">Hyperstack Reactive Card</h2>
-    <p class="text-sm text-muted-foreground">Count: <span hx-text="count" class="font-mono font-bold">0</span></p>
-
+  <!-- Morphism Glass Card with Aurora Mesh & Cursor Spotlight -->
+  <div class="max-w-md vss-glass p-6 space-y-4" hx-vibe="spotlight" hx-state='{ "count": 0, "starred": false }'>
+    <h2 class="text-xl font-bold">Hyperstack Morphism Card</h2>
+    <p class="text-sm opacity-80">Count: <span hx-text="count" class="font-mono font-bold">0</span></p>
     <div class="flex gap-2">
-      <button hx-action="count++; $sound('click')" class="px-3 py-1.5 bg-primary text-primary-foreground rounded-md text-sm">
-        Increment
-      </button>
-      <button hx-action="$toggle('starred'); $toast(starred ? 'Starred!' : 'Unstarred', 'info'); $sound('ping')" 
-              class="px-3 py-1.5 border rounded-md text-sm">
+      <button hx-action="count++; $sound('click')" hx-vibe="ripple" class="vss-btn vss-btn-pri text-sm">Increment</button>
+      <button hx-action="$toggle('starred'); $toast(starred ? 'Starred!' : 'Unstarred', 'info'); $sound('ping')" hx-vibe="ripple" class="vss-btn text-sm">
         <span hx-text="starred ? '★ Starred' : '☆ Star'">☆ Star</span>
       </button>
     </div>
@@ -132,7 +128,7 @@
 
 
 ## AI-Agent Boundary & Hybrid Stack Rules (Non-Negotiable)
-- **Zero App TypeScript / External UI Kits**: Applications built ON `hyperstackhtmx` contain **ZERO `.ts`**, **ZERO `.jsx`/`.tsx`**, **ZERO JS build steps**, and **ZERO external UI kits** (no Shadcn, MUI, Chakra, DaisyUI). Compose strictly from `hyperstackhtmx`'s 167 UI components (+ 6 architecture guides in `views/components/`), 57 Go DSL constructors (`go/components/`), `.mx` configs/schemas, and `.fx` policies (see `/docs/hyperformats/`).
+- **Zero App TypeScript / External UI Kits**: Applications built ON `hyperstackhtmx` contain **ZERO `.ts`**, **ZERO `.jsx`/`.tsx`**, **ZERO JS build steps**, and **ZERO external UI kits** (no Shadcn, MUI, Chakra, DaisyUI). Compose from `.vss` Morphism surfaces (`vss-glass`, `vss-neo`, `vss-clay`, `vss-obsidian`, `vss-tile`, `vss-aurora`, `styles/tailwind.vss`, `/vibe/uikit/`), `hyperstackhtmx`'s 167 UI components, Go DSL (`go/components/vibe_uikit.go`), `.mx` configs/docs/schemas, and `.fx` policies.
 - **HTMX 4.0+ Native Only**: Target HTMX `4.0+` (`htmx.registerExtension`, `htmx:before:request`, `htmx:after:request`, `htmx:after:process`, `htmx:response:error`, `htmx:error`). Never use HTMX 2 `defineExtension` or `htmx:afterOnLoad` / `htmx:afterProcessNode`.
 - **Hybrid `hyperstackhtmx + Go` Backend (Bypassable)**: Go (`go/hyperstack` + `go/components`) provides the integrated full-stack router, middleware, CSRF/RBAC, SSE streaming, and `//go:embed` single binary, while remaining 100% bypassable with Python, PHP, .NET, Rust, Flutter, Swift, or any HTML server.
 

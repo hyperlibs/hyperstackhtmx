@@ -1,0 +1,15 @@
+@meta
+name: pairwise-testing
+canonicalTwin: .agents/skills/pairwise-testing/SKILL.md
+
+# Pairwise Combinatorial Testing (PyPICT Pattern)
+
+## Interaction Axes | @model PairwiseMatrix
+
+| domain | axis_name | parameter_values |
+| --- | --- | --- |
+| Client & Offline | Action | `GET (hx-cache)`, `POST (mutation)`, `hx-prefetch`, `hx-state action` |
+| Client & Offline | Connectivity | `online`, `offline`, `drop-mid-request`, `409 Conflict` |
+| Client & Offline | RBAC Modifier | `hx-role.hide`, `hx-role.disable`, `hx-role.redact`, `hx-can` |
+| UIKit & Morphism | Surface x Theme | `(glass, neo, clay, obsidian)` x `(dark, light)` x `(mob-p, tab-p, os-h, desktop)` |
+| Go Server | Auth x Caller x CSRF | `(guest, signed cookie, revoked, tampered)` x `(GET, HX-Request, JSON)` x `(valid, missing)` |

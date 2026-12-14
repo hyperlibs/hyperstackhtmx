@@ -1,0 +1,31 @@
+@meta
+title: HYPERSTACKHTMX Agentic Builder & Maintainer Directives
+scope: agent-directives
+canonicalTwin: AGENTS.md
+enforce: check:contracts
+
+# `hyperstackhtmx` — Agentic Builder & Maintainer Directives
+
+> Companion canonical `.mx` specification for `AGENTS.md` (retained only where agent hosts autoload `AGENTS.md`).
+
+## 1. Non-Negotiable Architecture | @model AgentInvariant
+
+| rule_id | boundary | constraint | verification |
+| --- | --- | --- | --- |
+| ZERO_NODE_NPM | Maintainers + End Apps | Never run node/npm/npx/yarn; maintainers use bun + go only; user apps need zero bundler | CI workflow + package scripts |
+| ZERO_VDOM_SHADCN | End Applications | Zero React/Vue/Angular/Svelte and zero external kits (Shadcn/MUI/Chakra/DaisyUI); use built-in `.vss` UIKit + components | App authoring boundary |
+| HTMX4_ONLY | Client Runtime | Target HTMX 4 (`registerExtension`, `fetch()`, colon events `htmx:before:request`, `htmx:after:process`, `htmx:after:request`) | Zero HTMX 2 shims |
+| NO_APP_TS | User Applications | Apps author Go + HTML (`hx-*`) + `.fx` + `.mx` + `.vss` (`tailwind.vss`) only; `src/*.ts` reserved for core browser API kernels | `schema/hyperstack.mx` |
+| MX_FIRST_FORMAT | Schemas & Docs | Default to `.mx` for docs (`docs/*.mx`, `CHANGELOG.mx`, `*.mx`) and schemas; retain `.json` / `.md` strictly where external specs mandate them (`package.json`, `manifest.json`, `AGENTS.md`, `SKILL.md`, `README.md`, `SECURITY.md`) | `bun run check:contracts` |
+| VSS_MORPHISM_UI | Styling & UIKit | Author Glass/Neo/Clay/Obsidian surfaces via `styles/hyperstack.vss` / `styles/tailwind.vss` (`vss-*` classes, `hx-vss`, `go/components/vibe_uikit.go`) instead of hand-writing raw CSS | `/vibe/uikit/` |
+
+## 2. 50 / 20 / 15 / 15 Ratio & Trailing Slash Rule
+- Ratio: 50% Hypermedia/Reactive HTML + 20% Go Engine/DSL + 15% Flutter Tree Ergonomics (`VStack`, `HStack`, `AppShell`, `VibeAppShell`) + 15% Kotlin Hardware/Coroutines (`AppzChan`, haptic bridges).
+- Trailing slashes MUST normalize identically across `server.ts`, `server.go`, and `worker.ts`.
+
+## 3. Verification Gates
+1. `bun run typecheck` (`tsc --noEmit` exits 0)
+2. `bun run build` (engines + ESM + `.vss`/Tailwind CSS + static `dist/` + `llms.txt` mirror)
+3. `bun run check:contracts` + `bun run scripts/verify-checksums.ts`
+4. `bun test tests/` (`docs/BENCHMARKS.mx` byte/checksum enforcement) + `./e2e/htmx4-runtime.e2e.ts`
+5. `go vet ./...`, `go test -count=1 ./...`, `go build ./...`, and `go build -o hyperstack-server.exe server.go`

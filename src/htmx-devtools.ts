@@ -186,7 +186,7 @@ export class DiagnosticService {
       target: input.target,
       message: input.message || 'Diagnostic event recorded',
       status: input.status,
-      fixHint: input.fixHint || 'Check diagnostic guidelines in docs/DIAGNOSTICS.md',
+      fixHint: input.fixHint || 'Check diagnostic guidelines in docs/DIAGNOSTICS.mx',
       stack: input.stack
     };
 

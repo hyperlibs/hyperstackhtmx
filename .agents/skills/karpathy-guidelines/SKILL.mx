@@ -1,0 +1,14 @@
+@meta
+name: karpathy-guidelines
+canonicalTwin: .agents/skills/karpathy-guidelines/SKILL.md
+
+# Karpathy Surgical Coding Guidelines
+
+## Four Mandatory Diff Checks | @model KarpathyCheck
+
+| check | rule | enforcement |
+| --- | --- | --- |
+| Zero Silent Assumptions | Read exact symbol definitions & callers before citing or modifying APIs | Never infer HTML/Go parity from docs alone |
+| Surgical Minimum Change | Keep `src/*.ts` compact and zero-dependency; avoid speculative base classes or HTMX 2 shims | Enforced by `docs/BENCHMARKS.mx` + `tests/benchmarks.test.ts` |
+| Adversarial Diff Self-Audit | Grep diffs for dead code, `eval(`, `new Function(`, external CDN links, and stale counts | Log incomplete subsystems honestly in `docs/IMPLEMENTATION_STATUS.mx` |
+| Strict Tooling Boundary | Maintainers run `bun` and `go` only; app authors write HTML (`hx-*`) + Go + `.mx` + `.fx` + `.vss` | Zero Node/NPM/React/external UI kits |

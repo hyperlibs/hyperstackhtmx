@@ -1,10 +1,15 @@
-# 🤖 Machine-Actionable `@diag` Protocol Specification
+@meta
+title: Machine-Actionable @diag Protocol Specification
+scope: diagnostics
+formats: sarif-2.1.0, jsonl, mx
 
-`@diag` is the universal, machine-readable diagnostic and autonomous self-healing protocol across the Hyperlibs ecosystem (`Hyperstack`, `HMLR`, `htmFX`, `.fx`).
+# Machine-Actionable `@diag` Protocol Specification
+
+`@diag` is the universal, machine-readable diagnostic and autonomous self-healing protocol across the Hyperlibs ecosystem (`hyperstackhtmx`, `HMLR`, `htmFX`, `.fx`, `.vss`).
 
 ---
 
-## 📋 Diagnostic Grammar (.mx Format)
+## Diagnostic Grammar (`.mx` Format)
 
 ```mx
 @diag FX-POLICY-004
@@ -28,7 +33,7 @@
 
 ---
 
-## 🎯 Diagnostic Fields & Types
+## Diagnostic Fields & Types | @model DiagFieldSpec
 
 | Field | Type | Description |
 | :--- | :--- | :--- |
@@ -39,14 +44,14 @@
 | **`culprit`** | `string` | The specific property, tool, or AST node that caused the failure. |
 | **`cause`** | `string` | Human and machine-readable explanation of why the check failed. |
 | **`safe_replacement`** | `object` | Structured replacement delta (if an automated fix is possible). |
-| **`confidence`** | `float` | Reliability score ($0.0 \dots 1.0$) of the proposed automated fix. |
+| **`confidence`** | `float` | Reliability score (0.0 to 1.0) of the proposed automated fix. |
 | **`auto_apply`** | `boolean` | Whether a supervisor agent is permitted to apply this fix automatically. |
 
 ---
 
-## 📤 Output Adapters (SARIF & JSONL)
+## Output Adapters (SARIF & JSONL)
 
 The runtime supports exporting diagnostics in standard formats:
-1. **SARIF 2.1.0** (Static Analysis Results Interchange Format): Natively consumed by VS Code, GitHub Actions, and CI security scanners.
+1. **SARIF 2.1.0** (Static Analysis Results Interchange Format): Consumed by VS Code, GitHub Actions, and CI security scanners.
 2. **JSON Lines (JSONL)**: High-speed streaming format for autonomous AI agent repair loops.
 3. **Contract & HUD Output**: Pre-runtime HTML/schema checks via `bun run check:contracts` plus live browser/server telemetry via `@diag` / `Hyperstack.devtools`.

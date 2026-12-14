@@ -1,0 +1,19 @@
+@meta
+title: HMLR DevTools Extension Releases
+scope: extension-releases
+
+# HMLR DevTools Extension Releases
+
+Browser extension distribution archives for **HMLR (HyperMedia Language Runtime & Spatial DevTools)**.
+
+## Downloadable Release Artifacts | @model ReleaseArtifact
+
+| Platform / Browser | Download Link | Format | Description |
+| :--- | :--- | :--- | :--- |
+| **Google Chrome / Chromium** | [`hmlr-v1.0.0.crx`](./hmlr-v1.0.0.crx) | `.crx` archive | Chromium DevTools extension package |
+| **Microsoft Edge & Firefox** | [`hmlr-devtools-v1.0.0.zip`](./hmlr-devtools-v1.0.0.zip) | `.zip` archive | Unpacked extension archive |
+
+## Installation Steps
+1. Extract `hmlr-devtools-v1.0.0.zip` (or load `extension/` directly in Developer mode via `chrome://extensions/` or `edge://extensions/`).
+2. Open DevTools on a `hyperstackhtmx` app (`F12` / `Ctrl+Shift+I`) or use the in-page `Hyperstack.devtools` HUD (`src/htmx-devtools.ts`).
+3. See [../docs/IMPLEMENTATION_STATUS.mx](../docs/IMPLEMENTATION_STATUS.mx) for current extension relay limitations vs shipped in-page `HxDevTools`.

@@ -1,0 +1,16 @@
+@meta
+name: fuzzer-and-reducer
+canonicalTwin: .agents/skills/fuzzer-and-reducer/SKILL.md
+
+# Fuzzer & Minimal Reproducer Workflow
+
+## Adversarial Input Boundaries | @model FuzzBoundary
+
+| subsystem | parser_or_boundary | hostile_test_vectors |
+| --- | --- | --- |
+| `src/htmx-bolt.ts` | `safeEvaluate`, `safeExecuteAction` | Unmatched brackets/quotes, `__proto__`/`constructor` traversal, cycles, pipeline ops |
+| `src/htmx-calc.ts` | `CalcEngine.evaluate`, `evaluateFormulaAst` | Cyclic refs (`=B1+1`), division by zero, unknown funcs, unbalanced parens |
+| `src/vss-compiler.ts` | `parseVss`, `compileVssToCss` | Unclosed `@fx {}`, mismatched pipe columns, empty/malformed `@vss` blocks |
+| `src/mx-table.ts` | `splitMxTableRow`, `parseMxDataRows`, `parseFxPolicy` | Escaped pipes `\|`, trailing `\`, truncated frontmatter |
+| `src/hy-hook.ts` | `HyperFrameCodec.decode` | Truncated `<16B` headers, bad magic, lying `payloadLen` |
+| `go/hyperstack/*.go` | `DecodeToken`, `SafeRedirectTarget`, `UsersHub` | Bit-flipped HMACs, `//evil.com`, `\r\n`, forged `__hs_node`, PII key casing |
