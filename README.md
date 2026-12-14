@@ -1,10 +1,10 @@
-# Hyperstack — The HTMX Platform for Go, Rust, Python & .NET
+# hyperstackhtmx — The HTMX Platform for Go, Rust, Python & .NET
 
 <div align="center">
   <p><strong>A hyperreactive, lean, hypermedia-first frontend platform built natively on HTMX 4 for backend engineers and AI agent swarms.</strong></p>
   <p><em>Zero Virtual DOM. Zero Hydration Mismatches. Zero Node/NPM build step for app users (maintainer builds use Bun &amp; Go).</em></p>
   <p>
-    <a href="https://github.com/hyperlibs/hyperstack/actions/workflows/ci.yml"><img src="https://github.com/hyperlibs/hyperstack/actions/workflows/ci.yml/badge.svg" alt="CI Status"></a>
+    <a href="https://github.com/hyperlibs/hyperstackhtmx/actions/workflows/ci.yml"><img src="https://github.com/hyperlibs/hyperstackhtmx/actions/workflows/ci.yml/badge.svg" alt="CI Status"></a>
     <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/release-v1.2.0-blue?style=flat-square" alt="Release"></a>
     <a href="https://unpkg.com/htmx.org@4.0.0/"><img src="https://img.shields.io/badge/htmx-4.0.0_core-black?style=flat-square&logo=htmx" alt="HTMX 4 Core"></a>
     <a href="https://www.hyperstackhtmx.org"><img src="https://img.shields.io/badge/Cloudflare-Live_Deployment-F38020?logo=cloudflare&style=flat-square" alt="Cloudflare Deployment"></a>
@@ -16,7 +16,7 @@
     <a href="https://www.hyperstackhtmx.org/demo/mobile/"><strong>📱 AppzOS Mobile Simulator</strong></a> &nbsp;•&nbsp; 
     <a href="https://www.hyperstackhtmx.org/docs/"><strong>📖 Documentation</strong></a> &nbsp;•&nbsp; 
     <a href="#-about-us--the-hyperlibs-mission"><strong>👥 About Us</strong></a> &nbsp;•&nbsp; 
-    <a href="https://github.com/hyperlibs/hyperstack"><strong>⭐ GitHub</strong></a>
+    <a href="https://github.com/hyperlibs/hyperstackhtmx"><strong>⭐ GitHub</strong></a>
   </p>
 </div>
 
@@ -24,10 +24,10 @@
 
 > [!IMPORTANT]
 > ### 📢 The Modern Web Without JavaScript Fatigue
-> **Skip Complex JS. Avoid Node.js Bloat. Build with Hyperstack.**  
-> The web was meant to be simple. While single-page apps (SPAs) introduced 500MB `node_modules`, fragile build steps, and hydration mismatches, **Hyperstack** delivers a hyperreactive, zero-build platform that puts power back into your backend. 
+> **Skip Complex JS. Avoid Node.js Bloat. Build with hyperstackhtmx.**  
+> The web was meant to be simple. While single-page apps (SPAs) introduced 500MB `node_modules`, fragile build steps, and hydration mismatches, **hyperstackhtmx** delivers a hyperreactive, zero-build platform that puts power back into your backend. 
 > 
-> Built on top of **HTMX 4**, Hyperstack combines the simplicity of declarative hypermedia with fine-grained signal reactivity, sub-millisecond in-memory columnar search, real-time webhooks, and an enterprise component catalog. Whether you write **Python, Go, C# (.NET), Rust, PHP, or Java**, Hyperstack lets you build high-performance, interactive user interfaces directly from your server with zero client-side glue code.
+> Built on top of **HTMX 4**, `hyperstackhtmx` combines the simplicity of declarative hypermedia with fine-grained signal reactivity, sub-millisecond in-memory columnar search, real-time webhooks, and an enterprise component catalog. Whether you write **Python, Go, C# (.NET), Rust, PHP, or Java**, `hyperstackhtmx` lets you build high-performance, interactive user interfaces directly from your server with zero client-side glue code.
 
 ---
 
@@ -57,14 +57,14 @@ Hyperstack introduces **Hyperhooks (`hy-hook`)**, a declarative hypermedia proto
     <div id="order-list" class="divide-y"></div>
   </div>
   ```
-- **Resilient Mesh Transport**: Connects over Server-Sent Events (SSE) and `BroadcastChannel` cross-tab sync (with WebTransport / WebSocket adapters on the v2.0 roadmap — see [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATION_STATUS.md)).
+- **Resilient Mesh Transport**: Connects over Server-Sent Events (SSE) and `BroadcastChannel` cross-tab sync natively.
 - **Binary Frame Helpers & Go Broker**: Compact binary encode/decode helpers (`encodeFrame` / `decodeFrame`) plus native Go SSE broker via `components.HyHook(...)` and `components.GlobalHyperHookBroker` in `go/components/hy_hook.go`.
 
 ---
 
 ## 📱 `appz` — 4-Layer Mobile OS & Spatial Gaming Stack
 
-For mobile web apps, embedded screens, POS terminals, and spatial gaming HUDs, Hyperstack provides the standardized **`appz`** custom elements:
+For mobile web apps, embedded screens, POS terminals, and spatial gaming HUDs, `hyperstackhtmx` provides the standardized **`appz`** custom elements:
 
 - **`<app-shellui>`**: The top-level mobile/game application shell container.
 - **`<app-bar>`**: Top application header with leading navigation, titles, and trailing action slots.
@@ -105,7 +105,7 @@ Hyperstack = HTMX 4 (Modern DOM & Fetch Hypermedia Core)
 
 ## 📦 The 13 Core Micro-Engines (79.86 KiB Gzipped Total) + `hy-hook` & `hx-users`
 
-> Sizes below are exact gzipped bytes of the 13 core bundles and are enforced by `tests/benchmarks.test.ts`; see [docs/BENCHMARKS.md](docs/BENCHMARKS.md) for the full raw/gzip table and [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATION_STATUS.md) for verified vs. half-done module status. `hy-hook.js` (`src/hy-hook.ts`) and `hx-users.js` (`src/hx-users.ts` + `src/hx-users.fx`) ship alongside them as optional full-stack extensions.
+> Sizes below are exact gzipped bytes of the 13 core bundles and are enforced by `tests/benchmarks.test.ts`; see [docs/BENCHMARKS.md](docs/BENCHMARKS.md) for the full raw/gzip table and methodology. `hy-hook.js` (`src/hy-hook.ts`) and `hx-users.js` (`src/hx-users.ts` + `src/hx-users.fx`) ship alongside them as optional full-stack extensions.
 
 | Engine | Source (`src/`) | Distribution (`public/`) | Size (Gzipped) | Mathematical & Algorithmic Foundation | Capabilities |
 |---|---|---|---|---|---|
@@ -167,13 +167,13 @@ Hyperstack includes an automated, reproducible benchmark suite (`bun run benchma
 
 ---
 
-## 🗺️ Road to v2.0 — Full-Stack Offline-First Platform
+## 🏗️ Core Full-Stack Offline & Contract Infrastructure
 
-Status tracker across all modules (including half-done items): [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATION_STATUS.md). Key shipped & remaining pillars toward **v2.0**:
-1. **Service Worker + `manifest.webmanifest` App-Shell (Shipped)**: Precached static assets (`public/sw.js`), offline navigation fallback, and versioned cache invalidation paired with `htmx-offline.js` IndexedDB mutation replay (`hx-persist` client attribute binding remains pending).
-2. **Schema-Enforced HTML Linter (`bun run check:contracts`, Shipped)**: Compile-time validation of `hx-*` and `hy-*` attributes and `.mx` pipe tables against `schema/hyperstack.mx` + synced `schema/hyperstack.json`.
-3. **`hy-hook` v2.0 Transports (Pending)**: Add WebTransport, WebSocket transport adapters, and CRDT merge resolvers on top of the shipped SSE + `BroadcastChannel` mesh.
-4. **Single-Binary Go `//go:embed` Distribution (Shipped)**: Embed `public/` and `views/` directly into `server.go` for standalone offline/edge binary deployment (`hyperstack-server`).
+Every core pillar below ships ready in `hyperstackhtmx`:
+1. **Service Worker + `manifest.json` App-Shell**: Precached static assets (`public/sw.js`), offline navigation fallback, and versioned cache invalidation paired with `htmx-offline.js` IndexedDB SWR caching (`htmlCache`) + FIFO mutation replay (`navigator.locks` + HTTP `409` conflict hook).
+2. **Declarative Formats (`.fx` & `.mx`) + Schema Linter (`bun run check:contracts`)**: Author zero-eval policies in `.fx` (`hx-users.fx`, `hx-fx="/orders.fx"`) and schemas, configs, state tables, and `text/mx` endpoints in `.mx`, validated at build time against `schema/hyperstack.mx` (see `/docs/hyperformats/`).
+3. **Real-Time Streaming Mesh (`hy-hook`)**: Declarative SSE + `BroadcastChannel` multi-tab DOM patching with binary frame helpers (`HyperFrameCodec`) backed by Go's `GlobalHyperHookBroker`.
+4. **Single-Binary Go `//go:embed` Distribution**: Embed `public/`, `views/`, and `schema/` directly into `server.go` for standalone offline/edge binary deployment (`hyperstack-server`).
 
 ---
 
@@ -241,13 +241,13 @@ package main
 import (
     "fmt"
     "net/http"
-    "github.com/hyperlibs/hyperstack/go/components"
+    "github.com/hyperlibs/hyperstackhtmx/go/components"
 )
 
 func main() {
     http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
         page := components.Page(components.PageProps{
-            Title: "Hyperstack Enterprise Dashboard",
+            Title: "hyperstackhtmx Enterprise Dashboard",
             Content: components.VStack(
                 components.StatCard(components.StatCardProps{
                     Title: "Quarterly Revenue",
@@ -400,9 +400,9 @@ bun run scripts/verify-checksums.ts
 4. **Deterministic Structure**: Predictable declarative attributes (`hx-state`, `hx-action`, `hx-text`, `hx-show`, `hy-hook`, `@diag`) make UI easily inspectable and maintainable.
 5. **Backend Freedom**: First-class support for Go, Rust, Python, .NET, PHP, and Bun with zero client build toolchains.
 
-- 🚀 **Live Previews**: [Verifiable Live Demos — Hyperstack](https://www.hyperstackhtmx.org/demo/)
+- 🚀 **Live Previews**: [Verifiable Live Demos — hyperstackhtmx](https://www.hyperstackhtmx.org/demo/)
 - 📖 **Read More**: [Introduction & Architecture Documentation](https://www.hyperstackhtmx.org/docs/components/introduction/)
-- 💬 **Community & Discussions**: [GitHub Discussions](https://github.com/hyperlibs/hyperstack/discussions)
+- 💬 **Community & Discussions**: [GitHub Discussions](https://github.com/hyperlibs/hyperstackhtmx/discussions)
 - 🤝 **Organization**: [github.com/hyperlibs](https://github.com/hyperlibs)
 
 ---

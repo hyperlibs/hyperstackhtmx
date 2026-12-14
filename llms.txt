@@ -1,4 +1,4 @@
-# Hyperstack — Hyper Reactive Lean Framework Suite for Humans and AI Agents
+# hyperstackhtmx — Hyper Reactive Lean Framework Suite for Humans and AI Agents
 > A hyperreactive, lean hypermedia-first application suite. 79.86 KiB gzipped (`81,773 B`) for all 13 core micro-engines (plus `hy-hook.js` & `hx-users.js` extensions), zero Virtual DOM, zero Node/NPM build step required for app users. Format guide: `/docs/hyperformats/`.
 
 ## 🏛️ Core Philosophy
@@ -132,9 +132,9 @@
 
 
 ## AI-Agent Boundary & Hybrid Stack Rules (Non-Negotiable)
-- **Zero App TypeScript / External UI Kits**: Applications built ON Hyperstack contain **ZERO `.ts`**, **ZERO `.jsx`/`.tsx`**, **ZERO JS build steps**, and **ZERO external UI kits** (no Shadcn, MUI, Chakra, DaisyUI). Compose strictly from Hyperstack's 167 UI components (+ 6 architecture/migration guides in `views/components/`), 57 mapped Go DSL constructors (`go/components/`), `.mx` configs/schemas, and `.fx` shaders (see `docs/IMPLEMENTATION_STATUS.md` for honest parity ledger).
+- **Zero App TypeScript / External UI Kits**: Applications built ON `hyperstackhtmx` contain **ZERO `.ts`**, **ZERO `.jsx`/`.tsx`**, **ZERO JS build steps**, and **ZERO external UI kits** (no Shadcn, MUI, Chakra, DaisyUI). Compose strictly from `hyperstackhtmx`'s 167 UI components (+ 6 architecture guides in `views/components/`), 57 Go DSL constructors (`go/components/`), `.mx` configs/schemas, and `.fx` policies (see `/docs/hyperformats/`).
 - **HTMX 4.0+ Native Only**: Target HTMX `4.0+` (`htmx.registerExtension`, `htmx:before:request`, `htmx:after:request`, `htmx:after:process`, `htmx:response:error`, `htmx:error`). Never use HTMX 2 `defineExtension` or `htmx:afterOnLoad` / `htmx:afterProcessNode`.
-- **Hybrid `Hyperstack + Go` Backend (Bypassable)**: Go (`go/hyperstack` + `go/components`) provides the integrated full-stack router, middleware, CSRF/RBAC, SSE streaming, and `//go:embed` single binary, while remaining 100% bypassable with Python, PHP, .NET, Rust, Flutter, Swift, or any HTML server.
+- **Hybrid `hyperstackhtmx + Go` Backend (Bypassable)**: Go (`go/hyperstack` + `go/components`) provides the integrated full-stack router, middleware, CSRF/RBAC, SSE streaming, and `//go:embed` single binary, while remaining 100% bypassable with Python, PHP, .NET, Rust, Flutter, Swift, or any HTML server.
 
 ## Additional Core & MetaComponent Primitives
 - **Data Grid & MetaGrid**: `hx-grid-src` (external/remote JSON array or URL), `<meta-grid>` high-density matrix, `hx-grid-threshold` (client-vs-server sort/filter cutoff), `CellRegistry` & `CellDirectives` keyed by `compid` (`text`, `metatext`, `dropdown`, `chipsui`, `checkbox`, `date`), headless `<template hx-grid-row>` / toolbar overrides.

@@ -113,7 +113,7 @@ async function buildComponentPage(slug: string): Promise<string> {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${name} — Hyperstack</title>
+  <title>${name} — hyperstackhtmx</title>
   <script src="/vendor/htmx.min.js"></script>
   <script src="/htmx-bolt.js"></script>
   <script src="/htmx-flash.js"></script>
@@ -139,7 +139,7 @@ async function buildComponentPage(slug: string): Promise<string> {
       <div class="flex h-14 items-center border-b border-border px-4">
         <a href="/" class="flex items-center gap-2">
           <svg class="h-5 w-5 text-primary" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
-          <span class="font-bold text-lg tracking-tight">Hyperstack</span>
+          <span class="font-bold text-lg tracking-tight">hyperstackhtmx</span>
         </a>
       </div>
       <div class="flex-1 p-3 overflow-y-auto">
@@ -356,7 +356,7 @@ const server = Bun.serve({
         <a href="/demo" class="text-primary font-semibold hover:text-primary transition-colors flex items-center gap-1"><span>🚀</span> Live Demos</a>
         <a href="/docs/components/introduction" class="hover:text-foreground transition-colors">Documentation</a>
         <a href="/docs/components/button" class="hover:text-foreground transition-colors">Components</a>
-        <a href="https://github.com/hyperlibs/hyperstack" target="_blank" class="hover:text-foreground transition-colors">GitHub</a>
+        <a href="https://github.com/hyperlibs/hyperstackhtmx" target="_blank" class="text-foreground font-semibold">hyperstackhtmx GitHub ↗</a>
       </nav>
     </div>
   </header>
@@ -604,7 +604,7 @@ const server = Bun.serve({
 
     if (url.pathname === "/api/bio/links") {
       const links = [
-        { id: "hyperstack", title: "Hyperstack Framework", url: "https://github.com/hyperlibs/hyperstack", category: "projects", stars: 8420 },
+        { id: "hyperstack", title: "hyperstackhtmx Framework", url: "https://github.com/hyperlibs/hyperstackhtmx", category: "projects", stars: 8420 },
         { id: "hypersheet", title: "Hypersheet Live Cloud", url: "/demo/hypersheet", category: "projects", rows: 100000 },
         { id: "appzos", title: "AppzOS Mobile Platform", url: "/demo/mobile", category: "projects", modes: 8 }
       ];

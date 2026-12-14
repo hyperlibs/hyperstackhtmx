@@ -1,8 +1,8 @@
 package main
 
 import (
-	"github.com/hyperlibs/hyperstack/go/components"
-	"github.com/hyperlibs/hyperstack/go/hyperstack"
+	"github.com/hyperlibs/hyperstackhtmx/go/components"
+	"github.com/hyperlibs/hyperstackhtmx/go/hyperstack"
 )
 
 func main() {

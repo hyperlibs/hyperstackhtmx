@@ -107,7 +107,7 @@ function buildComponentPage(slug: string): string {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${name} — Hyperstack</title>
+  <title>${name} — hyperstackhtmx</title>
   <script src="/vendor/htmx.min.js"></script>
   <script src="/htmx-bolt.js"></script>
   <script src="/htmx-flash.js"></script>
@@ -134,7 +134,7 @@ function buildComponentPage(slug: string): string {
       <div class="flex h-14 items-center border-b border-border px-4">
         <a href="/" class="flex items-center gap-2">
           <svg class="h-5 w-5 text-primary" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
-          <span class="font-bold text-lg tracking-tight">Hyperstack</span>
+          <span class="font-bold text-lg tracking-tight">hyperstackhtmx</span>
         </a>
       </div>
       <div class="flex-1 p-3 overflow-y-auto">${sidebar}</div>
@@ -145,7 +145,7 @@ function buildComponentPage(slug: string): string {
           <h1 class="font-semibold text-base">${name}</h1>
           <a href="/demo/" class="text-xs bg-primary/10 text-primary font-medium px-2.5 py-1 rounded-full hover:bg-primary/20 transition-colors">Live Demos Hub</a>
         </div>
-        <a href="https://github.com/hyperlibs/hyperstack" target="_blank" class="text-xs text-muted-foreground hover:text-foreground">GitHub ↗</a>
+        <a href="https://github.com/hyperlibs/hyperstackhtmx" target="_blank" class="text-xs text-muted-foreground hover:text-foreground">GitHub ↗</a>
       </header>
       <div class="flex-1 p-6 sm:p-8 ${isWide ? 'max-w-7xl' : 'max-w-5xl'} mx-auto w-full space-y-8">
         ${isWide || GETTING_STARTED.includes(slug) || slug === "text" || slug === "metatext" || slug === "metagrid" || slug === "hx-component" ? `
@@ -153,7 +153,7 @@ function buildComponentPage(slug: string): string {
         ` : `
         <div class="space-y-2">
           <h1 class="text-3xl font-extrabold tracking-tight">${name}</h1>
-          <p class="text-muted-foreground text-sm">Interactive native hypermedia component for Hyperstack.</p>
+          <p class="text-muted-foreground text-sm">Interactive native hypermedia component for hyperstackhtmx.</p>
         </div>
         <div class="space-y-4">
           <h2 class="text-xl font-bold tracking-tight">Interactive Preview</h2>

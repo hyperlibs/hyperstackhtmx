@@ -13,7 +13,7 @@ func TestBioComponents(t *testing.T) {
 			Verified: true,
 			Bio:      "Systems Architect & Open Source Creator",
 			Socials: []SocialLink{
-				{Platform: "github", URL: "https://github.com/hyperlibs/hyperstack", Icon: "🐙", Label: "GitHub"},
+				{Platform: "github", URL: "https://github.com/hyperlibs/hyperstackhtmx", Icon: "🐙", Label: "GitHub"},
 				{Platform: "x", URL: "https://x.com/", Icon: "𝕏", Label: "X / Twitter"},
 			},
 		})
@@ -76,18 +76,18 @@ func TestBioComponents(t *testing.T) {
 	t.Run("BioLinkCard renders link with destination and badge", func(t *testing.T) {
 		link := BioLinkCard(BioLinkProps{
 			ID:          "link-1",
-			Title:       "Hyperstack Framework",
+			Title:       "hyperstackhtmx Framework",
 			Description: "HTMX on Steroids",
-			URL:         "https://github.com/hyperlibs/hyperstack",
+			URL:         "https://github.com/hyperlibs/hyperstackhtmx",
 			Icon:        "⚡",
 			Badge:       "v1.0",
 		})
 
 		html := link.Render()
-		if !strings.Contains(html, "Hyperstack Framework") {
+		if !strings.Contains(html, "hyperstackhtmx Framework") {
 			t.Errorf("expected link card to contain title, got %s", html)
 		}
-		if !strings.Contains(html, "https://github.com/hyperlibs/hyperstack") {
+		if !strings.Contains(html, "https://github.com/hyperlibs/hyperstackhtmx") {
 			t.Errorf("expected link card to contain href, got %s", html)
 		}
 		if !strings.Contains(html, "bg-white") {

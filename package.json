@@ -1,10 +1,10 @@
 {
-  "name": "@hyperlibs/hyperstack",
+  "name": "@hyperlibs/hyperstackhtmx",
   "version": "1.2.0",
   "author": "Hyperlibs Team",
   "repository": {
     "type": "git",
-    "url": "https://github.com/hyperlibs/hyperstack.git"
+    "url": "https://github.com/hyperlibs/hyperstackhtmx.git"
   },
   "main": "public/htmx-bolt.js",
   "module": "dist/index.mjs",

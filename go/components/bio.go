@@ -1524,9 +1524,9 @@ func BioPage(p BioPageProps) Component {
 		p.Links = []BioLinkProps{
 			{
 				ID:          "hyperstack",
-				Title:       "Hyperstack Framework",
+				Title:       "hyperstackhtmx Framework",
 				Description: "HTMX on Steroids • Zero Virtual DOM",
-				URL:         "https://github.com/hyperlibs/hyperstack",
+				URL:         "https://github.com/hyperlibs/hyperstackhtmx",
 				Icon:        "⚡",
 				Badge:       "v1.2.0",
 			},

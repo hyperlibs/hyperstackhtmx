@@ -196,7 +196,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/hyperlibs/hyperstack/go/components"
+	"github.com/hyperlibs/hyperstackhtmx/go/components"
 )
 
 func handleDocStream(w http.ResponseWriter, r *http.Request) {

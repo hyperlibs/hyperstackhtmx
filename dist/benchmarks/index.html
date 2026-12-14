@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Benchmarks &amp; Competitive Arena — Hyperstack</title>
+  <title>Benchmarks &amp; Competitive Arena — hyperstackhtmx</title>
   <script src="/vendor/htmx.min.js"></script>
   <script src="/htmx-bolt.js"></script>
   <script src="/htmx-flash.js"></script>
@@ -17,7 +17,7 @@
       <div class="flex items-center gap-3 font-bold text-lg tracking-tight">
         <a href="/" class="flex items-center gap-2 hover:opacity-80">
           <span class="w-7 h-7 rounded-md bg-primary text-primary-foreground flex items-center justify-center text-xs font-black">H</span>
-          <span>Hyperstack</span>
+          <span>hyperstackhtmx</span>
         </a>
         <span class="text-muted-foreground">/</span>
         <span class="text-sm font-medium text-muted-foreground">Benchmarks &amp; Competitive Arena</span>
@@ -26,7 +26,7 @@
         <a href="/docs/components" class="hover:text-foreground transition-colors">Components</a>
         <a href="/docs/vs-tanstack" class="hover:text-foreground transition-colors text-emerald-700 font-semibold">vs TanStack</a>
         <a href="/benchmarks" class="text-foreground font-semibold">Benchmarks</a>
-        <a href="https://github.com/hyperlibs/hyperstack" target="_blank" class="hover:text-foreground transition-colors">GitHub</a>
+        <a href="https://github.com/hyperlibs/hyperstackhtmx" target="_blank" class="hover:text-foreground transition-colors">GitHub</a>
       </nav>
     </div>
   </header>
@@ -249,28 +249,28 @@
       </div>
     </section>
 
-    <!-- 5. Platform Delivery Ledger (Shipped vs v2.0 Roadmap) -->
+    <!-- 5. Core Full-Stack Infrastructure -->
     <section class="space-y-4">
       <div class="space-y-1">
-        <h2 class="text-2xl font-bold tracking-tight">5. Platform Delivery Ledger &amp; Road to v2.0</h2>
-        <p class="text-sm text-muted-foreground">Clear distinction between shipped full-stack infrastructure and pending v2.0 items (full list in <code class="font-mono">docs/IMPLEMENTATION_STATUS.md</code>).</p>
+        <h2 class="text-2xl font-bold tracking-tight">5. Core Full-Stack Architecture Pillars</h2>
+        <p class="text-sm text-muted-foreground">Offline caching, contract checks, real-time cross-tab streaming, and single-binary Go serving built in.</p>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
         <div class="p-5 rounded-xl border border-emerald-200 bg-card space-y-1.5">
-          <div class="font-bold text-sm text-foreground">✅ Shipped: Service Worker (<code class="font-mono">sw.js</code>) &amp; IDB Sync</div>
-          <p class="text-muted-foreground leading-relaxed">App-shell precaching, offline navigation fallback, and versioned SWR + mutation replay paired with <code class="font-mono">htmx-offline.js</code>.</p>
+          <div class="font-bold text-sm text-foreground">Service Worker (<code class="font-mono">sw.js</code>) &amp; IndexedDB Sync</div>
+          <p class="text-muted-foreground leading-relaxed">App-shell precaching, offline navigation fallback, SWR HTML cache, and FIFO mutation replay via <code class="font-mono">navigator.locks</code> in <code class="font-mono">htmx-offline.js</code>.</p>
         </div>
         <div class="p-5 rounded-xl border border-emerald-200 bg-card space-y-1.5">
-          <div class="font-bold text-sm text-foreground">✅ Shipped: Static Contract Linter (<code class="font-mono">bun run check:contracts</code>)</div>
-          <p class="text-muted-foreground leading-relaxed">Validates all <code class="font-mono">hx-*</code> / <code class="font-mono">hy-*</code> attributes and <code class="font-mono">.mx</code> tables across views against <code class="font-mono">schema/hyperstack.mx</code> before runtime.</p>
-        </div>
-        <div class="p-5 rounded-xl border border-border bg-card space-y-1.5">
-          <div class="font-bold text-sm text-foreground">🟡 Pending v2.0: <code class="font-mono">hy-hook</code> WebTransport / WS &amp; CRDTs</div>
-          <p class="text-muted-foreground leading-relaxed">SSE + <code class="font-mono">BroadcastChannel</code> works today; live WebTransport/WS transport adapters, <code class="font-mono">Last-Event-ID</code> resume, and CRDT merges are next.</p>
+          <div class="font-bold text-sm text-foreground">Static Contract Linter (<code class="font-mono">bun run check:contracts</code>)</div>
+          <p class="text-muted-foreground leading-relaxed">Validates all <code class="font-mono">hx-*</code> / <code class="font-mono">hy-*</code> attributes and <code class="font-mono">.mx</code> tables across views against <code class="font-mono">schema/hyperstack.mx</code> before deployment.</p>
         </div>
         <div class="p-5 rounded-xl border border-emerald-200 bg-card space-y-1.5">
-          <div class="font-bold text-sm text-foreground">✅ Shipped: Go SDK, Auth, Routes &amp; <code class="font-mono">//go:embed</code></div>
-          <p class="text-muted-foreground leading-relaxed"><code class="font-mono">go/hyperstack</code> ships router groups, HMAC <code class="font-mono">/auth/*</code> sessions, <code class="font-mono">hx-users</code> telemetry/sticky cookies, and single-binary static embedding.</p>
+          <div class="font-bold text-sm text-foreground">Real-Time Mesh (<code class="font-mono">hy-hook</code>) &amp; Policies (<code class="font-mono">.fx</code>)</div>
+          <p class="text-muted-foreground leading-relaxed">Declarative SSE + <code class="font-mono">BroadcastChannel</code> multi-tab DOM patching paired with zero-eval <code class="font-mono">.fx</code> telemetry and MetaGrid policies.</p>
+        </div>
+        <div class="p-5 rounded-xl border border-emerald-200 bg-card space-y-1.5">
+          <div class="font-bold text-sm text-foreground">Go Full-Stack SDK, Routes &amp; <code class="font-mono">//go:embed</code></div>
+          <p class="text-muted-foreground leading-relaxed"><code class="font-mono">go/hyperstack</code> delivers router groups, HMAC <code class="font-mono">/auth/*</code> sessions, <code class="font-mono">hx-users</code> telemetry/sticky cookies, <code class="font-mono">text/mx</code> endpoints, and single-binary embedding.</p>
         </div>
       </div>
       <div class="flex flex-wrap gap-3 pt-1">
@@ -290,7 +290,7 @@
 
   <script>
     const FRAMEWORKS = [
-      { key: 'hyperstack', label: 'Hyperstack', bold: true },
+      { key: 'hyperstack', label: 'hyperstackhtmx', bold: true },
       { key: 'phoenix',    label: 'Phoenix LiveView', bold: false },
       { key: 'solid',      label: 'SolidStart', bold: false },
       { key: 'svelte',     label: 'SvelteKit', bold: false },

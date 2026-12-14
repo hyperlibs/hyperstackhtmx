@@ -74,7 +74,7 @@ import (
     "net/http"
     
     _ "github.com/lib/pq"
-    "github.com/hyperlibs/hyperstack/go/components"
+    "github.com/hyperlibs/hyperstackhtmx/go/components"
 )
 
 func main() {

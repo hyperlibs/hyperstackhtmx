@@ -7,7 +7,7 @@
         v1.2.0 • December 2026 Release
       </span>
       <span class="px-2.5 py-1 rounded-full text-xs font-mono bg-muted text-muted-foreground border border-border">
-        HTMX 4 Core • 13 Core Engines + Hy-Hook + Hx-Users • Zero VDOM • 77.34 KiB Gzipped
+        HTMX 4 Core • 13 Core Engines + Hy-Hook + Hx-Users • Zero VDOM • 79.86 KiB Gzipped
       </span>
     </div>
     <h1 class="text-4xl font-extrabold tracking-tight text-foreground">Introduction</h1>
@@ -16,17 +16,17 @@
     </p>
   </div>
 
-  <!-- Section: What is Hyperstack? -->
+  <!-- Section: What is hyperstackhtmx? -->
   <div class="space-y-4">
-    <h2 class="text-2xl font-bold tracking-tight text-foreground border-b border-border pb-2">What is Hyperstack?</h2>
+    <h2 class="text-2xl font-bold tracking-tight text-foreground border-b border-border pb-2">What is hyperstackhtmx?</h2>
     <p class="text-sm text-muted-foreground leading-relaxed">
-      Hyperstack is built natively on top of HTMX 4. It completes HTML as a hyperreactive, lean, hypermedia-first application platform — with zero Virtual DOM, zero NPM runtime bloat, and sub-millisecond local reactivity.
+      <strong>hyperstackhtmx</strong> is built natively on top of HTMX 4. It completes HTML as a hyperreactive, lean, hypermedia-first application platform — with zero Virtual DOM, zero NPM runtime bloat, and sub-millisecond local reactivity.
     </p>
     <p class="text-sm text-muted-foreground leading-relaxed">
-      Original htmx completed HTML as a hypermedia. Hyperstack extends it into a dual-mode application platform — providing 13 core micro-engines (<code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">77.34 KiB gzipped</code>), real-time streaming (<code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">hy-hook</code>), <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">hx-users.fx</code> telemetry, Go full-stack routes/auth (<code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">go/hyperstack</code>), and 167 copy-paste UI components (+ 6 getting-started guides and 57 Go DSL constructors).
+      Original htmx completed HTML as a hypermedia. <strong>hyperstackhtmx</strong> extends it into a dual-mode application platform — providing 13 core micro-engines (<code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">79.86 KiB gzipped</code>), real-time streaming (<code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">hy-hook</code>), <code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">hx-users.fx</code> telemetry, Go full-stack routes/auth (<code class="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">go/hyperstack</code>), and 167 copy-paste UI components (+ 6 getting-started guides and 57 Go DSL constructors).
     </p>
     <div class="p-4 rounded-xl border border-border bg-muted/40 font-mono text-sm text-foreground leading-relaxed shadow-sm">
-      <span class="text-primary font-bold">Hyperstack</span> = HTMX 4 Core + Bolt (Signals &amp; State) + Flash (Fuzzy Search) + Form (Validation FSM) + Vibe (FLIP Layout) + A11y (Matrix Nav) + Virtual (2D Windowing) + Grid (Data Grid) + Offline (IndexedDB Sync) + Calc (Excel DAG) + Sim (Kinetics) + Canvas (Spatial Graphs) + DevTools (HUD) + Appz (4-Layer Mobile OS) + Hy-Hook + Hx-Users (.fx) + Go Fullstack SDK + 167 Components
+      <span class="text-primary font-bold">hyperstackhtmx</span> = HTMX 4 Core + Bolt (Signals &amp; State) + Flash (Fuzzy Search) + Form (Validation FSM) + Vibe (FLIP Layout) + A11y (Matrix Nav) + Virtual (2D Windowing) + Grid (Data Grid) + Offline (IndexedDB Sync) + Calc (Excel DAG) + Sim (Kinetics) + Canvas (Spatial Graphs) + DevTools (HUD) + Appz (4-Layer Mobile OS) + Hy-Hook + Hx-Users (.fx) + Go Fullstack SDK + 167 Components
     </div>
   </div>
 
@@ -248,7 +248,7 @@
           <span class="bg-primary/10 text-primary px-2 py-0.5 rounded-full text-xs font-mono font-medium">Hyperhooks Protocol</span>
         </div>
         <p class="text-sm text-muted-foreground leading-relaxed">
-          Declarative SSE + <code class="bg-muted px-1 py-0.5 rounded text-xs font-mono">BroadcastChannel</code> mesh streaming (<code class="bg-muted px-1 py-0.5 rounded text-xs font-mono">hy-hook</code>) with offline/transport roadmap in <code class="bg-muted px-1 py-0.5 rounded text-xs font-mono">docs/IMPLEMENTATION_STATUS.md</code>.
+          Declarative SSE + <code class="bg-muted px-1 py-0.5 rounded text-xs font-mono">BroadcastChannel</code> mesh streaming (<code class="bg-muted px-1 py-0.5 rounded text-xs font-mono">hy-hook</code>) targeting DOM containers directly with zero manual event-source cleanup.
         </p>
       </div>
     </div>
@@ -259,7 +259,7 @@
     <h2 class="text-2xl font-bold tracking-tight text-foreground border-b border-border pb-2">Benefits for Human Developers</h2>
     <ol class="list-decimal list-inside space-y-2.5 text-sm text-muted-foreground leading-relaxed marker:text-foreground marker:font-medium">
       <li><strong class="text-foreground">Zero NPM runtime dependencies</strong> — no node_modules, no webpack/vite config nightmares</li>
-      <li><strong class="text-foreground">Full 13-engine suite at 77.34 KiB gzipped total</strong> (34.36 KiB starter) — verified by automated CI checks</li>
+      <li><strong class="text-foreground">Full 13-engine suite at 79.86 KiB gzipped total</strong> (34.37 KiB starter) — verified by automated CI checks</li>
       <li><strong class="text-foreground">Native HTMX 4 Core</strong> — modern fetch-based swaps, official CSP Level 3 safe parser, and live DOM reactivity</li>
       <li><strong class="text-foreground">Server remains the source of truth</strong> — true hypermedia architecture with hyperreactive client ergonomics</li>
       <li><strong class="text-foreground">Computed values &amp; fine-grained signals</strong> — no unnecessary re-renders or brute-force DOM sweeps</li>

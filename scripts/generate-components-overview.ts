@@ -437,7 +437,7 @@ function generate() {
 
     <div class="flex flex-wrap gap-3 text-xs font-semibold">
       <a href="/docs/vs-tanstack/" class="px-3.5 py-2 rounded-lg bg-emerald-600 text-white hover:bg-emerald-500 transition-colors">
-        Pure Capabilities Benchmark: vs TanStack (Why AI Prefers Hyperstack) →
+        Pure Capabilities Benchmark: vs TanStack (Why AI Prefers hyperstackhtmx) →
       </a>
       <a href="/benchmarks/" class="px-3.5 py-2 rounded-lg border border-border bg-white text-foreground hover:bg-muted transition-colors">
         Live Engine Benchmarks →

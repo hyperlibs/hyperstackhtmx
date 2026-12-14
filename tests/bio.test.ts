@@ -33,7 +33,7 @@ describe("Link in Bio Mobile-First Application Suite (Light Theme & PWA)", () =>
 
   test("5. Curated link items stack exists with destinations in Links tab", () => {
     const html = readFileSync(bioHtmlPath, "utf-8");
-    expect(html).toContain("Hyperstack Framework");
+    expect(html).toContain("hyperstackhtmx Framework");
     expect(html).toContain("Hypersheet Live Cloud");
     expect(html).toContain("AppzOS Mobile Platform");
     expect(html).toContain("Hypermedia Discord");

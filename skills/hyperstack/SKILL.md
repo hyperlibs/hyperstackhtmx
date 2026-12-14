@@ -217,8 +217,8 @@ When generating code for Hyperstack:
 
 - **Live Documentation & Demo Hub**: [https://www.hyperstackhtmx.org/](https://www.hyperstackhtmx.org/)
 - **Interactive Component Gallery**: [https://www.hyperstackhtmx.org/demo/](https://www.hyperstackhtmx.org/demo/)
-- **GitHub Repository**: [https://github.com/hyperlibs/hyperstack](https://github.com/hyperlibs/hyperstack)
+- **GitHub Repository**: [https://github.com/hyperlibs/hyperstackhtmx](https://github.com/hyperlibs/hyperstackhtmx)
 - **Hyperformats Spec (`.fx` & `.mx`)**: [https://www.hyperstackhtmx.org/docs/hyperformats/](https://www.hyperstackhtmx.org/docs/hyperformats/)
 - **Attribute Schema**: `/schema/hyperstack.mx` (synced JSON: `/schema/hyperstack.json`)
-- **Benchmarks & Parity Status**: `/docs/BENCHMARKS.md` & `/docs/IMPLEMENTATION_STATUS.md`
+- **Benchmarks**: `/docs/BENCHMARKS.md`
 - **Security Policy**: `/docs/SECURITY.md`

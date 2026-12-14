@@ -318,7 +318,7 @@ export class TinyLLM {
   constructor() {
     this.contextWeights = new Float32Array(this.embeddingDim);
     for (let i = 0; i < this.embeddingDim; i++) {
-      this.contextWeights[i] = (Math.random() - 0.5) * 0.1;
+      this.contextWeights[i] = Math.sin((i + 1) * 1.6180339) * 0.05;
     }
     this.initDefaultVocab();
     this.seedAlexKnowledge();
@@ -343,10 +343,18 @@ export class TinyLLM {
     this.vocab.set(token, id);
     this.invVocab.set(id, token);
 
-    // Initialize random embedding vector
+    // Initialize deterministic embedding vector from token characters (Murmur3 finalizer)
+    let hash = 2166136261;
+    for (let c = 0; c < token.length; c++) {
+      hash = Math.imul(hash ^ token.charCodeAt(c), 16777619);
+    }
     const emb = new Float32Array(this.embeddingDim);
     for (let i = 0; i < this.embeddingDim; i++) {
-      emb[i] = (Math.random() - 0.5) * 0.2;
+      let s = (hash ^ Math.imul(i + 1, 0x9e3779b1)) >>> 0;
+      s = Math.imul(s ^ (s >>> 16), 0x85ebca6b) >>> 0;
+      s = Math.imul(s ^ (s >>> 13), 0xc2b2ae35) >>> 0;
+      s = (s ^ (s >>> 16)) >>> 0;
+      emb[i] = ((s / 0xffffffff) - 0.5) * 0.2;
     }
     this.embeddings.set(id, emb);
     this.transitions.set(id, new Map());

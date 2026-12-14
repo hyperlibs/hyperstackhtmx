@@ -1,5 +1,5 @@
 @meta
-  project: Hyperstack
+  project: hyperstackhtmx
   version: 1.2.0
   htmx_target: 4.0+
   format: mx/1.0

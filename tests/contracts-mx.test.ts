@@ -20,7 +20,7 @@ describe("M3 .mx Schema Sovereignty & Escaped Pipe Table Parsing", () => {
     const src = readFileSync("schema/hyperstack.mx", "utf8");
     const parsed = parseMxTables(src, "schema/hyperstack.mx");
     expect(parsed.errors).toEqual([]);
-    expect(parsed.meta.project).toBe("Hyperstack");
+    expect(parsed.meta.project).toBe("hyperstackhtmx");
     expect(parsed.meta.htmx_target).toBe("4.0+");
 
     const directiveNames = new Set<string>();

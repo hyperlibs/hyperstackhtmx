@@ -17,7 +17,7 @@ import (
 	"time"
 )
 
-//go:embed public views
+//go:embed public views schema
 var embeddedAssets embed.FS
 
 func readAsset(relSlashPath string) ([]byte, error) {
@@ -248,7 +248,7 @@ func buildComponentPage(slug string) string {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>%s — Hyperstack (Go Engine)</title>
+  <title>%s — hyperstackhtmx (Go Engine)</title>
   <script src="/vendor/htmx.min.js"></script>
   <script src="/htmx-bolt.js"></script>
   <script src="/htmx-flash.js"></script>
@@ -272,7 +272,7 @@ func buildComponentPage(slug string) string {
       <div class="flex h-14 items-center border-b border-border px-4">
         <a href="/" class="flex items-center gap-2">
           <svg class="h-5 w-5 text-primary" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
-          <span class="font-bold text-lg tracking-tight">Hyperstack</span>
+          <span class="font-bold text-lg tracking-tight">hyperstackhtmx</span>
         </a>
       </div>
       <div class="flex-1 p-3 overflow-y-auto">%s</div>
@@ -283,7 +283,7 @@ func buildComponentPage(slug string) string {
           <h1 class="font-semibold text-base">%s</h1>
           <a href="/demo" class="text-xs bg-primary/10 text-primary font-medium px-2.5 py-1 rounded-full hover:bg-primary/20 transition-colors">Live Demos Hub</a>
         </div>
-        <a href="https://github.com/hyperlibs/hyperstack" target="_blank" class="text-xs text-muted-foreground hover:text-foreground">GitHub ↗</a>
+        <a href="https://github.com/hyperlibs/hyperstackhtmx" target="_blank" class="text-xs text-muted-foreground hover:text-foreground">GitHub ↗</a>
       </header>
       %s
     </main>
@@ -413,7 +413,7 @@ func main() {
 		if p == "/api/bio/links" {
 			w.Header().Set("Content-Type", "application/json")
 			links := []map[string]interface{}{
-				{"id": "hyperstack", "title": "Hyperstack Framework", "url": "https://github.com/hyperlibs/hyperstack", "category": "projects", "stars": 8420},
+				{"id": "hyperstack", "title": "hyperstackhtmx Framework", "url": "https://github.com/hyperlibs/hyperstackhtmx", "category": "projects", "stars": 8420},
 				{"id": "hypersheet", "title": "Hypersheet Live Cloud", "url": "/demo/hypersheet", "category": "projects", "rows": 100000},
 				{"id": "appzos", "title": "AppzOS Mobile Platform", "url": "/demo/mobile", "category": "projects", "modes": 8},
 			}
@@ -644,6 +644,15 @@ func main() {
 
 		if p == "/docs" || p == "/docs/1.0" || p == "/docs/release-1.0" {
 			serveAsset(w, "public/docs/index.html", "text/html; charset=utf-8")
+			return
+		}
+
+		if p == "/schema/hyperstack.mx" {
+			serveAsset(w, "schema/hyperstack.mx", "text/plain; charset=utf-8")
+			return
+		}
+		if p == "/schema/hyperstack.json" {
+			serveAsset(w, "schema/hyperstack.json", "application/json; charset=utf-8")
 			return
 		}
 

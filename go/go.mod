@@ -1,3 +1,3 @@
-module github.com/hyperlibs/hyperstack/go
+module github.com/hyperlibs/hyperstackhtmx/go
 
 go 1.22
